@@ -62,3 +62,20 @@ Verified locally on December 6, 2026.
 - Advanced project visualization
 
 
+
+## Documentation
+
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Admin API](docs/admin-api.md)
+- [Release Checklist](docs/RELEASE.md)
+- [Changelog](CHANGELOG.md)
+
+## Developer
+
+**Burhan Ahmad**
+
+Software Engineering Student | Full-Stack Developer
+
+- [GitHub](https://github.com/burzy1)
+- [LinkedIn](https://www.linkedin.com/in/burhan-ahmad-9b1949333/)
+
