@@ -1,0 +1,574 @@
+/* =========================================
+   PROFESSIONAL PORTFOLIO FOOTER
+========================================= */
+
+.portfolio-footer {
+    position: relative;
+
+    padding-top: 55px;
+
+    background: var(--portfolio-bg);
+
+    border-top: 1px solid var(--portfolio-border);
+}
+
+/* =========================================
+   CONTACT CTA
+========================================= */
+
+.portfolio-footer-cta {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding: clamp(26px, 4vw, 45px);
+
+    margin-bottom: 55px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        color-mix(
+            in srgb,
+            var(--portfolio-primary) 9%,
+            var(--portfolio-surface)
+        ),
+        var(--portfolio-surface) 75%
+    );
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-xl);
+}
+
+/* Decorative Glow */
+
+.portfolio-footer-cta::before {
+    content: '';
+
+    position: absolute;
+
+    top: -130px;
+    right: -100px;
+
+    width: 300px;
+    height: 300px;
+
+    background: radial-gradient(
+        circle,
+        color-mix(
+            in srgb,
+            var(--portfolio-primary) 13%,
+            transparent
+        ),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.portfolio-footer-cta-content {
+    position: relative;
+
+    flex: 1;
+
+    max-width: 750px;
+}
+
+.portfolio-footer-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 13px;
+
+    color: var(--portfolio-primary);
+
+    font-size: 10px;
+    font-weight: 750;
+
+    letter-spacing: 1.8px;
+}
+
+.portfolio-footer-cta h2 {
+    margin-bottom: 14px;
+
+    color: var(--portfolio-text);
+
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 750;
+
+    line-height: 1.3;
+    letter-spacing: -0.7px;
+}
+
+.portfolio-footer-cta p {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.portfolio-footer-cta > a {
+    position: relative;
+
+    flex-shrink: 0;
+
+    white-space: nowrap;
+}
+
+/* =========================================
+   MAIN FOOTER GRID
+========================================= */
+
+.portfolio-footer-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 0.8fr)
+        minmax(0, 1fr)
+        minmax(0, 1.1fr)
+        minmax(0, 1.1fr);
+
+    align-items: start;
+
+    gap: 28px;
+
+    padding-bottom: 40px;
+}
+
+/* =========================================
+   BRAND SECTION
+========================================= */
+
+.portfolio-footer-brand {
+    min-width: 0;
+}
+
+.portfolio-footer-brand .portfolio-brand {
+    margin-bottom: 20px;
+}
+
+.portfolio-footer-description {
+    max-width: 300px;
+
+    margin-bottom: 24px;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   SOCIAL MEDIA LINKS
+========================================= */
+
+.portfolio-footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 9px;
+}
+
+.portfolio-footer .portfolio-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: var(--portfolio-surface);
+
+    color: var(--portfolio-text-secondary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    transition:
+        color var(--portfolio-transition),
+        background var(--portfolio-transition),
+        border-color var(--portfolio-transition),
+        transform var(--portfolio-transition);
+}
+
+.portfolio-footer .portfolio-social-link:hover {
+    color: var(--portfolio-primary);
+
+    background: var(--portfolio-surface-hover);
+
+    border-color: var(--portfolio-primary);
+
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   FOOTER COLUMN HEADINGS
+========================================= */
+
+.portfolio-footer-column {
+    min-width: 0;
+}
+
+.portfolio-footer-column h3 {
+    position: relative;
+
+    padding-bottom: 13px;
+
+    margin-bottom: 19px;
+
+    color: var(--portfolio-text);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+.portfolio-footer-column h3::after {
+    content: '';
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 25px;
+    height: 2px;
+
+    background: var(--portfolio-gradient);
+
+    border-radius: 10px;
+}
+
+/* =========================================
+   FOOTER NAVIGATION
+========================================= */
+
+.portfolio-footer-links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.portfolio-footer-link {
+    display: inline-flex;
+    align-items: flex-start;
+
+    gap: 5px;
+
+    width: fit-content;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: 13px;
+    font-weight: 450;
+
+    line-height: 1.6;
+
+    text-decoration: none;
+
+    transition:
+        color var(--portfolio-transition),
+        transform var(--portfolio-transition);
+}
+
+.portfolio-footer-link svg {
+    flex-shrink: 0;
+
+    margin-top: 4px;
+
+    color: var(--portfolio-text-muted);
+
+    transition:
+        color var(--portfolio-transition);
+}
+
+.portfolio-footer-link:hover {
+    color: var(--portfolio-primary);
+
+    transform: translateX(3px);
+}
+
+.portfolio-footer-link:hover svg {
+    color: var(--portfolio-primary);
+}
+
+/* =========================================
+   CONTACT INFORMATION
+========================================= */
+
+.portfolio-footer-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.portfolio-footer-info-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.portfolio-footer-info-item svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    color: var(--portfolio-primary);
+}
+
+.portfolio-footer-contact-link {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    width: fit-content;
+
+    color: var(--portfolio-primary);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.portfolio-footer-contact-link:hover {
+    color: var(--portfolio-accent);
+}
+
+/* =========================================
+   FOOTER BOTTOM
+========================================= */
+
+.portfolio-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-block: 22px;
+
+    border-top: 1px solid var(--portfolio-border);
+}
+
+.portfolio-footer-copyright p {
+    color: var(--portfolio-text-muted);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.portfolio-footer-built {
+    margin-top: 4px;
+}
+
+.portfolio-footer-built span {
+    color: var(--portfolio-text-secondary);
+
+    font-weight: 600;
+}
+
+.portfolio-footer-bottom-actions {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 12px;
+}
+
+.portfolio-footer-back-label {
+    color: var(--portfolio-text-muted);
+
+    font-size: 12px;
+}
+
+/* =========================================
+   BACK TO TOP BUTTON
+========================================= */
+
+.portfolio-back-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: var(--portfolio-surface);
+
+    color: var(--portfolio-primary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition:
+        color var(--portfolio-transition),
+        background var(--portfolio-transition),
+        border-color var(--portfolio-transition),
+        transform var(--portfolio-transition);
+}
+
+.portfolio-back-top:hover {
+    color: var(--portfolio-on-primary);
+
+    background: var(--portfolio-primary);
+
+    border-color: var(--portfolio-primary);
+
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .portfolio-footer-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 30px;
+    }
+
+    .portfolio-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .portfolio-footer-description {
+        max-width: 550px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .portfolio-footer {
+        padding-top: 30px;
+    }
+
+    .portfolio-footer-cta {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 24px;
+
+        margin-bottom: 35px;
+    }
+
+    .portfolio-footer-cta > a {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .portfolio-footer-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 30px 20px;
+
+        padding-bottom: 30px;
+    }
+
+    .portfolio-footer-column h3 {
+        font-size: 14px;
+    }
+
+    .portfolio-footer-links {
+        gap: 10px;
+    }
+
+    .portfolio-footer-link {
+        font-size: 12px;
+    }
+
+    .portfolio-footer-info-item {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .portfolio-footer-cta {
+        padding: 22px;
+    }
+
+    .portfolio-footer-grid {
+        column-gap: 15px;
+    }
+
+    .portfolio-footer-bottom {
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    .portfolio-footer-back-label {
+        display: none;
+    }
+
+    .portfolio-footer-copyright p {
+        font-size: 11px;
+    }
+
+    .portfolio-footer-description {
+        font-size: 12px;
+    }
+
+    .portfolio-footer-info-item {
+        gap: 7px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portfolio-footer-link,
+    .portfolio-footer-link svg,
+    .portfolio-footer .portfolio-social-link,
+    .portfolio-back-top {
+        transition: none;
+    }
+
+    .portfolio-footer-link:hover,
+    .portfolio-footer .portfolio-social-link:hover,
+    .portfolio-back-top:hover {
+        transform: none;
+    }
+}

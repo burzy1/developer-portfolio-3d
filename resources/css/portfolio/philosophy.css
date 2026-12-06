@@ -1,0 +1,215 @@
+/* =========================================
+   DEVELOPMENT PHILOSOPHY
+========================================= */
+
+.philosophy-section {
+    background: var(--portfolio-bg);
+
+    border-top: 1px solid var(--portfolio-border);
+
+    scroll-margin-top: 90px;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.philosophy-heading {
+    max-width: 800px;
+
+    margin-inline: auto;
+    margin-bottom: 50px;
+
+    text-align: center;
+}
+
+.philosophy-eyebrow {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+    color: var(--portfolio-accent);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.philosophy-heading h2 {
+    margin-bottom: 18px;
+
+    color: var(--portfolio-text);
+
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 750;
+
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.philosophy-heading p {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   PHILOSOPHY GRID
+========================================= */
+
+.philosophy-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+/* =========================================
+   PHILOSOPHY CARD
+========================================= */
+
+.philosophy-card {
+    position: relative;
+
+    min-width: 0;
+
+    padding: 30px;
+
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-lg);
+
+    box-shadow: var(--portfolio-shadow-sm);
+
+    transition:
+        transform var(--portfolio-transition),
+        border-color var(--portfolio-transition),
+        box-shadow var(--portfolio-transition);
+}
+
+@media (hover: hover) {
+
+    .philosophy-card:hover {
+        transform: translateY(-6px);
+
+        border-color: var(--portfolio-primary);
+
+        box-shadow: var(--portfolio-shadow-lg);
+    }
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.philosophy-card-top {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 24px;
+}
+
+.philosophy-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-primary) 12%,
+        var(--portfolio-surface)
+    );
+
+    color: var(--portfolio-primary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 16px;
+}
+
+.philosophy-number {
+    color: var(--portfolio-text-muted);
+
+    font-size: 30px;
+    font-weight: 800;
+
+    opacity: 0.45;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.philosophy-card h3 {
+    margin-bottom: 14px;
+
+    color: var(--portfolio-text);
+
+    font-size: 20px;
+    font-weight: 750;
+
+    line-height: 1.4;
+}
+
+.philosophy-card p {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 14px;
+
+    line-height: 1.9;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .philosophy-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+
+    .philosophy-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .philosophy-card {
+        padding: 24px;
+    }
+
+    .philosophy-heading {
+        margin-bottom: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .philosophy-card {
+        transition: none;
+    }
+
+    .philosophy-card:hover {
+        transform: none;
+    }
+}

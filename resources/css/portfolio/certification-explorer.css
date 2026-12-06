@@ -1,0 +1,142 @@
+/* =========================================
+   CERTIFICATION EXPLORER
+========================================= */
+
+.certification-explorer-section {
+    background: var(--portfolio-bg);
+}
+
+/* =========================================
+   CERTIFICATION STATISTICS
+========================================= */
+
+.certification-overview-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-bottom: 60px;
+}
+
+.certification-overview-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 16px;
+
+    padding: 32px 24px;
+
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-lg);
+
+    box-shadow: var(--portfolio-shadow-sm);
+
+    text-align: center;
+
+    transition:
+        transform var(--portfolio-transition),
+        border-color var(--portfolio-transition),
+        box-shadow var(--portfolio-transition);
+}
+
+.certification-overview-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-primary) 12%,
+        var(--portfolio-surface)
+    );
+
+    color: var(--portfolio-primary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 16px;
+}
+
+.certification-overview-card strong {
+    color: var(--portfolio-primary);
+
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 800;
+
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.certification-overview-card h3 {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+@media (hover: hover) {
+
+    .certification-overview-card:hover {
+        transform: translateY(-5px);
+
+        border-color: var(--portfolio-primary);
+
+        box-shadow: var(--portfolio-shadow-md);
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .certification-overview-grid {
+        gap: 14px;
+
+        margin-bottom: 40px;
+    }
+
+    .certification-overview-card {
+        padding: 22px 14px;
+    }
+
+    .certification-overview-card h3 {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .certification-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .certification-overview-card {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .certification-overview-card {
+        transition: none;
+    }
+
+    .certification-overview-card:hover {
+        transform: none;
+    }
+}

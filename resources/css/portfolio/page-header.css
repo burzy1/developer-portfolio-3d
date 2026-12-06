@@ -1,0 +1,186 @@
+/* =========================================
+   PUBLIC PAGE HEADER
+========================================= */
+
+.portfolio-page-header {
+    position: relative;
+
+    isolation: isolate;
+    overflow: hidden;
+
+    padding-block: clamp(65px, 10vw, 120px);
+
+    background: var(--portfolio-bg);
+
+    border-bottom: 1px solid var(--portfolio-border);
+}
+
+.page-header-glow {
+    position: absolute;
+
+    z-index: -1;
+
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 50% 0%,
+        color-mix(
+            in srgb,
+            var(--portfolio-primary) 16%,
+            transparent
+        ),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.page-header-content {
+    position: relative;
+
+    max-width: 850px;
+
+    margin-inline: auto;
+
+    text-align: center;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.portfolio-breadcrumb {
+    margin-bottom: 30px;
+}
+
+.portfolio-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    list-style: none;
+}
+
+.portfolio-breadcrumb li,
+.portfolio-breadcrumb a {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.portfolio-breadcrumb li {
+    color: var(--portfolio-text-muted);
+
+    font-size: 13px;
+}
+
+.portfolio-breadcrumb a {
+    color: var(--portfolio-text-secondary);
+
+    transition: color var(--portfolio-transition);
+}
+
+.portfolio-breadcrumb a:hover {
+    color: var(--portfolio-primary);
+}
+
+.breadcrumb-separator {
+    flex-shrink: 0;
+
+    color: var(--portfolio-text-muted);
+}
+
+.breadcrumb-current {
+    color: var(--portfolio-primary);
+
+    font-weight: 600;
+}
+
+/* =========================================
+   HEADER CONTENT
+========================================= */
+
+.page-header-eyebrow {
+    display: inline-flex;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+
+    padding: 8px 15px;
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-primary) 8%,
+        transparent
+    );
+
+    color: var(--portfolio-accent);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.page-header-content h1 {
+    margin-bottom: 22px;
+
+    color: var(--portfolio-text);
+
+    font-size: clamp(40px, 7vw, 76px);
+
+    font-weight: 800;
+
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+.page-header-description {
+    max-width: 680px;
+
+    margin-inline: auto;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: clamp(14px, 2vw, 18px);
+
+    line-height: 1.9;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 640px) {
+
+    .portfolio-page-header {
+        padding-block: 55px;
+    }
+
+    .portfolio-breadcrumb {
+        margin-bottom: 24px;
+    }
+
+    .portfolio-breadcrumb li {
+        font-size: 11px;
+    }
+
+    .page-header-eyebrow {
+        font-size: 10px;
+
+        letter-spacing: 1px;
+    }
+
+    .page-header-content h1 {
+        margin-bottom: 18px;
+    }
+}

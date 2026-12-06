@@ -1,0 +1,1285 @@
+{
+  "portfolioExperience": [
+    {
+      "id": 1,
+      "title": "Independent Full-Stack Development",
+      "organization": "Prestige Exotic Car Rental",
+      "organizationLogo": null,
+      "organizationUrl": null,
+      "type": "independent",
+      "status": "ongoing",
+      "location": null,
+      "locationType": null,
+      "startDate": null,
+      "endDate": null,
+      "description": "Developing a full-stack vehicle rental platform that combines customer-facing functionality, administrative operations, database management and intelligent vehicle recommendations.",
+      "responsibilities": [
+        "Develop customer-facing web application interfaces.",
+        "Implement Laravel controllers and business logic.",
+        "Design and manage relational database structures.",
+        "Implement booking availability validation.",
+        "Develop administrative management functionality.",
+        "Explore and integrate Gemini AI services."
+      ],
+      "contributions": [
+        "Vehicle and booking management functionality.",
+        "Smart Car Finder recommendation system.",
+        "Coupon management and validation.",
+        "Application authentication and access control.",
+        "Ongoing AI service architecture development."
+      ],
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Blade",
+        "JavaScript",
+        "Gemini AI",
+        "Git"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental"
+      ],
+      "featured": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": 2,
+      "title": "Object-Oriented Application Development",
+      "organization": "Academic & Independent Projects",
+      "organizationLogo": null,
+      "organizationUrl": null,
+      "type": "academic",
+      "status": "unspecified",
+      "location": null,
+      "locationType": null,
+      "startDate": null,
+      "endDate": null,
+      "description": "Applying object-oriented programming and structured software development concepts to console-based management systems and interactive applications.",
+      "responsibilities": [
+        "Design classes and reusable application components.",
+        "Implement object-oriented programming concepts.",
+        "Develop management system functionality.",
+        "Apply file handling and data management techniques.",
+        "Test and debug application behavior."
+      ],
+      "contributions": [
+        "Hospital Management System.",
+        "Hotel Room Management System.",
+        "Student Management System.",
+        "Quiz Management System.",
+        "Tic Tac Toe application."
+      ],
+      "technologies": [
+        "C++",
+        "OOP",
+        "STL",
+        "File Handling",
+        "GitHub"
+      ],
+      "relatedProjectSlugs": [
+        "hospital-management-system",
+        "hotel-room-management-system",
+        "student-management-system",
+        "quiz-management-system",
+        "tic-tac-toe-game"
+      ],
+      "featured": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": 3,
+      "title": "Interactive Web Application Development",
+      "organization": "Independent Development Projects",
+      "organizationLogo": null,
+      "organizationUrl": null,
+      "type": "independent",
+      "status": "unspecified",
+      "location": null,
+      "locationType": null,
+      "startDate": null,
+      "endDate": null,
+      "description": "Building interactive web applications to strengthen frontend development, responsive design and JavaScript programming skills.",
+      "responsibilities": [
+        "Develop responsive web interfaces.",
+        "Implement JavaScript application logic.",
+        "Work with DOM manipulation and browser events.",
+        "Create interactive user experiences.",
+        "Maintain project repositories using GitHub."
+      ],
+      "contributions": [
+        "Advanced JavaScript Quiz App.",
+        "Age Calculator.",
+        "JavaScript Calculator.",
+        "Random Color Generator.",
+        "Random Code Generator.",
+        "QR Code Generator."
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "PWA",
+        "GitHub"
+      ],
+      "relatedProjectSlugs": [
+        "advanced-javascript-quiz-app",
+        "age-calculator",
+        "javascript-calculator",
+        "random-color-generator",
+        "random-code-generator",
+        "qr-code-generator"
+      ],
+      "featured": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": 4,
+      "title": "Software Construction & Development",
+      "organization": "Academic Development",
+      "organizationLogo": null,
+      "organizationUrl": null,
+      "type": "academic",
+      "status": "ongoing",
+      "location": null,
+      "locationType": null,
+      "startDate": null,
+      "endDate": null,
+      "description": "Exploring software construction practices through Python programming, academic exercises and practical software service development.",
+      "responsibilities": [
+        "Develop practical Python applications.",
+        "Explore structured software construction.",
+        "Apply modular programming practices.",
+        "Maintain source code using version control."
+      ],
+      "contributions": [
+        "Software Construction Lab.",
+        "Gradebook Service."
+      ],
+      "technologies": [
+        "Python",
+        "Git",
+        "GitHub"
+      ],
+      "relatedProjectSlugs": [
+        "software-construction-lab",
+        "gradebook-service"
+      ],
+      "featured": false,
+      "isPlaceholder": false
+    }
+  ],
+  "portfolioAchievements": [
+    {
+      "id": 1,
+      "title": "Full-Stack Car Rental Platform",
+      "slug": "full-stack-car-rental-platform",
+      "description": "Development of a comprehensive vehicle rental platform combining customer-facing functionality, administrative management and structured business logic.",
+      "category": "project",
+      "type": "milestone",
+      "status": "in-progress",
+      "organization": null,
+      "date": null,
+      "image": null,
+      "evidenceUrl": null,
+      "highlights": [
+        "Full-stack Laravel application development.",
+        "Relational database implementation.",
+        "Vehicle and booking management.",
+        "Administrative dashboard development.",
+        "Application security and access control."
+      ],
+      "skills": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "Software Architecture"
+      ],
+      "relatedProjectSlug": "prestige-exotic-car-rental",
+      "featured": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": 2,
+      "title": "Object-Oriented Application Development",
+      "slug": "object-oriented-development",
+      "description": "Applying object-oriented programming principles to practical management systems and console-based software applications.",
+      "category": "technical",
+      "type": "milestone",
+      "status": "completed",
+      "organization": null,
+      "date": null,
+      "image": null,
+      "evidenceUrl": null,
+      "highlights": [
+        "Hospital Management System.",
+        "Hotel Room Management System.",
+        "Student Management System.",
+        "Quiz Management System.",
+        "Tic Tac Toe Game."
+      ],
+      "skills": [
+        "C++",
+        "OOP",
+        "STL",
+        "File Handling",
+        "Problem Solving"
+      ],
+      "relatedProjectSlug": "hospital-management-system",
+      "featured": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": 3,
+      "title": "Interactive JavaScript Applications",
+      "slug": "interactive-javascript-applications",
+      "description": "Development of interactive browser-based applications demonstrating practical JavaScript programming and frontend development concepts.",
+      "category": "project",
+      "type": "milestone",
+      "status": "completed",
+      "organization": null,
+      "date": null,
+      "image": null,
+      "evidenceUrl": null,
+      "highlights": [
+        "Advanced JavaScript Quiz App.",
+        "Age Calculator.",
+        "Random Color Generator.",
+        "Random Code Generator.",
+        "QR Code Generator."
+      ],
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "DOM Manipulation",
+        "PWA"
+      ],
+      "relatedProjectSlug": "advanced-javascript-quiz-app",
+      "featured": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": 4,
+      "title": "Gemini AI Integration",
+      "slug": "gemini-ai-integration",
+      "description": "Ongoing integration of artificial intelligence services into a Laravel-based car rental platform to support intelligent customer requirement processing and vehicle recommendations.",
+      "category": "technical",
+      "type": "milestone",
+      "status": "in-progress",
+      "organization": null,
+      "date": null,
+      "image": null,
+      "evidenceUrl": null,
+      "highlights": [
+        "AI-powered customer requirement extraction.",
+        "Gemini-to-Laravel service integration.",
+        "Structured AI response processing.",
+        "Intelligent vehicle recommendation development."
+      ],
+      "skills": [
+        "Gemini AI",
+        "Laravel",
+        "API Integration",
+        "Service Architecture"
+      ],
+      "relatedProjectSlug": "prestige-exotic-car-rental",
+      "featured": false,
+      "isPlaceholder": false
+    }
+  ],
+  "portfolioServices": [
+    {
+      "id": 1,
+      "title": "Full-Stack Web Development",
+      "slug": "full-stack-web-development",
+      "shortDescription": "Developing complete web applications with integrated frontend, backend and database functionality.",
+      "description": "Building structured web applications that combine responsive interfaces, business logic, authentication, database management and administrative functionality.",
+      "category": "web",
+      "readiness": "project-based",
+      "icon": "globe",
+      "image": null,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "React",
+        "TypeScript",
+        "MySQL",
+        "Tailwind CSS"
+      ],
+      "deliverables": [
+        "Responsive web application interfaces",
+        "Backend application functionality",
+        "Database design and integration",
+        "Authentication and authorization",
+        "Administrative dashboard",
+        "Application testing"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental"
+      ],
+      "featured": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": 2,
+      "title": "Frontend Development",
+      "slug": "frontend-development",
+      "shortDescription": "Creating responsive and interactive user interfaces using modern frontend technologies.",
+      "description": "Developing user-centered web interfaces with reusable components, responsive layouts, interactive functionality and modern styling practices.",
+      "category": "web",
+      "readiness": "project-based",
+      "icon": "frontend",
+      "image": null,
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "deliverables": [
+        "Responsive page layouts",
+        "Interactive user interfaces",
+        "Reusable frontend components",
+        "Dark and light theme support",
+        "Frontend form validation",
+        "Accessibility improvements"
+      ],
+      "relatedProjectSlugs": [
+        "advanced-javascript-quiz-app",
+        "age-calculator",
+        "javascript-calculator"
+      ],
+      "featured": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": 3,
+      "title": "Backend Development",
+      "slug": "backend-development",
+      "shortDescription": "Developing structured server-side functionality, application services and business logic.",
+      "description": "Implementing backend systems using Laravel, PHP and relational databases, with an emphasis on maintainable architecture and appropriate security practices.",
+      "category": "web",
+      "readiness": "project-based",
+      "icon": "backend",
+      "image": null,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "REST APIs",
+        "Eloquent ORM"
+      ],
+      "deliverables": [
+        "Application business logic",
+        "CRUD functionality",
+        "Authentication and access control",
+        "Server-side validation",
+        "Database relationships",
+        "API integration"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental"
+      ],
+      "featured": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": 4,
+      "title": "Database Design & Development",
+      "slug": "database-design-development",
+      "shortDescription": "Designing structured relational databases for efficient and organized information management.",
+      "description": "Applying relational database principles, data modeling, normalization and SQL to develop maintainable database structures for software applications.",
+      "category": "database",
+      "readiness": "project-based",
+      "icon": "database",
+      "image": null,
+      "technologies": [
+        "MySQL",
+        "SQL",
+        "ERD",
+        "Eloquent ORM"
+      ],
+      "deliverables": [
+        "Entity Relationship Diagrams",
+        "Relational database schemas",
+        "Database normalization",
+        "Primary and foreign key relationships",
+        "SQL queries",
+        "Application database integration"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental"
+      ],
+      "featured": false,
+      "isPlaceholder": false
+    },
+    {
+      "id": 5,
+      "title": "AI Integration & Intelligent Applications",
+      "slug": "ai-integration",
+      "shortDescription": "Exploring intelligent application functionality through AI services and API integration.",
+      "description": "Developing practical AI integration capabilities for structured requirement processing, intelligent recommendations and application automation.",
+      "category": "ai",
+      "readiness": "developing",
+      "icon": "ai",
+      "image": null,
+      "technologies": [
+        "Gemini AI",
+        "Laravel",
+        "PHP",
+        "API Integration",
+        "JSON"
+      ],
+      "deliverables": [
+        "AI integration prototypes",
+        "Structured response processing",
+        "Intelligent recommendation prototypes",
+        "Conversational application functionality",
+        "AI service architecture"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental"
+      ],
+      "featured": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": 6,
+      "title": "Software Maintenance & Debugging",
+      "slug": "software-maintenance",
+      "shortDescription": "Identifying application issues and improving existing software functionality.",
+      "description": "Exploring systematic debugging, application testing, code improvements and maintainability practices for existing software applications.",
+      "category": "maintenance",
+      "readiness": "project-based",
+      "icon": "maintenance",
+      "image": null,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "JavaScript",
+        "Git",
+        "GitHub"
+      ],
+      "deliverables": [
+        "Application issue investigation",
+        "Bug fixes",
+        "Code refactoring",
+        "Functional testing",
+        "Responsive design improvements",
+        "Basic security review"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental"
+      ],
+      "featured": false,
+      "isPlaceholder": false
+    },
+    {
+      "id": 7,
+      "title": "Object-Oriented Application Development",
+      "slug": "object-oriented-development",
+      "shortDescription": "Developing structured console-based applications using object-oriented programming.",
+      "description": "Applying C++ programming, object-oriented design and modular development techniques to practical management systems and software applications.",
+      "category": "desktop",
+      "readiness": "project-based",
+      "icon": "desktop",
+      "image": null,
+      "technologies": [
+        "C++",
+        "OOP",
+        "STL",
+        "File Handling"
+      ],
+      "deliverables": [
+        "Console-based software applications",
+        "Object-oriented class design",
+        "Management system functionality",
+        "Modular programming structures",
+        "File-based data persistence",
+        "Application testing"
+      ],
+      "relatedProjectSlugs": [
+        "hospital-management-system",
+        "hotel-room-management-system",
+        "student-management-system"
+      ],
+      "featured": false,
+      "isPlaceholder": false
+    },
+    {
+      "id": 8,
+      "title": "Mobile Application Development",
+      "slug": "mobile-application-development",
+      "shortDescription": "Exploring cross-platform mobile application development using Flutter and Dart.",
+      "description": "Developing mobile application prototypes and strengthening knowledge of reusable widgets, application navigation, user interfaces and mobile development practices.",
+      "category": "mobile",
+      "readiness": "developing",
+      "icon": "mobile",
+      "image": null,
+      "technologies": [
+        "Flutter",
+        "Dart"
+      ],
+      "deliverables": [
+        "Mobile application prototypes",
+        "Responsive mobile layouts",
+        "Reusable Flutter widgets",
+        "Application screen navigation",
+        "Interactive user interfaces"
+      ],
+      "relatedProjectSlugs": [],
+      "featured": false,
+      "isPlaceholder": false
+    }
+  ],
+  "developmentProcess": [
+    {
+      "id": 1,
+      "title": "Discovery & Requirements",
+      "description": "Understand the problem, project objectives, intended users and functional requirements.",
+      "icon": "discovery",
+      "activities": [
+        "Requirement gathering",
+        "Problem analysis",
+        "Project scope"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Planning & Architecture",
+      "description": "Plan the application structure, technologies, database design and development milestones.",
+      "icon": "architecture",
+      "activities": [
+        "System architecture",
+        "Database design",
+        "Technology selection"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "UI/UX Design",
+      "description": "Design intuitive application interfaces and meaningful user interactions.",
+      "icon": "design",
+      "activities": [
+        "Wireframes",
+        "Responsive layouts",
+        "User experience"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Application Development",
+      "description": "Implement the application using reusable components, structured business logic and appropriate development practices.",
+      "icon": "development",
+      "activities": [
+        "Frontend development",
+        "Backend development",
+        "Database integration"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Testing & Security",
+      "description": "Evaluate application functionality, investigate defects and review relevant security requirements.",
+      "icon": "testing",
+      "activities": [
+        "Functional testing",
+        "Debugging",
+        "Security review"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Deployment & Maintenance",
+      "description": "Prepare the application for deployment and plan future improvements according to project requirements.",
+      "icon": "deployment",
+      "activities": [
+        "Deployment preparation",
+        "Documentation",
+        "Maintenance planning"
+      ]
+    }
+  ],
+  "serviceFAQs": [
+    {
+      "id": 1,
+      "question": "What types of projects can you develop?",
+      "answer": "My development areas include full-stack web applications, interactive frontend interfaces, relational databases, C++ applications and developing AI and mobile application capabilities."
+    },
+    {
+      "id": 2,
+      "question": "Which technologies do you use?",
+      "answer": "My technology stack includes Laravel, PHP, MySQL, JavaScript, React, TypeScript, Tailwind CSS, C++, Flutter and Gemini AI. Technology selection depends on project requirements."
+    },
+    {
+      "id": 3,
+      "question": "How much does a project cost?",
+      "answer": "Project cost depends on the requirements, complexity, features and expected deliverables. Pricing can be discussed after reviewing the project scope."
+    },
+    {
+      "id": 4,
+      "question": "How long does development take?",
+      "answer": "Development duration depends on project size, technical complexity and availability. A realistic timeline can be discussed during project planning."
+    },
+    {
+      "id": 5,
+      "question": "Can you work with existing applications?",
+      "answer": "Existing applications can be reviewed to determine whether debugging, feature development, maintenance or code improvements are feasible."
+    },
+    {
+      "id": 6,
+      "question": "Can you integrate AI into an application?",
+      "answer": "I am developing practical experience with Gemini AI integration, structured response processing and intelligent recommendations. Feasibility depends on the specific use case."
+    },
+    {
+      "id": 7,
+      "question": "Can I view your previous projects?",
+      "answer": "Yes. The Projects page contains software applications, academic projects, GitHub repositories and available technical case studies."
+    },
+    {
+      "id": 8,
+      "question": "How can I discuss a project with you?",
+      "answer": "You can connect with me through my professional LinkedIn profile. A dedicated project inquiry form will also be available once the Contact functionality is implemented."
+    }
+  ],
+  "portfolioResume": {
+    "headline": "Software Engineering Student | Aspiring Full-Stack Developer",
+    "professionalSummary": "Software Engineering student with hands-on project experience in Laravel, PHP, MySQL, JavaScript and C++. Focused on developing structured, responsive and maintainable software applications. Currently expanding practical knowledge of React, TypeScript, Inertia.js and artificial intelligence integration.",
+    "careerObjective": "Seeking software development internships and junior developer opportunities to apply software engineering principles, contribute to practical applications and strengthen professional development skills.",
+    "skillGroups": [
+      {
+        "id": 1,
+        "title": "Programming Languages",
+        "skills": [
+          "C++",
+          "PHP",
+          "JavaScript",
+          "Python",
+          "HTML",
+          "CSS",
+          "Go (Foundational)"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Frontend Development",
+        "skills": [
+          "Responsive Web Design",
+          "Tailwind CSS",
+          "DOM Manipulation",
+          "React (Learning)",
+          "TypeScript (Learning)"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Backend Development",
+        "skills": [
+          "Laravel",
+          "PHP",
+          "Blade",
+          "MVC Architecture",
+          "Eloquent ORM",
+          "REST API Concepts"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Database Engineering",
+        "skills": [
+          "MySQL",
+          "SQL",
+          "ER Modeling",
+          "Database Normalization",
+          "Relational Databases"
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Software Engineering",
+        "skills": [
+          "Object-Oriented Programming",
+          "SOLID Principles",
+          "Design Patterns",
+          "UML",
+          "Requirements Analysis",
+          "Software Testing",
+          "Debugging"
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Artificial Intelligence",
+        "skills": [
+          "AI Fundamentals",
+          "Gemini API Integration (Developing)",
+          "Intelligent Recommendations",
+          "Structured AI Responses"
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Development Tools",
+        "skills": [
+          "Git",
+          "GitHub",
+          "Visual Studio Code",
+          "Composer",
+          "Vite (Learning)",
+          "Inertia.js (Learning)"
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Mobile Development",
+        "skills": [
+          "Flutter (Learning)",
+          "Dart (Learning)",
+          "Mobile UI Development"
+        ]
+      }
+    ],
+    "softSkills": [
+      "Problem Solving",
+      "Logical Thinking",
+      "Communication",
+      "Teamwork",
+      "Adaptability",
+      "Continuous Learning"
+    ],
+    "featuredProjectSlugs": [
+      "prestige-exotic-car-rental",
+      "advanced-javascript-quiz-app",
+      "hospital-management-system",
+      "gradebook-service"
+    ],
+    "additionalProjects": [
+      "Developer Portfolio — Laravel, React, TypeScript (Ongoing)",
+      "Ride Management System — C++ and OOP"
+    ]
+  },
+  "portfolioBlogPosts": [
+    {
+      "id": 1,
+      "title": "Building a Full-Stack Car Rental System with Laravel",
+      "slug": "building-car-rental-system-laravel",
+      "excerpt": "Explore the architecture, database relationships, booking management and intelligent functionality behind a Laravel-based car rental application.",
+      "category": "web",
+      "status": "draft",
+      "author": "Burhan Ahmad",
+      "coverImage": null,
+      "publishedAt": null,
+      "updatedAt": null,
+      "tags": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Full-Stack Development"
+      ],
+      "content": [
+        {
+          "id": 1,
+          "heading": "Introduction",
+          "paragraphs": [
+            "A modern car rental platform requires more than a simple vehicle catalog. It combines vehicle management, customer requirements, booking functionality, administrative operations and database management.",
+            "Prestige Exotic Car Rental is an independent software development project focused on applying Laravel and relational database concepts to a practical vehicle rental application.",
+            "This article explores the architectural concepts, development practices and technical considerations behind such a platform."
+          ]
+        },
+        {
+          "id": 2,
+          "heading": "Application Architecture",
+          "paragraphs": [
+            "Laravel provides a structured application development environment through the Model-View-Controller architectural pattern.",
+            "Models represent application data, controllers coordinate incoming requests and views present information to users. Service classes can be introduced to separate complex business logic from controllers.",
+            "Separating responsibilities improves maintainability and makes individual application features easier to test and extend."
+          ],
+          "codeLanguage": "PHP",
+          "code": "use App\\Http\\Controllers\\CarController;\n\nRoute::get('/cars', [\n    CarController::class,\n    'index'\n]);"
+        },
+        {
+          "id": 3,
+          "heading": "Relational Database Design",
+          "paragraphs": [
+            "A car rental application can use MySQL to manage vehicles, brands, categories, customers, bookings, reviews and promotional coupons.",
+            "Foreign keys connect related records, while database normalization helps reduce unnecessary duplication and maintain data consistency.",
+            "Laravel Eloquent provides an object-oriented approach to accessing database records and defining relationships."
+          ],
+          "codeLanguage": "PHP",
+          "code": "public function bookings()\n{\n    return $this->hasMany(Booking::class);\n}"
+        },
+        {
+          "id": 4,
+          "heading": "Booking and Availability Management",
+          "paragraphs": [
+            "One of the most important business requirements is preventing conflicting vehicle bookings.",
+            "The system must validate requested rental dates and check whether an existing booking overlaps the requested period.",
+            "Server-side validation is essential because frontend validation alone cannot protect application data. Concurrent booking requests also require appropriate transaction and locking strategies."
+          ]
+        },
+        {
+          "id": 5,
+          "heading": "Application Security",
+          "paragraphs": [
+            "Authentication, authorization, request validation and rate limiting are important considerations when developing a public web application.",
+            "Administrative functionality must be protected through appropriate access control. User input must be validated before it is used in business operations.",
+            "Security should be considered throughout development rather than treated as a single final activity."
+          ]
+        },
+        {
+          "id": 6,
+          "heading": "Artificial Intelligence Integration",
+          "paragraphs": [
+            "Artificial intelligence can enhance a car rental application by helping users express their vehicle requirements using natural language.",
+            "Gemini API integration is being explored to extract structured customer requirements and support intelligent vehicle recommendations.",
+            "AI-generated responses must be validated against application rules and actual database information before being used to recommend available vehicles."
+          ]
+        },
+        {
+          "id": 7,
+          "heading": "Testing and Future Improvements",
+          "paragraphs": [
+            "Functional testing helps evaluate booking management, authentication, administrative functionality and customer interactions.",
+            "Future improvements can include additional automated tests, performance optimization, improved AI orchestration and more comprehensive application monitoring."
+          ]
+        },
+        {
+          "id": 8,
+          "heading": "Conclusion",
+          "paragraphs": [
+            "Developing a full-stack car rental platform provides practical opportunities to apply software engineering, database design, application security and modern web development concepts.",
+            "The project demonstrates how individual technologies can work together to address practical business requirements while supporting continuous learning and improvement."
+          ]
+        }
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental"
+      ],
+      "featured": true,
+      "isPlaceholder": true
+    },
+    {
+      "id": 2,
+      "title": "Understanding SOLID Principles with C++",
+      "slug": "understanding-solid-principles-cpp",
+      "excerpt": "An introduction to the five SOLID design principles and how they support maintainable object-oriented software development.",
+      "category": "software-engineering",
+      "status": "draft",
+      "author": "Burhan Ahmad",
+      "coverImage": null,
+      "publishedAt": null,
+      "updatedAt": null,
+      "tags": [
+        "C++",
+        "SOLID",
+        "OOP",
+        "Design Patterns"
+      ],
+      "content": [],
+      "relatedProjectSlugs": [],
+      "featured": false,
+      "isPlaceholder": true
+    },
+    {
+      "id": 3,
+      "title": "Integrating Gemini AI into Laravel Applications",
+      "slug": "integrating-gemini-ai-laravel",
+      "excerpt": "Exploring intelligent application development through AI API integration, structured response processing and Laravel service architecture.",
+      "category": "ai",
+      "status": "draft",
+      "author": "Burhan Ahmad",
+      "coverImage": null,
+      "publishedAt": null,
+      "updatedAt": null,
+      "tags": [
+        "Gemini AI",
+        "Laravel",
+        "PHP",
+        "API Integration"
+      ],
+      "content": [],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental"
+      ],
+      "featured": true,
+      "isPlaceholder": true
+    },
+    {
+      "id": 4,
+      "title": "React and TypeScript: My Learning Journey",
+      "slug": "react-typescript-learning-journey",
+      "excerpt": "Exploring reusable React components, TypeScript type safety, state management and modern frontend development practices.",
+      "category": "web",
+      "status": "draft",
+      "author": "Burhan Ahmad",
+      "coverImage": null,
+      "publishedAt": null,
+      "updatedAt": null,
+      "tags": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Inertia.js"
+      ],
+      "content": [],
+      "relatedProjectSlugs": [],
+      "featured": false,
+      "isPlaceholder": true
+    },
+    {
+      "id": 5,
+      "title": "MySQL Database Normalization Explained",
+      "slug": "mysql-database-normalization",
+      "excerpt": "Understanding relational database design, functional dependencies and normalization from First Normal Form to BCNF.",
+      "category": "database",
+      "status": "draft",
+      "author": "Burhan Ahmad",
+      "coverImage": null,
+      "publishedAt": null,
+      "updatedAt": null,
+      "tags": [
+        "MySQL",
+        "SQL",
+        "DBMS",
+        "Normalization"
+      ],
+      "content": [],
+      "relatedProjectSlugs": [],
+      "featured": false,
+      "isPlaceholder": true
+    },
+    {
+      "id": 6,
+      "title": "Understanding MVC Architecture in Laravel",
+      "slug": "understanding-mvc-laravel",
+      "excerpt": "Learn how Models, Views and Controllers separate application responsibilities and support structured software architecture.",
+      "category": "software-engineering",
+      "status": "draft",
+      "author": "Burhan Ahmad",
+      "coverImage": null,
+      "publishedAt": null,
+      "updatedAt": null,
+      "tags": [
+        "Laravel",
+        "MVC",
+        "PHP",
+        "Software Architecture"
+      ],
+      "content": [],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental"
+      ],
+      "featured": false,
+      "isPlaceholder": true
+    },
+    {
+      "id": 7,
+      "title": "Building Mobile Applications with Flutter",
+      "slug": "building-mobile-applications-flutter",
+      "excerpt": "Exploring Flutter widgets, application layouts, screen navigation and cross-platform mobile development concepts.",
+      "category": "mobile",
+      "status": "draft",
+      "author": "Burhan Ahmad",
+      "coverImage": null,
+      "publishedAt": null,
+      "updatedAt": null,
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Mobile Development"
+      ],
+      "content": [],
+      "relatedProjectSlugs": [],
+      "featured": false,
+      "isPlaceholder": true
+    },
+    {
+      "id": 8,
+      "title": "Git and GitHub for Software Developers",
+      "slug": "git-github-software-developers",
+      "excerpt": "An introduction to version control, repositories, commits, branches and collaborative software development workflows.",
+      "category": "tools",
+      "status": "draft",
+      "author": "Burhan Ahmad",
+      "coverImage": null,
+      "publishedAt": null,
+      "updatedAt": null,
+      "tags": [
+        "Git",
+        "GitHub",
+        "Version Control"
+      ],
+      "content": [],
+      "relatedProjectSlugs": [],
+      "featured": false,
+      "isPlaceholder": true
+    }
+  ],
+  "portfolioAbout": {
+    "heading": "Building software with purpose.",
+    "paragraphs": [
+      "I am a Software Engineering student from Malakand, currently pursuing my education in Islamabad, Pakistan. I am passionate about software development, problem-solving and building modern digital solutions.",
+      "My development journey includes object-oriented programming, database management, web development, software design and artificial intelligence. I enjoy transforming ideas into practical applications while focusing on clean code, maintainability and security.",
+      "Through academic and personal projects, I continuously strengthen my technical knowledge and explore modern development technologies, including Laravel, React, TypeScript and MySQL."
+    ],
+    "careerObjective": "My goal is to become a skilled Full-Stack Software Developer capable of designing, developing and delivering secure, scalable and intelligent software solutions.",
+    "details": [
+      {
+        "id": 1,
+        "label": "From",
+        "value": "Malakand, Pakistan",
+        "icon": "location"
+      },
+      {
+        "id": 2,
+        "label": "Currently Based In",
+        "value": "Islamabad, Pakistan",
+        "icon": "location"
+      },
+      {
+        "id": 3,
+        "label": "Education",
+        "value": "Software Engineering",
+        "icon": "education"
+      },
+      {
+        "id": 4,
+        "label": "Career Focus",
+        "value": "Full-Stack Development",
+        "icon": "career"
+      }
+    ],
+    "specializations": [
+      {
+        "id": 1,
+        "title": "Full-Stack Development",
+        "description": "Building responsive and functional web applications using modern frontend and backend technologies.",
+        "icon": "development"
+      },
+      {
+        "id": 2,
+        "title": "Software Architecture",
+        "description": "Applying software design principles, design patterns and modular architecture to create maintainable applications.",
+        "icon": "architecture"
+      },
+      {
+        "id": 3,
+        "title": "Database Engineering",
+        "description": "Designing relational databases, managing structured information and developing efficient data-driven applications.",
+        "icon": "database"
+      },
+      {
+        "id": 4,
+        "title": "Artificial Intelligence",
+        "description": "Exploring intelligent systems, AI algorithms and practical AI integration in modern software applications.",
+        "icon": "ai"
+      }
+    ]
+  },
+  "portfolioPhilosophy": [
+    {
+      "id": 1,
+      "title": "Clean & Maintainable Code",
+      "description": "Writing structured, readable and reusable code by applying software engineering principles and appropriate design patterns.",
+      "icon": "code"
+    },
+    {
+      "id": 2,
+      "title": "Security First",
+      "description": "Considering authentication, authorization, data validation and secure development practices throughout the software development process.",
+      "icon": "security"
+    },
+    {
+      "id": 3,
+      "title": "Scalable Architecture",
+      "description": "Designing modular applications with clear responsibilities and maintainable structures that support future improvements.",
+      "icon": "architecture"
+    },
+    {
+      "id": 4,
+      "title": "Continuous Learning",
+      "description": "Continuously exploring new technologies, development methodologies and modern software engineering practices.",
+      "icon": "learning"
+    },
+    {
+      "id": 5,
+      "title": "User-Centered Development",
+      "description": "Focusing on accessibility, responsiveness, usability and meaningful experiences for application users.",
+      "icon": "users"
+    },
+    {
+      "id": 6,
+      "title": "Intelligent Innovation",
+      "description": "Exploring artificial intelligence and automation to develop practical solutions for real-world problems.",
+      "icon": "innovation"
+    }
+  ],
+  "technicalCompetencies": [
+    {
+      "id": 1,
+      "title": "Software Architecture",
+      "description": "Exploring modular software architecture, design principles and maintainable application structures.",
+      "icon": "architecture",
+      "skills": [
+        "SOLID Principles",
+        "Design Patterns",
+        "MVC Architecture",
+        "UML"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Frontend Development",
+      "description": "Developing responsive and interactive user interfaces with modern frontend technologies.",
+      "icon": "frontend",
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Backend Development",
+      "description": "Building application logic, server-side functionality and structured backend services.",
+      "icon": "backend",
+      "skills": [
+        "PHP",
+        "Laravel",
+        "REST APIs",
+        "MVC",
+        "Authentication"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Database Engineering",
+      "description": "Working with relational database design, structured information and database management principles.",
+      "icon": "database",
+      "skills": [
+        "MySQL",
+        "SQL",
+        "ERD",
+        "Normalization",
+        "Relationships"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Application Security",
+      "description": "Applying and exploring secure software development practices to protect applications and user information.",
+      "icon": "security",
+      "skills": [
+        "Authentication",
+        "Authorization",
+        "Validation",
+        "CSRF Protection",
+        "Rate Limiting"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Software Testing",
+      "description": "Understanding software quality assurance through systematic testing and application verification.",
+      "icon": "testing",
+      "skills": [
+        "Functional Testing",
+        "Test Cases",
+        "Debugging",
+        "Quality Assurance"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Artificial Intelligence",
+      "description": "Exploring intelligent algorithms, AI-powered applications and practical artificial intelligence integration.",
+      "icon": "ai",
+      "skills": [
+        "AI Algorithms",
+        "Machine Learning Concepts",
+        "Gemini Integration",
+        "Intelligent Systems"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Development Tools",
+      "description": "Using modern development tools to manage source code, dependencies and application development workflows.",
+      "icon": "tools",
+      "skills": [
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Composer",
+        "Vite"
+      ]
+    }
+  ],
+  "learningRoadmap": [
+    {
+      "id": 1,
+      "title": "Modern Frontend Development",
+      "description": "Strengthening knowledge of modern frontend architecture, reusable components and type-safe application development.",
+      "status": "in-progress",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Inertia.js"
+      ],
+      "icon": "frontend"
+    },
+    {
+      "id": 2,
+      "title": "Advanced Backend Architecture",
+      "description": "Exploring advanced backend development, modular services, application performance and scalable systems.",
+      "status": "in-progress",
+      "technologies": [
+        "Laravel",
+        "REST APIs",
+        "MySQL",
+        "Redis"
+      ],
+      "icon": "backend"
+    },
+    {
+      "id": 3,
+      "title": "Intelligent Application Development",
+      "description": "Exploring practical artificial intelligence integration, intelligent workflows and automation.",
+      "status": "in-progress",
+      "technologies": [
+        "Gemini",
+        "AI Integration",
+        "Automation"
+      ],
+      "icon": "ai"
+    },
+    {
+      "id": 4,
+      "title": "DevOps & Production Engineering",
+      "description": "Developing future knowledge of automated deployment, infrastructure, production monitoring and application delivery.",
+      "status": "planned",
+      "technologies": [
+        "Docker",
+        "CI/CD",
+        "GitHub Actions",
+        "Linux"
+      ],
+      "icon": "deployment"
+    }
+  ],
+  "contactOpportunities": [
+    "Software development opportunities",
+    "Internships and junior developer roles",
+    "Freelance project discussions",
+    "Technical collaborations",
+    "Full-stack application development",
+    "Software engineering discussions"
+  ]
+}

@@ -1,0 +1,415 @@
+/* =========================================
+   SEMESTER PERFORMANCE
+========================================= */
+
+.semester-chart-card,
+.semester-results-card {
+    margin-top: 30px;
+
+    padding: clamp(20px, 4vw, 36px);
+
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-lg);
+
+    box-shadow: var(--portfolio-shadow-sm);
+}
+
+/* =========================================
+   CARD HEADING
+========================================= */
+
+.semester-card-heading {
+    margin-bottom: 32px;
+}
+
+.semester-card-heading h3 {
+    margin-bottom: 10px;
+
+    color: var(--portfolio-text);
+
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 750;
+}
+
+.semester-card-heading p {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   CHART CONTAINER
+========================================= */
+
+.semester-chart-scroll {
+    overflow-x: auto;
+
+    padding-top: 25px;
+    padding-bottom: 10px;
+}
+
+.semester-chart {
+    display: flex;
+
+    gap: 16px;
+
+    width: 100%;
+}
+
+/* =========================================
+   CHART AXIS
+========================================= */
+
+.semester-chart-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    width: 30px;
+    height: 260px;
+
+    color: var(--portfolio-text-muted);
+
+    font-size: 12px;
+}
+
+/* =========================================
+   CHART CONTENT
+========================================= */
+
+.semester-chart-content {
+    position: relative;
+
+    display: flex;
+    justify-content: space-around;
+
+    flex: 1;
+
+    gap: 14px;
+
+    padding-inline: 12px;
+}
+
+.semester-chart-gridlines {
+    position: absolute;
+
+    inset: 0 0 auto 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    height: 260px;
+
+    pointer-events: none;
+}
+
+.semester-chart-gridlines > div {
+    border-top: 1px dashed var(--portfolio-border);
+}
+
+.semester-chart-group {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: 15px;
+}
+
+/* =========================================
+   GPA AND CGPA BARS
+========================================= */
+
+.semester-chart-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    gap: 8px;
+
+    height: 260px;
+}
+
+.semester-bar {
+    position: relative;
+
+    width: 34%;
+    max-width: 48px;
+
+    border-radius: 6px 6px 0 0;
+
+    transition:
+        height 500ms ease,
+        opacity 200ms ease;
+}
+
+.semester-bar:hover {
+    opacity: 0.75;
+}
+
+.semester-bar-gpa {
+    background: var(--portfolio-primary);
+}
+
+.semester-bar-cgpa {
+    background: var(--portfolio-accent);
+}
+
+.semester-bar > span {
+    position: absolute;
+
+    bottom: calc(100% + 8px);
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: var(--portfolio-text);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.semester-chart-label {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+/* =========================================
+   CHART LEGEND
+========================================= */
+
+.semester-chart-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    margin-top: 28px;
+}
+
+.semester-chart-legend > span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: 13px;
+}
+
+.semester-chart-legend i {
+    display: inline-block;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 3px;
+}
+
+.semester-legend-gpa {
+    background: var(--portfolio-primary);
+}
+
+.semester-legend-cgpa {
+    background: var(--portfolio-accent);
+}
+
+/* =========================================
+   SEMESTER RESULTS TABLE
+========================================= */
+
+.semester-table-wrapper {
+    overflow-x: auto;
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 12px;
+}
+
+.semester-table {
+    width: 100%;
+    min-width: 500px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+.semester-table thead {
+    background: var(--portfolio-surface-hover);
+}
+
+.semester-table th,
+.semester-table td {
+    padding: 18px 22px;
+
+    border-bottom: 1px solid var(--portfolio-border);
+
+    font-size: 14px;
+}
+
+.semester-table thead th {
+    color: var(--portfolio-text-muted);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.semester-table tbody th {
+    color: var(--portfolio-text);
+
+    font-weight: 600;
+}
+
+.semester-table tbody tr:last-child td,
+.semester-table tbody tr:last-child th {
+    border-bottom: none;
+}
+
+.semester-table tbody tr:hover {
+    background: var(--portfolio-surface-hover);
+}
+
+.semester-gpa-value {
+    color: var(--portfolio-primary);
+
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.semester-cgpa-value {
+    color: var(--portfolio-accent);
+
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   SEMESTER STATUS
+========================================= */
+
+.semester-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.semester-status-completed {
+    color: var(--portfolio-success);
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-success) 10%,
+        transparent
+    );
+}
+
+.semester-status-in-progress {
+    color: var(--portfolio-primary);
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-primary) 12%,
+        transparent
+    );
+}
+
+.semester-status-upcoming {
+    color: var(--portfolio-text-muted);
+
+    background: var(--portfolio-surface-hover);
+}
+
+.semester-results-note {
+    margin-top: 22px;
+
+    color: var(--portfolio-text-muted);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 640px) {
+
+    .semester-chart-card,
+    .semester-results-card {
+        padding: 18px;
+
+        margin-top: 22px;
+    }
+
+    .semester-chart-content {
+        gap: 8px;
+
+        padding-inline: 4px;
+    }
+
+    .semester-chart-axis {
+        height: 200px;
+    }
+
+    .semester-chart-gridlines,
+    .semester-chart-bars {
+        height: 200px;
+    }
+
+    .semester-chart-bars {
+        gap: 5px;
+    }
+
+    .semester-bar > span {
+        font-size: 10px;
+    }
+
+    .semester-chart-label {
+        font-size: 11px;
+    }
+
+    .semester-table th,
+    .semester-table td {
+        padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .semester-bar {
+        transition: none;
+    }
+}

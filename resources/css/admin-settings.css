@@ -1,0 +1,435 @@
+
+/* ==================================================
+   PORTFOLIO STUDIO — ACCOUNT SETTINGS
+================================================== */
+
+.admin-settings {
+    --settings-bg: #f5f7fb;
+    --settings-card: #ffffff;
+    --settings-input: #f8fafc;
+    --settings-hover: #eef2ff;
+    --settings-border: #e2e8f0;
+    --settings-text: #172033;
+    --settings-muted: #64748b;
+    --settings-primary: #6455df;
+    --settings-primary-hover: #5344cc;
+    --settings-primary-soft: #eeebff;
+    --settings-danger: #dc2626;
+    --settings-danger-soft: #fef2f2;
+    --settings-radius: 14px;
+    --settings-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+
+    min-height: 100vh;
+    width: 100%;
+    padding: 32px;
+    background: var(--settings-bg);
+    color: var(--settings-text);
+    font-family: inherit;
+}
+
+/* ==================================================
+   DARK MODE
+================================================== */
+
+.dark .admin-settings {
+    --settings-bg: #0d111c;
+    --settings-card: #161d2b;
+    --settings-input: #101724;
+    --settings-hover: #20283a;
+    --settings-border: #293346;
+    --settings-text: #f1f5f9;
+    --settings-muted: #94a3b8;
+    --settings-primary: #7667ed;
+    --settings-primary-hover: #8b7df5;
+    --settings-primary-soft: #292648;
+    --settings-danger: #fb7185;
+    --settings-danger-soft: #301b27;
+    --settings-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================================================
+   PAGE HEADER
+================================================== */
+
+.admin-settings h1 {
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    color: var(--settings-text);
+}
+
+.admin-settings h2 {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--settings-text);
+}
+
+.admin-settings h3 {
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--settings-text);
+}
+
+.admin-settings p {
+    color: var(--settings-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ==================================================
+   SETTINGS NAVIGATION
+================================================== */
+
+.admin-settings nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--settings-border);
+    border-radius: var(--settings-radius);
+    background: var(--settings-card);
+}
+
+.admin-settings nav a,
+.admin-settings nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 45px;
+    width: 100%;
+    padding: 11px 15px;
+    border-radius: 9px;
+    color: var(--settings-muted);
+    font-size: 14px;
+    font-weight: 550;
+    text-align: left;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.admin-settings nav a:hover,
+.admin-settings nav button:hover {
+    color: var(--settings-primary);
+    background: var(--settings-hover);
+}
+
+.admin-settings nav a[aria-current="page"],
+.admin-settings nav a.bg-muted,
+.admin-settings nav button[data-state="active"] {
+    background: var(--settings-primary-soft);
+    color: var(--settings-primary);
+    font-weight: 650;
+}
+
+/* ==================================================
+   CONTENT PANELS
+================================================== */
+
+.admin-settings section {
+    padding: 28px;
+    border: 1px solid var(--settings-border);
+    border-radius: var(--settings-radius);
+    background: var(--settings-card);
+    box-shadow: var(--settings-shadow);
+}
+
+.admin-settings section + section {
+    margin-top: 24px;
+}
+
+/* ==================================================
+   FORMS
+================================================== */
+
+.admin-settings form {
+    width: 100%;
+}
+
+.admin-settings label {
+    display: inline-block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--settings-text);
+}
+
+.admin-settings input:not([type="checkbox"]):not([type="radio"]),
+.admin-settings textarea,
+.admin-settings select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 15px;
+    background: var(--settings-input);
+    border: 1px solid var(--settings-border);
+    border-radius: 9px;
+    color: var(--settings-text);
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.admin-settings textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.admin-settings input::placeholder,
+.admin-settings textarea::placeholder {
+    color: var(--settings-muted);
+    opacity: 0.8;
+}
+
+.admin-settings input:focus,
+.admin-settings textarea:focus,
+.admin-settings select:focus {
+    border-color: var(--settings-primary);
+    box-shadow: 0 0 0 3px var(--settings-primary-soft);
+}
+
+.admin-settings input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.admin-settings input[aria-invalid="true"] {
+    border-color: var(--settings-danger);
+}
+
+/* ==================================================
+   PRIMARY BUTTONS
+================================================== */
+
+.admin-settings button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 22px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--settings-primary);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-settings button[type="submit"]:hover {
+    background: var(--settings-primary-hover);
+    transform: translateY(-1px);
+}
+
+.admin-settings button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+.admin-settings button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==================================================
+   SECONDARY BUTTONS
+================================================== */
+
+.admin-settings button[data-variant="outline"],
+.admin-settings button[data-variant="secondary"] {
+    border: 1px solid var(--settings-border);
+    border-radius: 9px;
+    background: var(--settings-card);
+    color: var(--settings-text);
+    transition: all 0.2s ease;
+}
+
+.admin-settings button[data-variant="outline"]:hover,
+.admin-settings button[data-variant="secondary"]:hover {
+    background: var(--settings-hover);
+    border-color: var(--settings-primary);
+}
+
+/* ==================================================
+   SECURITY AND PASSWORD SETTINGS
+================================================== */
+
+.admin-settings input[type="password"] {
+    letter-spacing: 2px;
+}
+
+.admin-settings input[type="checkbox"],
+.admin-settings input[type="radio"] {
+    accent-color: var(--settings-primary);
+}
+
+.admin-settings [role="switch"][data-state="checked"] {
+    background: var(--settings-primary);
+}
+
+/* ==================================================
+   APPEARANCE SETTINGS
+================================================== */
+
+.admin-settings [role="tablist"] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px;
+    border: 1px solid var(--settings-border);
+    border-radius: 10px;
+    background: var(--settings-input);
+}
+
+.admin-settings [role="tab"] {
+    padding: 9px 16px;
+    border-radius: 7px;
+    color: var(--settings-muted);
+    font-size: 14px;
+    font-weight: 550;
+}
+
+.admin-settings [role="tab"][data-state="active"] {
+    background: var(--settings-primary-soft);
+    color: var(--settings-primary);
+}
+
+/* ==================================================
+   DELETE ACCOUNT / DANGER ZONE
+================================================== */
+
+.admin-settings .settings-danger-zone {
+    margin-top: 30px;
+    padding: 24px;
+    background: var(--settings-danger-soft);
+    border: 1px solid var(--settings-danger);
+    border-radius: var(--settings-radius);
+}
+
+.admin-settings .settings-danger-zone h2,
+.admin-settings .settings-danger-zone h3 {
+    color: var(--settings-danger);
+}
+
+.admin-settings button[data-variant="destructive"] {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 10px 18px;
+    font-weight: 600;
+}
+
+.admin-settings button[data-variant="destructive"]:hover {
+    background: #b91c1c;
+}
+
+/* ==================================================
+   SEPARATORS AND VALIDATION
+================================================== */
+
+.admin-settings hr,
+.admin-settings [role="separator"] {
+    border-color: var(--settings-border);
+    background: var(--settings-border);
+}
+
+.admin-settings [role="alert"] {
+    font-size: 13px;
+}
+
+.admin-settings .text-destructive {
+    color: var(--settings-danger);
+}
+
+/* ==================================================
+   ACCESSIBILITY
+================================================== */
+
+.admin-settings a:focus-visible,
+.admin-settings button:focus-visible {
+    outline: 2px solid var(--settings-primary);
+    outline-offset: 3px;
+}
+
+/* ==================================================
+   RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 1024px) {
+    .admin-settings {
+        padding: 24px;
+    }
+
+    .admin-settings section {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-settings {
+        padding: 18px;
+    }
+
+    .admin-settings h1 {
+        font-size: 25px;
+    }
+
+    .admin-settings h2 {
+        font-size: 21px;
+    }
+
+    .admin-settings nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .admin-settings nav a,
+    .admin-settings nav button {
+        width: auto;
+        flex: 1;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    .admin-settings section {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-settings {
+        padding: 12px;
+    }
+
+    .admin-settings section {
+        padding: 16px;
+    }
+
+    .admin-settings input,
+    .admin-settings select,
+    .admin-settings textarea {
+        font-size: 16px;
+    }
+
+    .admin-settings button[type="submit"] {
+        width: 100%;
+    }
+
+    .admin-settings .settings-danger-zone {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-settings *,
+    .admin-settings *::before,
+    .admin-settings *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

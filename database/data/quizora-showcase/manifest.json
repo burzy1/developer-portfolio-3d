@@ -1,0 +1,22 @@
+[
+  {
+    "filename": "01-home.webp",
+    "caption": "Public landing page rendered from the included template; the practice card is illustrative.",
+    "sha256": "5b59d8a0c0fe8a13325e51c1236a4f71f51712c88ce2e5fe8c0d1161cc088503"
+  },
+  {
+    "filename": "02-student-dashboard.webp",
+    "caption": "Actual React student workspace rendered using synthetic example activity.",
+    "sha256": "bdb46ad1dec49539e9549b8fc4c6285d90d1eabf15e6ca769e8fc28ef405a4ef"
+  },
+  {
+    "filename": "03-assessment.webp",
+    "caption": "Actual timed practice interface using a synthetic question/attempt fixture.",
+    "sha256": "24f0775c9519707cd15e98ea7493f062d2b17dfcd3c341dfd809f6e598770563"
+  },
+  {
+    "filename": "04-answer-review.webp",
+    "caption": "Actual React result/review interface using synthetic scoring fixtures.",
+    "sha256": "3aff0f657698500c55fbbf1692b3a792e8fa6751295380435eb385c26f8bdcce"
+  }
+]

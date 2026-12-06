@@ -1,0 +1,386 @@
+/* =========================================
+   PROFESSIONAL TECHNOLOGY STACK
+========================================= */
+
+.technology-section {
+    position: relative;
+
+    background: var(--portfolio-bg);
+
+    border-top: 1px solid var(--portfolio-border);
+
+    scroll-margin-top: 85px;
+}
+
+/* Section Heading */
+
+.technology-heading {
+    max-width: 760px;
+
+    margin-inline: auto;
+    margin-bottom: 45px;
+
+    text-align: center;
+}
+
+.technology-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+    color: var(--portfolio-accent);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.technology-heading h2 {
+    margin-bottom: 18px;
+
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 750;
+
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.technology-heading p {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Category Filters */
+
+.technology-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 32px;
+}
+
+.technology-filter {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    background: var(--portfolio-surface);
+    color: var(--portfolio-text-secondary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background var(--portfolio-transition),
+        color var(--portfolio-transition),
+        border-color var(--portfolio-transition);
+}
+
+.technology-filter:hover {
+    color: var(--portfolio-primary);
+
+    border-color: var(--portfolio-primary);
+}
+
+.technology-filter-active,
+.technology-filter-active:hover {
+    background: var(--portfolio-primary);
+    color: var(--portfolio-on-primary);
+
+    border-color: var(--portfolio-primary);
+}
+
+.technology-filter-count {
+    padding: 2px 7px;
+
+    background: color-mix(
+        in srgb,
+        currentColor 12%,
+        transparent
+    );
+
+    border-radius: 20px;
+
+    font-size: 10px;
+}
+
+/* Results Information */
+
+.technology-results {
+    margin-bottom: 18px;
+
+    color: var(--portfolio-text-muted);
+
+    font-size: 13px;
+}
+
+/* Technology Grid */
+
+.technology-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+/* Technology Cards */
+
+.technology-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 200px;
+
+    padding: 24px;
+
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-lg);
+
+    box-shadow: var(--portfolio-shadow-sm);
+
+    transition:
+        transform var(--portfolio-transition),
+        border-color var(--portfolio-transition),
+        box-shadow var(--portfolio-transition);
+
+    animation: technology-reveal 400ms ease both;
+}
+
+.technology-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--portfolio-primary);
+
+    box-shadow: var(--portfolio-shadow-md);
+}
+
+.technology-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+/* Technology Icons */
+
+.technology-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    background: color-mix(
+        in srgb,
+        currentColor 10%,
+        var(--portfolio-surface)
+    );
+
+    border-radius: 15px;
+}
+
+.technology-card:hover .technology-icon svg {
+    transform: scale(1.1);
+}
+
+.technology-icon svg {
+    transition: transform var(--portfolio-transition);
+}
+
+/* Learning Status */
+
+.technology-status {
+    display: inline-flex;
+
+    padding: 5px 9px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.technology-status-practicing {
+    color: var(--portfolio-success);
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-success) 10%,
+        transparent
+    );
+}
+
+.technology-status-learning {
+    color: var(--portfolio-warning);
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-warning) 10%,
+        transparent
+    );
+}
+
+/* Card Text */
+
+.technology-card h3 {
+    margin-bottom: 8px;
+
+    color: var(--portfolio-text);
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.technology-card p {
+    margin-bottom: 20px;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.technology-card-category {
+    width: fit-content;
+
+    margin-top: auto;
+    padding: 5px 10px;
+
+    background: var(--portfolio-surface-hover);
+    color: var(--portfolio-text-muted);
+
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* Bottom CTA */
+
+.technology-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-top: 45px;
+
+    text-align: center;
+}
+
+.technology-bottom p {
+    color: var(--portfolio-text-muted);
+
+    font-size: 14px;
+}
+
+/* Animation */
+
+@keyframes technology-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+
+@media (max-width: 1100px) {
+    .technology-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .technology-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    .technology-card {
+        padding: 18px;
+    }
+
+    .technology-filter {
+        padding: 9px 13px;
+
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .technology-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .technology-card {
+        min-height: 190px;
+
+        padding: 14px;
+    }
+
+    .technology-card h3 {
+        font-size: 16px;
+    }
+
+    .technology-card p {
+        font-size: 12px;
+    }
+
+    .technology-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .technology-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .technology-status {
+        font-size: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .technology-card {
+        animation: none;
+    }
+}

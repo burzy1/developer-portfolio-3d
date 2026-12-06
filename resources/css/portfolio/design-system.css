@@ -1,0 +1,247 @@
+.portfolio-root {
+    --portfolio-bg: #f8fafc;
+    --portfolio-surface: #ffffff;
+    --portfolio-surface-hover: #f1f5f9;
+
+    --portfolio-primary: #4f46e5;
+    --portfolio-primary-hover: #4338ca;
+    --portfolio-secondary: #7c3aed;
+    --portfolio-accent: #0e7490;
+    --portfolio-on-primary: #ffffff;
+
+    --portfolio-text: #0f172a;
+    --portfolio-text-secondary: #475569;
+    --portfolio-text-muted: #64748b;
+
+    --portfolio-border: #e2e8f0;
+
+    --portfolio-success: #047857;
+    --portfolio-warning: #b45309;
+    --portfolio-danger: #dc2626;
+
+    --portfolio-gradient: linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed,
+        #0e7490
+    );
+
+    --portfolio-shadow-sm:
+        0 2px 8px rgba(15, 23, 42, 0.05);
+
+    --portfolio-shadow-md:
+        0 8px 24px rgba(15, 23, 42, 0.08);
+
+    --portfolio-shadow-lg:
+        0 20px 50px rgba(15, 23, 42, 0.12);
+
+    --portfolio-radius-sm: 8px;
+    --portfolio-radius-md: 12px;
+    --portfolio-radius-lg: 20px;
+    --portfolio-radius-xl: 28px;
+
+    --portfolio-transition: 250ms ease;
+    --portfolio-container: 1280px;
+
+    min-height: 100dvh;
+
+    background: var(--portfolio-bg);
+    color: var(--portfolio-text);
+
+    font-family: var(--font-sans);
+}
+
+/* ==============================
+   DARK THEME
+============================== */
+
+.dark .portfolio-root {
+    --portfolio-bg: #080b14;
+    --portfolio-surface: #111827;
+    --portfolio-surface-hover: #1e293b;
+
+    --portfolio-primary: #818cf8;
+    --portfolio-primary-hover: #a5b4fc;
+    --portfolio-secondary: #a78bfa;
+    --portfolio-accent: #22d3ee;
+    --portfolio-on-primary: #080b14;
+
+    --portfolio-text: #f8fafc;
+    --portfolio-text-secondary: #cbd5e1;
+    --portfolio-text-muted: #94a3b8;
+
+    --portfolio-border: #263244;
+
+    --portfolio-success: #34d399;
+    --portfolio-warning: #fbbf24;
+    --portfolio-danger: #f87171;
+
+    --portfolio-gradient: linear-gradient(
+        135deg,
+        #818cf8,
+        #a78bfa,
+        #22d3ee
+    );
+
+    --portfolio-shadow-sm:
+        0 2px 8px rgba(0, 0, 0, 0.15);
+
+    --portfolio-shadow-md:
+        0 8px 24px rgba(0, 0, 0, 0.25);
+
+    --portfolio-shadow-lg:
+        0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* ==============================
+   CONTAINER
+============================== */
+
+.portfolio-container {
+    width: min(100% - 2rem, var(--portfolio-container));
+    margin-inline: auto;
+}
+
+/* ==============================
+   SECTION SPACING
+============================== */
+
+.portfolio-section {
+    padding-block: clamp(48px, 7vw, 100px);
+}
+
+/* ==============================
+   GRADIENT TEXT
+============================== */
+
+.portfolio-gradient-text {
+    background: var(--portfolio-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* ==============================
+   REUSABLE CARD
+============================== */
+
+.portfolio-card {
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+
+    border-radius: var(--portfolio-radius-lg);
+
+    padding: 24px;
+
+    box-shadow: var(--portfolio-shadow-sm);
+
+    transition:
+        transform var(--portfolio-transition),
+        box-shadow var(--portfolio-transition),
+        border-color var(--portfolio-transition);
+}
+
+@media (hover: hover) {
+    .portfolio-card:hover {
+        transform: translateY(-4px);
+
+        border-color: var(--portfolio-primary);
+
+        box-shadow: var(--portfolio-shadow-md);
+    }
+}
+
+/* ==============================
+   PRIMARY BUTTON
+============================== */
+
+.portfolio-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 24px;
+
+    background: var(--portfolio-primary);
+    color: var(--portfolio-on-primary);
+
+    border: 1px solid transparent;
+    border-radius: var(--portfolio-radius-md);
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background var(--portfolio-transition),
+        transform var(--portfolio-transition);
+}
+
+.portfolio-btn-primary:hover {
+    background: var(--portfolio-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   OUTLINE BUTTON
+============================== */
+
+.portfolio-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 24px;
+
+    background: transparent;
+    color: var(--portfolio-text);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-md);
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background var(--portfolio-transition),
+        border-color var(--portfolio-transition);
+}
+
+.portfolio-btn-outline:hover {
+    background: var(--portfolio-surface-hover);
+    border-color: var(--portfolio-primary);
+}
+
+/* ==============================
+   KEYBOARD ACCESSIBILITY
+============================== */
+
+.portfolio-root :focus-visible {
+    outline: 2px solid var(--portfolio-primary);
+    outline-offset: 4px;
+}
+
+/* ==============================
+   TEXT SELECTION
+============================== */
+
+.portfolio-root ::selection {
+    background: var(--portfolio-primary);
+    color: var(--portfolio-on-primary);
+}
+
+/* ==============================
+   REDUCED MOTION ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-root *,
+    .portfolio-root *::before,
+    .portfolio-root *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

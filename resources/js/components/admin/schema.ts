@@ -1,0 +1,46 @@
+export type Value = string | number | boolean | null | Value[] | RecordValue;
+export interface RecordValue { [key: string]: Value }
+export interface Field { key: string; label?: string; type?: 'text'|'long'|'number'|'boolean'|'select'|'list'|'objects'|'object'|'ids'|'month'|'date'; options?: string[]; lookup?: string; children?: Field[]; nullable?: boolean; initial?: Value }
+export interface Module { title: string; group: string; endpoint: string; list: string; item: string; fields: Field[]; trash?: boolean; content?: boolean; singleton?: boolean; search?: boolean }
+const f=(key:string,type:Field['type']='text',extra:Partial<Field>={}):Field=>({key,type,...extra});
+const s=(key:string,options:string[],initial=options[0],nullable=false)=>f(key,'select',{options,initial:nullable?null:initial,nullable});
+const n=(key:string)=>f(key,'text',{nullable:true});
+const b=(key:string,initial=false)=>f(key,'boolean',{initial});
+const l=(key:string)=>f(key,'list');
+const o=(key:string,children:Field[])=>f(key,'objects',{children});
+const id=f('id','number',{initial:1});
+const order=f('sort_order','number',{initial:0});
+const active=b('is_active'); const featured=b('featured');
+const category=f('category_id','select',{lookup:'categories',initial:null});
+const title=f('title'); const slug=f('slug'); const description=f('description','long'); const icon=f('icon');
+const month=(key:string)=>f(key,'month',{nullable:true});
+const num=(key:string)=>f(key,'number',{nullable:true});
+const content=(key:string,title:string,group:string,fields:Field[],singleton=false):Module=>({title,group,endpoint:`/admin/content/${key}`,list:'records',item:'record',fields,trash:true,content:true,singleton,search:true});
+export const modules:Record<string,Module>={
+ profile:{title:'Professional profile',group:'Portfolio',endpoint:'/admin/profile',list:'profile',item:'profile',singleton:true,fields:[f('name'),f('headline'),f('introduction','long',{nullable:true}),f('biography','long',{nullable:true}),n('location'),n('email'),n('phone'),n('phone_display'),n('whatsapp'),n('avatar'),n('about_image'),b('is_public'),b('show_email'),b('show_phone'),b('show_whatsapp'),o('social_links',[s('platform',['github','linkedin','facebook','instagram','youtube','email','website']),f('label'),f('url'),b('is_active',true),order])]},
+ technologies:{title:'Technologies',group:'Portfolio',endpoint:'/admin/technologies',list:'technologies',item:'technology',search:true,fields:[category,f('name'),slug,description,icon,f('color','text',{initial:'#818cf8'}),s('status',['learning','practicing']),featured,active,order]},
+ projects:{title:'Projects & case studies',group:'Portfolio',endpoint:'/admin/projects',list:'projects',item:'project',search:true,trash:true,fields:[category,title,slug,description,n('github_url'),n('live_url'),n('image'),s('development_status',['planned','in-development','completed']),s('publication_status',['draft','published','archived']),featured,order,f('technology_ids','ids',{lookup:'technologies'}),l('additional_technologies'),f('case_study','object',{children:[f('overview','long'),f('problem_statement','long',{nullable:true}),f('proposed_solution','long',{nullable:true}),n('project_type'),n('role'),o('features',[id,title,description,icon]),o('architecture',[id,title,description,l('technologies')]),l('database_entities'),l('design_patterns'),o('challenges',[id,f('challenge','long'),f('solution','long')]),l('security_practices'),l('learning_outcomes')]}),o('screenshots',[f('image'),n('caption')])]},
+ certifications:{title:'Certifications',group:'Portfolio',endpoint:'/admin/certifications',list:'certifications',item:'certification',search:true,trash:true,fields:[category,title,slug,f('issuer'),description,month('issue_date'),month('expiration_date'),n('credential_id'),n('credential_url'),n('image'),n('issuer_logo'),l('skills'),featured,active,order]},
+ educations:{title:'Education',group:'Academics',endpoint:'/admin/educations',list:'educations',item:'education',search:true,trash:true,fields:[s('level',['matriculation','intermediate','bachelor','master','doctorate','other']),f('qualification'),f('institution'),n('board'),n('location'),f('field_of_study'),num('start_year'),num('end_year'),s('status',['planned','in-progress','completed']),num('semester'),num('total_semesters'),s('result_type',['marks','gpa','cgpa'],'marks',true),num('result_obtained'),num('result_total'),n('logo'),description,l('coursework'),l('achievements'),active,order]},
+ 'semester-results':{title:'Semester results',group:'Academics',endpoint:'/admin/semester-results',list:'semesters',item:'semester',fields:[f('education_id','select',{lookup:'educations',initial:null}),f('semester','number',{initial:1}),num('gpa'),num('cgpa'),s('status',['upcoming','in-progress','completed']),active]},
+ 'academic-knowledge-areas':{title:'Academic knowledge',group:'Academics',endpoint:'/admin/academic-knowledge-areas',list:'knowledge_areas',item:'knowledge_area',search:true,fields:[title,description,icon,l('subjects'),active,order]},
+ experience:content('experience','Experience','Portfolio',[title,f('organization'),n('organizationLogo'),n('organizationUrl'),s('type',['independent','academic','full-time','part-time','internship','freelance','volunteer']),s('status',['unspecified','ongoing','completed']),n('location'),s('locationType',['remote','on-site','hybrid'],'remote',true),month('startDate'),month('endDate'),description,l('responsibilities'),l('contributions'),l('technologies'),l('relatedProjectSlugs'),featured]),
+ achievements:content('achievements','Achievements','Portfolio',[title,slug,description,s('category',['academic','technical','project','professional','competition','award','other']),s('type',['milestone','achievement']),s('status',['in-progress','completed']),n('organization'),month('date'),n('image'),n('evidenceUrl'),l('highlights'),l('skills'),n('relatedProjectSlug'),featured]),
+ services:content('services','Services','Content',[title,slug,f('shortDescription'),description,s('category',['web','database','ai','mobile','desktop','maintenance']),s('readiness',['project-based','developing']),icon,n('image'),l('technologies'),l('deliverables'),l('relatedProjectSlugs'),featured]),
+ process:content('process','Development process','Content',[title,description,icon,l('activities')]),
+ faqs:content('faqs','FAQs','Content',[f('question'),f('answer','long')]),
+ resume:content('resume','Resume','Content',[f('headline'),f('professionalSummary','long'),f('careerObjective','long'),o('skillGroups',[id,title,l('skills')]),l('softSkills'),l('featuredProjectSlugs'),l('additionalProjects')],true),
+ blog:content('blog','Blog articles','Content',[title,slug,f('excerpt','long'),s('category',['web','software-engineering','ai','database','mobile','tools','other']),s('status',['draft','published','archived']),f('author'),n('coverImage'),f('publishedAt','date',{nullable:true}),f('updatedAt','date',{nullable:true}),l('tags'),o('content',[id,f('heading'),l('paragraphs'),f('code','long',{nullable:true}),n('codeLanguage')]),l('relatedProjectSlugs'),featured,b('isPlaceholder',true)]),
+ about:content('about','About page','Content',[f('heading'),l('paragraphs'),f('careerObjective','long'),o('details',[id,f('label'),f('value'),icon]),o('specializations',[id,title,description,icon])],true),
+ philosophy:content('philosophy','Philosophy','Content',[title,description,icon]),
+ competencies:content('competencies','Competencies','Content',[title,description,icon,l('skills')]),
+ learning:content('learning','Learning roadmap','Content',[title,description,icon,s('status',['planned','in-progress','completed']),l('technologies')]),
+ opportunities:content('opportunities','Contact opportunities','Content',[title]),
+ settings:content('settings','Website settings','System',[f('siteName'),s('availability',['unavailable','available','busy']),b('contactEnabled',true),n('resumeUrl')],true),
+ inquiries:{title:'Inquiry inbox',group:'System',endpoint:'/admin/inquiries',list:'inquiries',item:'inquiry',search:true,fields:[s('status',['new','read','replied','archived'])]},
+ media:{title:'Media library',group:'System',endpoint:'/admin/media',list:'media',item:'media',fields:[b('is_public')]},
+};
+export const label=(key:string)=>key.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
+export function obj(v:Value|undefined):RecordValue {return v && typeof v==='object'&&!Array.isArray(v)?v:{};}
+export function arr(v:Value|undefined):Value[]{return Array.isArray(v)?v:[];}
+export function initial(fields:Field[],source:RecordValue={}):RecordValue {return Object.fromEntries(fields.map(field=>{let value=source[field.key]; if(value===undefined||value===null){value=field.initial!==undefined?field.initial:field.type==='object'?initial(field.children??[]):['list','objects','ids'].includes(field.type??'')?[]:field.nullable?null:field.type==='number'?0:field.type==='boolean'?false:'';} if(field.type==='object')value=initial(field.children??[],obj(value));if(field.type==='objects')value=arr(value).map(v=>initial(field.children??[],obj(v)));if(field.type==='number'&&value!==null)value=Number(value);if(field.type==='boolean')value=Boolean(value);return [field.key,value];}));}

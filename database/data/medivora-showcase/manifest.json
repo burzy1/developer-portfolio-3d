@@ -1,0 +1,62 @@
+[
+  {
+    "filename": "01-home.webp",
+    "caption": "Public homepage \u2014 rendered from the Laravel HTTP response.",
+    "sha256": "3978a9aac79105a7f7bfb53abfff12781d714a6b190b1dd6b537ec39d0273914"
+  },
+  {
+    "filename": "02-about.webp",
+    "caption": "About page \u2014 product information and purpose.",
+    "sha256": "6f5795c9782a7e8cc8e65949483939f27ba351c69ee3b41eaa263857c8f1b20d"
+  },
+  {
+    "filename": "03-services.webp",
+    "caption": "Public services and software capabilities.",
+    "sha256": "3e14ec81d0ea520162b0f3a89c023ceedaff6a24ac26d116c2868a6183a1e0d3"
+  },
+  {
+    "filename": "07-appointment.webp",
+    "caption": "Public appointment request interface; published doctors must be configured.",
+    "sha256": "de2707740f406143840d3150d7a81ee6f38951feec0be548f95dbe4ccbbea95d"
+  },
+  {
+    "filename": "08-tracking.webp",
+    "caption": "Appointment request status lookup.",
+    "sha256": "9118eaf3a47938b80b47ef295259f7db70f54062dde07ff8906943a5e62a10b9"
+  },
+  {
+    "filename": "15-dashboard-overview.webp",
+    "caption": "Administrator overview \u2014 React workspace with synthetic database records.",
+    "sha256": "b1e711ae2eb2a16c54157d6ff10cecaabcbd5f91262a2293dbb4d665de586991"
+  },
+  {
+    "filename": "17-dashboard-charts.webp",
+    "caption": "Appointment activity, bed occupancy and pharmacy analytics \u2014 synthetic data.",
+    "sha256": "44ef7238667db3d4d23e0ef11dc67676882a03bfa79ce0d8efa44beb6d6201b7"
+  },
+  {
+    "filename": "18-patients.webp",
+    "caption": "Patient records interface \u2014 synthetic data only.",
+    "sha256": "4d08969f5d4b4042d766f20aac2d3ee758202895d8d2bb379f70b0d44c6e07dc"
+  },
+  {
+    "filename": "19-appointments.webp",
+    "caption": "Appointment management interface \u2014 synthetic data only.",
+    "sha256": "98198c44beace019bd9d93e1db576a790cccd91d79e3cfc923b4c6fd8193c43a"
+  },
+  {
+    "filename": "20-pharmacy.webp",
+    "caption": "Pharmacy inventory \u2014 synthetic data only.",
+    "sha256": "798ec0425e21daf912f9975c452602b7c11ee27d7bf9526fb2c7445beda836ee"
+  },
+  {
+    "filename": "21-invoices.webp",
+    "caption": "Invoice management \u2014 synthetic data only.",
+    "sha256": "d1e72222a640b33f507aa52e1608b44667b4a727f480380a28bf09e35f2bfd20"
+  },
+  {
+    "filename": "23-financial-charts.webp",
+    "caption": "Financial analytics \u2014 synthetic data only.",
+    "sha256": "9c6d2adfe62e7728ed5c4b243e713578aed71dd18466ae793d2291af06a79803"
+  }
+]

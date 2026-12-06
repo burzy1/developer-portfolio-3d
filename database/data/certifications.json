@@ -1,0 +1,118 @@
+[
+  {
+    "id": 1,
+    "title": "Microsoft Certified: Azure AI Fundamentals",
+    "slug": "azure-ai-fundamentals",
+    "issuer": "WonderTech",
+    "description": "A credential listed under WonderTech relating to Microsoft Azure AI fundamentals and artificial intelligence. Official certification status is pending verification.",
+    "category": "ai",
+    "image": null,
+    "issuerLogo": null,
+    "issueDate": "2025-06",
+    "expirationDate": "2027-06",
+    "credentialId": null,
+    "credentialUrl": null,
+    "skills": [
+      "Software Development Life Cycle (SDLC)"
+    ],
+    "featured": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": 2,
+    "title": "Empower Yourself",
+    "slug": "empower-yourself",
+    "issuer": "Alison",
+    "description": "A learning credential listed under Alison, associated with requirements analysis and professional development.",
+    "category": "professional",
+    "image": null,
+    "issuerLogo": null,
+    "issueDate": "2025-05",
+    "expirationDate": "2027-05",
+    "credentialId": null,
+    "credentialUrl": null,
+    "skills": [
+      "Requirements Analysis"
+    ],
+    "featured": false,
+    "isPlaceholder": false
+  },
+  {
+    "id": 3,
+    "title": "Microsoft Visual Studio Web Development Fundamentals",
+    "slug": "visual-studio-web-development",
+    "issuer": "Digital Empowerment Network",
+    "description": "A learning credential focused on Microsoft Visual Studio and foundational web development concepts.",
+    "category": "development",
+    "image": null,
+    "issuerLogo": null,
+    "issueDate": "2025-06",
+    "expirationDate": "2028-06",
+    "credentialId": null,
+    "credentialUrl": null,
+    "skills": [
+      "Software Development Life Cycle (SDLC)"
+    ],
+    "featured": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": 4,
+    "title": "Advanced MS Excel VBA for Beginner to Advanced",
+    "slug": "advanced-excel-vba",
+    "issuer": "Udemy",
+    "description": "A certificate of completion for learning Microsoft Excel VBA, covering beginner-to-advanced topics in spreadsheet programming and automation.",
+    "category": "development",
+    "image": null,
+    "issuerLogo": null,
+    "issueDate": "2025-05",
+    "expirationDate": "2028-05",
+    "credentialId": null,
+    "credentialUrl": null,
+    "skills": [
+      "Software Documentation",
+      "Microsoft Excel",
+      "VBA"
+    ],
+    "featured": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": 5,
+    "title": "CloudSphereX",
+    "slug": "cloudspherex",
+    "issuer": "CloudSphereX",
+    "description": "A credential issued by CloudSphereX. Additional details about the program will be provided during content refinement.",
+    "category": "other",
+    "image": null,
+    "issuerLogo": null,
+    "issueDate": "2025-02",
+    "expirationDate": "2028-02",
+    "credentialId": null,
+    "credentialUrl": null,
+    "skills": [
+      "Data Structures & Algorithms"
+    ],
+    "featured": false,
+    "isPlaceholder": false
+  },
+  {
+    "id": 6,
+    "title": "The Impact of AI in Research and Case Analysis",
+    "slug": "impact-of-ai-in-research",
+    "issuer": "Impact of AI: Explored",
+    "description": "A learning credential relating to the impact of artificial intelligence in research and case analysis.",
+    "category": "ai",
+    "image": null,
+    "issuerLogo": null,
+    "issueDate": "2024-05",
+    "expirationDate": "2028-07",
+    "credentialId": null,
+    "credentialUrl": null,
+    "skills": [
+      "Data Structures & Algorithms"
+    ],
+    "featured": false,
+    "isPlaceholder": false
+  }
+]

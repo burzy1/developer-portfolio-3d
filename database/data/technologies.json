@@ -1,0 +1,155 @@
+[
+  {
+    "id": 1,
+    "name": "C++",
+    "description": "OOP and data structures",
+    "category": "languages",
+    "icon": "cplusplus",
+    "color": "#659AD2",
+    "status": "practicing"
+  },
+  {
+    "id": 2,
+    "name": "PHP",
+    "description": "Server-side development",
+    "category": "languages",
+    "icon": "php",
+    "color": "#8993BE",
+    "status": "practicing"
+  },
+  {
+    "id": 3,
+    "name": "JavaScript",
+    "description": "Interactive web applications",
+    "category": "languages",
+    "icon": "javascript",
+    "color": "#EAB308",
+    "status": "practicing"
+  },
+  {
+    "id": 4,
+    "name": "TypeScript",
+    "description": "Type-safe application development",
+    "category": "languages",
+    "icon": "typescript",
+    "color": "#3178C6",
+    "status": "learning"
+  },
+  {
+    "id": 5,
+    "name": "HTML5",
+    "description": "Semantic web development",
+    "category": "languages",
+    "icon": "html5",
+    "color": "#E34F26",
+    "status": "practicing"
+  },
+  {
+    "id": 6,
+    "name": "CSS3",
+    "description": "Responsive website styling",
+    "category": "languages",
+    "icon": "css",
+    "color": "#1572B6",
+    "status": "practicing"
+  },
+  {
+    "id": 7,
+    "name": "Laravel",
+    "description": "Full-stack web development",
+    "category": "frameworks",
+    "icon": "laravel",
+    "color": "#FF2D20",
+    "status": "practicing"
+  },
+  {
+    "id": 8,
+    "name": "React",
+    "description": "Component-based user interfaces",
+    "category": "frameworks",
+    "icon": "react",
+    "color": "#22B8CF",
+    "status": "learning"
+  },
+  {
+    "id": 9,
+    "name": "Tailwind CSS",
+    "description": "Utility-first CSS framework",
+    "category": "frameworks",
+    "icon": "tailwindcss",
+    "color": "#06B6D4",
+    "status": "practicing"
+  },
+  {
+    "id": 10,
+    "name": "Flutter",
+    "description": "Cross-platform mobile applications",
+    "category": "frameworks",
+    "icon": "flutter",
+    "color": "#02569B",
+    "status": "practicing"
+  },
+  {
+    "id": 11,
+    "name": "Inertia.js",
+    "description": "Modern monolithic applications",
+    "category": "frameworks",
+    "icon": "inertia",
+    "color": "#9553E9",
+    "status": "learning"
+  },
+  {
+    "id": 12,
+    "name": "MySQL",
+    "description": "Relational database management",
+    "category": "databases",
+    "icon": "mysql",
+    "color": "#E59208",
+    "status": "practicing"
+  },
+  {
+    "id": 13,
+    "name": "Git",
+    "description": "Version control",
+    "category": "tools",
+    "icon": "git",
+    "color": "#F05032",
+    "status": "practicing"
+  },
+  {
+    "id": 14,
+    "name": "GitHub",
+    "description": "Repository management",
+    "category": "tools",
+    "icon": "github",
+    "color": "#64748B",
+    "status": "practicing"
+  },
+  {
+    "id": 15,
+    "name": "Vite",
+    "description": "Frontend development and builds",
+    "category": "tools",
+    "icon": "vite",
+    "color": "#646CFF",
+    "status": "learning"
+  },
+  {
+    "id": 16,
+    "name": "Composer",
+    "description": "PHP dependency management",
+    "category": "tools",
+    "icon": "composer",
+    "color": "#A87539",
+    "status": "practicing"
+  },
+  {
+    "id": 17,
+    "name": "Google Gemini",
+    "description": "Intelligent AI integration",
+    "category": "ai",
+    "icon": "gemini",
+    "color": "#818CF8",
+    "status": "practicing"
+  }
+]

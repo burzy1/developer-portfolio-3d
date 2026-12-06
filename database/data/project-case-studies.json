@@ -1,0 +1,251 @@
+[
+  {
+    "slug": "prestige-exotic-car-rental",
+    "overview": "Prestige Exotic Car Rental is a full-stack web application designed to simplify vehicle rental operations. The platform combines customer-facing rental functionality with administrative management, smart vehicle recommendations and ongoing artificial intelligence integration.",
+    "problemStatement": "Vehicle rental operations require an organized approach to managing vehicle information, customer bookings, availability, pricing, discounts and administrative processes.",
+    "proposedSolution": "Develop a centralized web platform that integrates vehicle management, booking validation, coupon management, customer communication and intelligent vehicle recommendations.",
+    "projectType": "Full-Stack Web Application",
+    "role": "Software Developer",
+    "features": [
+      {
+        "id": 1,
+        "title": "Vehicle Management",
+        "description": "Manage vehicle information, brands, categories, prices and availability through an administrative dashboard.",
+        "icon": "car"
+      },
+      {
+        "id": 2,
+        "title": "Booking Management",
+        "description": "Manage rental requests, booking statuses and overlapping booking validation.",
+        "icon": "booking"
+      },
+      {
+        "id": 3,
+        "title": "Administrative Dashboard",
+        "description": "Centralized management of vehicles, bookings, services, reviews and customer messages.",
+        "icon": "dashboard"
+      },
+      {
+        "id": 4,
+        "title": "Coupon Management",
+        "description": "Support discount codes with validation rules, usage limits and discount calculations.",
+        "icon": "coupon"
+      },
+      {
+        "id": 5,
+        "title": "Smart Car Finder",
+        "description": "Recommend suitable vehicles based on customer requirements such as budget, passengers and rental purpose.",
+        "icon": "search"
+      },
+      {
+        "id": 6,
+        "title": "Gemini AI Integration",
+        "description": "Ongoing development of intelligent requirement extraction and conversational vehicle recommendations.",
+        "icon": "ai"
+      },
+      {
+        "id": 7,
+        "title": "Customer Reviews",
+        "description": "Manage customer feedback and vehicle rental experiences.",
+        "icon": "reviews"
+      },
+      {
+        "id": 8,
+        "title": "Access Control",
+        "description": "Protect administrative operations through authentication, middleware and authorization mechanisms.",
+        "icon": "security"
+      }
+    ],
+    "architecture": [
+      {
+        "id": 1,
+        "title": "Presentation Layer",
+        "description": "Customer-facing pages and administrative interfaces.",
+        "technologies": [
+          "Blade",
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Application Layer",
+        "description": "Request processing, route handling, validation and controller operations.",
+        "technologies": [
+          "Laravel",
+          "PHP",
+          "Middleware",
+          "Controllers"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Business Logic Layer",
+        "description": "Booking availability, coupon calculations, recommendation logic and AI services.",
+        "technologies": [
+          "Laravel Services",
+          "Gemini AI",
+          "Business Rules"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Data Access Layer",
+        "description": "Database relationships and application data persistence.",
+        "technologies": [
+          "Eloquent ORM",
+          "MySQL"
+        ]
+      }
+    ],
+    "databaseEntities": [
+      "Users",
+      "Cars",
+      "Car Brands",
+      "Car Categories",
+      "Bookings",
+      "Coupons",
+      "Reviews",
+      "Services",
+      "Contact Messages"
+    ],
+    "designPatterns": [
+      "MVC Architecture",
+      "Service Layer"
+    ],
+    "challenges": [
+      {
+        "id": 1,
+        "challenge": "Preventing overlapping rental bookings.",
+        "solution": "Implement booking date comparison and availability validation for relevant booking statuses."
+      },
+      {
+        "id": 2,
+        "challenge": "Finding vehicles that match customer requirements.",
+        "solution": "Develop a Smart Car Finder and recommendation logic based on structured customer preferences."
+      },
+      {
+        "id": 3,
+        "challenge": "Separating AI functionality from application controllers.",
+        "solution": "Introduce dedicated AI service classes and continue developing a unified orchestration architecture."
+      }
+    ],
+    "securityPractices": [
+      "Authentication and authorization",
+      "Administrative route protection",
+      "Server-side request validation",
+      "CSRF protection",
+      "Login rate limiting",
+      "Booking ownership checks"
+    ],
+    "learningOutcomes": [
+      "Full-stack Laravel development",
+      "Relational database design",
+      "Business logic implementation",
+      "Application security practices",
+      "Software testing and debugging",
+      "AI integration architecture"
+    ],
+    "screenshots": []
+  },
+  {
+    "slug": "hospital-management-system",
+    "overview": "A console-based C++ application that demonstrates object-oriented software development through hospital management operations.",
+    "problemStatement": "Hospital information such as patient records, doctors and appointments requires structured management.",
+    "proposedSolution": "Develop a modular console-based system using object-oriented programming and file handling.",
+    "projectType": "Console Management System",
+    "role": "Software Developer",
+    "features": [
+      {
+        "id": 1,
+        "title": "Patient Management",
+        "description": "Organize patient information within the management system.",
+        "icon": "users"
+      },
+      {
+        "id": 2,
+        "title": "Doctor Management",
+        "description": "Manage doctor-related information.",
+        "icon": "users"
+      },
+      {
+        "id": 3,
+        "title": "Appointment Management",
+        "description": "Support the organization of hospital appointments.",
+        "icon": "booking"
+      },
+      {
+        "id": 4,
+        "title": "File Handling",
+        "description": "Apply file handling techniques for information persistence.",
+        "icon": "database"
+      }
+    ],
+    "architecture": [],
+    "databaseEntities": [],
+    "designPatterns": [],
+    "challenges": [],
+    "securityPractices": [],
+    "learningOutcomes": [
+      "Object-Oriented Programming",
+      "File Handling",
+      "Modular Programming",
+      "Console Application Development"
+    ],
+    "screenshots": []
+  },
+  {
+    "slug": "advanced-javascript-quiz-app",
+    "overview": "An interactive JavaScript quiz application featuring difficulty levels, lifelines, timers, progress tracking and Progressive Web App support.",
+    "problemStatement": "Traditional quizzes can lack interactive features and meaningful progress feedback.",
+    "proposedSolution": "Develop an interactive web-based quiz experience with structured difficulty levels, timed questions and progress tracking.",
+    "projectType": "Interactive Web Application",
+    "role": "Software Developer",
+    "features": [
+      {
+        "id": 1,
+        "title": "Difficulty Levels",
+        "description": "Provide structured quiz difficulty levels.",
+        "icon": "layers"
+      },
+      {
+        "id": 2,
+        "title": "Quiz Timers",
+        "description": "Introduce time-based quiz interactions.",
+        "icon": "clock"
+      },
+      {
+        "id": 3,
+        "title": "Lifelines",
+        "description": "Provide assistance options during quizzes.",
+        "icon": "target"
+      },
+      {
+        "id": 4,
+        "title": "Progress Tracking",
+        "description": "Track quiz progress during the application experience.",
+        "icon": "chart"
+      },
+      {
+        "id": 5,
+        "title": "PWA Support",
+        "description": "Include Progressive Web App functionality.",
+        "icon": "globe"
+      }
+    ],
+    "architecture": [],
+    "databaseEntities": [],
+    "designPatterns": [],
+    "challenges": [],
+    "securityPractices": [],
+    "learningOutcomes": [
+      "JavaScript Event Handling",
+      "DOM Manipulation",
+      "Application State Management",
+      "Interactive Web Development",
+      "Progressive Web App Concepts"
+    ],
+    "screenshots": []
+  }
+]

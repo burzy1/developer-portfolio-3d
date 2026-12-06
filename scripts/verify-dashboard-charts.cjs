@@ -1,0 +1,32 @@
+// Render the actual chart components using the project's existing React and TypeScript dependencies.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const ts = require('typescript');
+const React = require('react');
+const {renderToStaticMarkup} = require('react-dom/server');
+const Module = require('node:module');
+const dir = path.resolve(__dirname,'../resources/js/components/admin');
+const load = (file) => {
+ const filename=path.join(dir,file); const mod=new Module(filename,module);
+ mod.filename=filename; mod.paths=Module._nodeModulePaths(dir);
+ const original=mod.require.bind(mod);
+ mod.require=(name)=>name==='./schema'?load('schema.ts'):original(name);
+ mod._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,filename);
+ return mod.exports;
+};
+const Charts=load('dashboard-charts.tsx').default;
+const render=(stats,analytics)=>renderToStaticMarkup(React.createElement(Charts,{stats,analytics}));
+const empty=render({},{});
+assert.equal((empty.match(/class="adm-card adm-chart"/g)||[]).length,8);
+assert.match(empty,/No completed semester grades available/);
+assert.match(empty,/No records yet/);
+const populated=render({projects:14,published_projects:12,technologies:17,blog_posts:8,published_blog_posts:2},{project_status:[{label:'Completed',value:11},{label:'Planned',value:3}],technology_status:[{label:'Learning',value:5},{label:'Practicing',value:12}],technology_categories:[{label:'Languages',value:6}],inquiry_status:[{label:'New',value:2}],semester_results:[{semester:1,gpa:3.18,cgpa:null},{semester:2,gpa:3.67,cgpa:3.4},{semester:4,gpa:3.2,cgpa:3.35}]});
+assert.equal((populated.match(/class="adm-card adm-chart"/g)||[]).length,8);
+assert.match(populated,/Semester 1 GPA: 3.18/);
+assert.doesNotMatch(populated,/Semester 1 CGPA:/);
+assert.match(populated,/Semester 2 CGPA: 3.40/);
+assert.match(populated,/Completed: 11/);
+assert.match(populated,/Not public: 6/);
+assert.doesNotMatch(empty+populated,/NaN|Infinity/);
+console.log('Dashboard chart render checks passed: 8 cards, empty states, live values, publication counts and missing grades.');

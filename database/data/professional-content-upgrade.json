@@ -1,0 +1,1180 @@
+[
+  {
+    "kind": "experience",
+    "key": "legacy-1",
+    "patch": {
+      "title": "Full-Stack Application Development",
+      "organization": "Academic & Independent Projects",
+      "type": "independent",
+      "status": "ongoing",
+      "description": "Independent project work on database-backed rental, hospitality and healthcare showcase applications. Development includes AI-assisted implementation, local testing and release preparation; production validation remains separate.",
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "React",
+        "TypeScript",
+        "MySQL"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental",
+        "medivora-hms",
+        "hotel-room-management-system"
+      ],
+      "responsibilities": [
+        "Review requirements and application workflows",
+        "Configure and test local applications",
+        "Validate access rules and business operations"
+      ],
+      "contributions": [
+        "Prestige Exotic Car Rental",
+        "Medivora HMS",
+        "Stayvora"
+      ]
+    }
+  },
+  {
+    "kind": "experience",
+    "key": "legacy-2",
+    "patch": {
+      "title": "Multi-Stack Backend Development",
+      "organization": "Academic & Independent Projects",
+      "type": "academic",
+      "status": "ongoing",
+      "description": "Academic and independent practice with REST services and relational data across Python and Node.js application stacks.",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "Node.js",
+        "Express.js",
+        "MySQL"
+      ],
+      "relatedProjectSlugs": [
+        "gradebook-service",
+        "student-management-system"
+      ],
+      "responsibilities": [
+        "Explore API boundaries and data models",
+        "Run domain and integration checks",
+        "Review database validation and authorization"
+      ],
+      "contributions": [
+        "GradeAxis academic platform",
+        "CampusSync campus administration"
+      ]
+    }
+  },
+  {
+    "kind": "experience",
+    "key": "legacy-3",
+    "patch": {
+      "title": "Interactive Frontend & AI Applications",
+      "organization": "Academic & Independent Projects",
+      "type": "independent",
+      "status": "ongoing",
+      "description": "Project-based practice with responsive interfaces, browser APIs and Gemini-assisted application workflows.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Gemini API",
+        "Canvas API"
+      ],
+      "relatedProjectSlugs": [
+        "advanced-javascript-quiz-app",
+        "qr-code-generator",
+        "prestige-exotic-car-rental"
+      ],
+      "responsibilities": [
+        "Review frontend interaction and accessibility",
+        "Verify QR export and decoding",
+        "Evaluate AI outputs against application rules"
+      ],
+      "contributions": [
+        "Quizora AI",
+        "ScanGrid",
+        "Car rental assistant"
+      ]
+    }
+  },
+  {
+    "kind": "experience",
+    "key": "legacy-4",
+    "patch": {
+      "title": "Software Quality & Delivery",
+      "organization": "Academic & Independent Projects",
+      "type": "independent",
+      "status": "ongoing",
+      "description": "Practice with Git workflows, automated checks and repeatable local installation across independent software projects.",
+      "technologies": [
+        "Git",
+        "GitHub Actions",
+        "PHPUnit",
+        "Pytest",
+        "Node Test Runner",
+        "Playwright"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental",
+        "medivora-hms",
+        "advanced-javascript-quiz-app",
+        "gradebook-service",
+        "hotel-room-management-system",
+        "student-management-system",
+        "qr-code-generator"
+      ],
+      "responsibilities": [
+        "Run automated tests and investigate failures",
+        "Maintain private repositories and release records",
+        "Capture verified showcase screenshots"
+      ],
+      "contributions": [
+        "CI workflows and local showcase verification",
+        "Project documentation and release preparation"
+      ]
+    }
+  },
+  {
+    "kind": "achievements",
+    "key": "full-stack-car-rental-platform",
+    "patch": {
+      "title": "Full-Stack Rental Platform",
+      "description": "Local showcase milestone for a vehicle rental application with availability, booking and administration.",
+      "skills": [
+        "Laravel",
+        "MySQL",
+        "PHP"
+      ],
+      "relatedProjectSlug": "prestige-exotic-car-rental",
+      "highlights": [
+        "Vehicle catalog and booking workflow",
+        "Administrative controls",
+        "Automated application checks"
+      ],
+      "status": "completed"
+    }
+  },
+  {
+    "kind": "achievements",
+    "key": "object-oriented-development",
+    "patch": {
+      "title": "From Console Programs to Web Platforms",
+      "description": "Expanded foundational academic management projects into database-backed web showcases using multiple backend stacks.",
+      "skills": [
+        "C++",
+        "Laravel",
+        "FastAPI",
+        "Express.js"
+      ],
+      "relatedProjectSlug": "medivora-hms",
+      "highlights": [
+        "Medivora healthcare showcase",
+        "Stayvora hospitality showcase",
+        "CampusSync student administration"
+      ],
+      "status": "completed"
+    }
+  },
+  {
+    "kind": "achievements",
+    "key": "interactive-javascript-applications",
+    "patch": {
+      "title": "Browser-Based QR Studio",
+      "description": "Completed the local ScanGrid showcase, including PNG export and image decoding verification.",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Browser APIs"
+      ],
+      "relatedProjectSlug": "qr-code-generator",
+      "highlights": [
+        "Local QR generation",
+        "PNG and SVG export",
+        "GitHub CI and release v1.0.0"
+      ],
+      "status": "completed"
+    }
+  },
+  {
+    "kind": "achievements",
+    "key": "gemini-ai-integration",
+    "patch": {
+      "title": "AI-Assisted Application Workflows",
+      "description": "Implemented and explored Gemini-assisted requirements and question generation in local project environments. Further evaluation remains in progress.",
+      "skills": [
+        "Gemini API",
+        "Laravel",
+        "Structured responses"
+      ],
+      "relatedProjectSlug": "advanced-javascript-quiz-app",
+      "highlights": [
+        "Car rental recommendation workflow",
+        "Quizora question generation",
+        "Validate AI responses before use"
+      ],
+      "status": "in-progress"
+    }
+  },
+  {
+    "kind": "services",
+    "key": "full-stack-web-development",
+    "patch": {
+      "title": "Full-Stack Web Development",
+      "shortDescription": "Database-backed web application prototypes and project implementation.",
+      "description": "Database-backed web application prototypes and project implementation. Scope and feasibility are agreed before any engagement; production deployment is not implied.",
+      "category": "web",
+      "icon": "globe",
+      "technologies": [
+        "Laravel",
+        "React",
+        "TypeScript",
+        "MySQL",
+        "FastAPI",
+        "Express.js"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental",
+        "medivora-hms",
+        "advanced-javascript-quiz-app",
+        "gradebook-service",
+        "hotel-room-management-system",
+        "student-management-system"
+      ],
+      "deliverables": [
+        "Responsive interfaces",
+        "Backend and database integration",
+        "Role-based workflows",
+        "Local verification"
+      ],
+      "readiness": "project-based"
+    }
+  },
+  {
+    "kind": "services",
+    "key": "frontend-development",
+    "patch": {
+      "title": "Modern Frontend Development",
+      "shortDescription": "Responsive, interactive interfaces using reusable components.",
+      "description": "Responsive, interactive interfaces using reusable components. Scope and feasibility are agreed before any engagement; production deployment is not implied.",
+      "category": "web",
+      "icon": "frontend",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "HTML",
+        "CSS"
+      ],
+      "relatedProjectSlugs": [
+        "qr-code-generator",
+        "advanced-javascript-quiz-app",
+        "gradebook-service",
+        "student-management-system"
+      ],
+      "deliverables": [
+        "Reusable components",
+        "Responsive layouts",
+        "Form validation",
+        "Browser interactions"
+      ],
+      "readiness": "project-based"
+    }
+  },
+  {
+    "kind": "services",
+    "key": "backend-development",
+    "patch": {
+      "title": "Backend & REST API Development",
+      "shortDescription": "Structured server-side services and validated application workflows.",
+      "description": "Structured server-side services and validated application workflows. Scope and feasibility are agreed before any engagement; production deployment is not implied.",
+      "category": "web",
+      "icon": "backend",
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "Python",
+        "FastAPI",
+        "Node.js",
+        "Express.js"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental",
+        "gradebook-service",
+        "student-management-system",
+        "hotel-room-management-system"
+      ],
+      "deliverables": [
+        "REST endpoints",
+        "Business rules",
+        "Scoped authorization",
+        "Error handling"
+      ],
+      "readiness": "project-based"
+    }
+  },
+  {
+    "kind": "services",
+    "key": "database-design-development",
+    "patch": {
+      "title": "Relational Database Engineering",
+      "shortDescription": "Relational schemas, constraints and application data integration.",
+      "description": "Relational schemas, constraints and application data integration. Scope and feasibility are agreed before any engagement; production deployment is not implied.",
+      "category": "database",
+      "icon": "database",
+      "technologies": [
+        "MySQL",
+        "SQL",
+        "SQLAlchemy",
+        "Eloquent",
+        "mysql2"
+      ],
+      "relatedProjectSlugs": [
+        "gradebook-service",
+        "student-management-system",
+        "hotel-room-management-system",
+        "prestige-exotic-car-rental"
+      ],
+      "deliverables": [
+        "Entity relationships",
+        "Data modeling",
+        "Parameterized queries",
+        "Transaction-aware workflows"
+      ],
+      "readiness": "project-based"
+    }
+  },
+  {
+    "kind": "services",
+    "key": "ai-integration",
+    "patch": {
+      "title": "AI Integration & Prototyping",
+      "shortDescription": "Practical AI-assisted workflows with application-side validation.",
+      "description": "Practical AI-assisted workflows with application-side validation. Scope and feasibility are agreed before any engagement; production deployment is not implied.",
+      "category": "ai",
+      "icon": "ai",
+      "technologies": [
+        "Gemini API",
+        "JSON",
+        "Laravel"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental",
+        "advanced-javascript-quiz-app"
+      ],
+      "deliverables": [
+        "Structured requirement extraction",
+        "Question generation prototypes",
+        "Output validation",
+        "Failure handling"
+      ],
+      "readiness": "developing"
+    }
+  },
+  {
+    "kind": "services",
+    "key": "software-maintenance",
+    "patch": {
+      "title": "Software Maintenance & Debugging",
+      "shortDescription": "Review existing application issues and improve local reliability.",
+      "description": "Review existing application issues and improve local reliability. Scope and feasibility are agreed before any engagement; production deployment is not implied.",
+      "category": "maintenance",
+      "icon": "maintenance",
+      "technologies": [
+        "Git",
+        "PHP",
+        "JavaScript",
+        "Python"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental",
+        "student-management-system",
+        "qr-code-generator"
+      ],
+      "deliverables": [
+        "Issue investigation",
+        "Targeted fixes",
+        "Regression checks",
+        "Documentation"
+      ],
+      "readiness": "project-based"
+    }
+  },
+  {
+    "kind": "services",
+    "key": "object-oriented-development",
+    "patch": {
+      "title": "Software Architecture & Design",
+      "shortDescription": "Explore modular responsibilities and maintainable application boundaries.",
+      "description": "Explore modular responsibilities and maintainable application boundaries. Scope and feasibility are agreed before any engagement; production deployment is not implied.",
+      "category": "web",
+      "icon": "desktop",
+      "technologies": [
+        "OOP",
+        "SOLID",
+        "MVC",
+        "REST APIs"
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental",
+        "hotel-room-management-system",
+        "gradebook-service",
+        "student-management-system"
+      ],
+      "deliverables": [
+        "Architecture diagrams",
+        "Business rule separation",
+        "Data flow review",
+        "Technical documentation"
+      ],
+      "readiness": "project-based"
+    }
+  },
+  {
+    "kind": "services",
+    "key": "mobile-application-development",
+    "patch": {
+      "title": "Mobile Application Prototyping",
+      "shortDescription": "Developing foundational Flutter and Dart skills through academic practice.",
+      "description": "Developing foundational Flutter and Dart skills through academic practice. Scope and feasibility are agreed before any engagement; production deployment is not implied.",
+      "category": "mobile",
+      "icon": "mobile",
+      "technologies": [
+        "Flutter",
+        "Dart"
+      ],
+      "relatedProjectSlugs": [],
+      "deliverables": [
+        "Widget layouts",
+        "Screen navigation",
+        "Prototype interfaces"
+      ],
+      "readiness": "developing"
+    }
+  },
+  {
+    "kind": "faqs",
+    "key": "legacy-1",
+    "patch": {
+      "question": "What types of projects do you work on?",
+      "answer": "My portfolio focuses on database-backed web applications, administrative dashboards, academic platforms, AI-assisted prototypes and browser-based tools."
+    }
+  },
+  {
+    "kind": "faqs",
+    "key": "legacy-2",
+    "patch": {
+      "question": "Which technologies do you use?",
+      "answer": "Project stacks include Laravel/PHP, FastAPI/Python, Node.js/Express, React/TypeScript, MySQL and Tailwind CSS. I am continuing to develop independent implementation skills."
+    }
+  },
+  {
+    "kind": "faqs",
+    "key": "legacy-3",
+    "patch": {
+      "question": "How much does a project cost?",
+      "answer": "Cost depends on scope, complexity and deliverables. A project discussion is needed before estimating."
+    }
+  },
+  {
+    "kind": "faqs",
+    "key": "legacy-4",
+    "patch": {
+      "question": "How long does development take?",
+      "answer": "Timelines depend on requirements, availability and verification needs. I do not promise a delivery date before reviewing scope."
+    }
+  },
+  {
+    "kind": "faqs",
+    "key": "legacy-5",
+    "patch": {
+      "question": "Can you review existing applications?",
+      "answer": "Yes, I can discuss scoped debugging, maintenance and improvements, subject to technical feasibility."
+    }
+  },
+  {
+    "kind": "faqs",
+    "key": "legacy-6",
+    "patch": {
+      "question": "Can you integrate AI?",
+      "answer": "My local projects explore Gemini integration for recommendations and question generation. AI outputs require validation and appropriate privacy safeguards."
+    }
+  },
+  {
+    "kind": "faqs",
+    "key": "legacy-7",
+    "patch": {
+      "question": "Can I view your projects?",
+      "answer": "The Projects page provides seven published showcases and technical case studies. Some source repositories are private; local demonstrations do not imply public deployment."
+    }
+  },
+  {
+    "kind": "faqs",
+    "key": "legacy-8",
+    "patch": {
+      "question": "How can I discuss an opportunity?",
+      "answer": "Use the portfolio contact options or LinkedIn to discuss internships, collaboration or a scoped project."
+    }
+  },
+  {
+    "kind": "about",
+    "key": "default",
+    "patch": {
+      "heading": "Building practical software. Learning with purpose.",
+      "paragraphs": [
+        "I am a Software Engineering student from Malakand, studying in Islamabad, Pakistan, with a focus on full-stack development and practical software engineering.",
+        "My independent and academic portfolio includes seven software showcases spanning rental operations, healthcare, hospitality, education and browser-based QR tools. I use AI-assisted development alongside local verification and continue to deepen my understanding of the underlying code.",
+        "My project stacks include Laravel, React, TypeScript, MySQL, FastAPI and Express. I am interested in maintainable architecture, data validation, testing and responsible AI integration."
+      ],
+      "careerObjective": "Seeking internships and junior developer opportunities to strengthen independent engineering skills, contribute to real applications and learn from experienced teams."
+    }
+  },
+  {
+    "kind": "resume",
+    "key": "default",
+    "patch": {
+      "headline": "Software Engineering Student | Full-Stack Development Projects",
+      "professionalSummary": "Software Engineering student with academic and independent project experience across Laravel, React, FastAPI, Express and MySQL. Portfolio showcases include AI-assisted development, local verification, automated testing and GitHub CI. Seeking opportunities to deepen independent implementation skills and contribute to a professional engineering team.",
+      "careerObjective": "Seeking software development internships and junior developer opportunities.",
+      "skillGroups": [
+        {
+          "id": 1,
+          "title": "Programming Languages",
+          "skills": [
+            "PHP",
+            "Python",
+            "JavaScript",
+            "TypeScript",
+            "C++",
+            "SQL"
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Frontend Development",
+          "skills": [
+            "HTML",
+            "CSS",
+            "React",
+            "Tailwind CSS",
+            "Inertia.js (project exposure)"
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Backend Development",
+          "skills": [
+            "Laravel",
+            "FastAPI",
+            "Express.js",
+            "REST APIs",
+            "Eloquent",
+            "SQLAlchemy"
+          ]
+        },
+        {
+          "id": 4,
+          "title": "Database Engineering",
+          "skills": [
+            "MySQL",
+            "SQLite (testing)",
+            "Relational modeling",
+            "SQL"
+          ]
+        },
+        {
+          "id": 5,
+          "title": "Software Engineering",
+          "skills": [
+            "OOP",
+            "SOLID principles",
+            "UML",
+            "Validation",
+            "Testing"
+          ]
+        },
+        {
+          "id": 6,
+          "title": "Artificial Intelligence",
+          "skills": [
+            "Gemini API (project exposure)",
+            "Structured AI responses",
+            "AI fundamentals"
+          ]
+        },
+        {
+          "id": 7,
+          "title": "Development Tools",
+          "skills": [
+            "Git",
+            "GitHub Actions",
+            "Vite",
+            "Composer",
+            "Playwright",
+            "PHPUnit",
+            "Pytest"
+          ]
+        },
+        {
+          "id": 8,
+          "title": "Mobile Development",
+          "skills": [
+            "Flutter (learning)",
+            "Dart (learning)"
+          ]
+        }
+      ],
+      "featuredProjectSlugs": [
+        "prestige-exotic-car-rental",
+        "medivora-hms",
+        "advanced-javascript-quiz-app",
+        "gradebook-service",
+        "student-management-system"
+      ],
+      "additionalProjects": [
+        "Stayvora — hospitality management showcase",
+        "ScanGrid — browser-based QR studio",
+        "DeveloperPortfolio — ongoing portfolio application"
+      ]
+    }
+  },
+  {
+    "kind": "competencies",
+    "key": "legacy-1",
+    "patch": {
+      "skills": [
+        "SOLID",
+        "MVC",
+        "UML",
+        "Modular design"
+      ]
+    }
+  },
+  {
+    "kind": "competencies",
+    "key": "legacy-2",
+    "patch": {
+      "skills": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Browser APIs"
+      ]
+    }
+  },
+  {
+    "kind": "competencies",
+    "key": "legacy-3",
+    "patch": {
+      "skills": [
+        "Laravel",
+        "FastAPI",
+        "Express.js",
+        "REST APIs"
+      ]
+    }
+  },
+  {
+    "kind": "competencies",
+    "key": "legacy-4",
+    "patch": {
+      "skills": [
+        "MySQL",
+        "SQL",
+        "SQLAlchemy",
+        "Eloquent",
+        "Constraints"
+      ]
+    }
+  },
+  {
+    "kind": "competencies",
+    "key": "legacy-5",
+    "patch": {
+      "skills": [
+        "Authentication",
+        "Authorization",
+        "Validation",
+        "CSRF",
+        "Rate limiting"
+      ]
+    }
+  },
+  {
+    "kind": "competencies",
+    "key": "legacy-6",
+    "patch": {
+      "skills": [
+        "PHPUnit",
+        "Pytest",
+        "Node Test Runner",
+        "Playwright",
+        "CI"
+      ]
+    }
+  },
+  {
+    "kind": "competencies",
+    "key": "legacy-7",
+    "patch": {
+      "skills": [
+        "Gemini API",
+        "Structured responses",
+        "AI validation"
+      ]
+    }
+  },
+  {
+    "kind": "competencies",
+    "key": "legacy-8",
+    "patch": {
+      "skills": [
+        "Git",
+        "GitHub Actions",
+        "Composer",
+        "npm",
+        "Vite"
+      ]
+    }
+  },
+  {
+    "kind": "learning",
+    "key": "legacy-1",
+    "patch": {
+      "description": "Deepen React state, type safety, accessible interfaces and independent component implementation.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "status": "in-progress"
+    }
+  },
+  {
+    "kind": "learning",
+    "key": "legacy-2",
+    "patch": {
+      "description": "Study API design, transactions, authorization and service boundaries across the project stacks.",
+      "technologies": [
+        "Laravel",
+        "FastAPI",
+        "Express.js",
+        "MySQL"
+      ],
+      "status": "in-progress"
+    }
+  },
+  {
+    "kind": "learning",
+    "key": "legacy-3",
+    "patch": {
+      "description": "Evaluate AI reliability, structured output and privacy-aware application workflows.",
+      "technologies": [
+        "Gemini",
+        "AI evaluation",
+        "Validation"
+      ],
+      "status": "in-progress"
+    }
+  },
+  {
+    "kind": "learning",
+    "key": "legacy-4",
+    "patch": {
+      "description": "Extend existing CI experience into deployment, observability and production operations.",
+      "technologies": [
+        "GitHub Actions",
+        "Docker",
+        "Linux",
+        "Monitoring"
+      ],
+      "status": "in-progress"
+    }
+  },
+  {
+    "kind": "process",
+    "key": "legacy-1",
+    "patch": {
+      "description": "Define the problem and acceptance criteria before choosing features.",
+      "activities": [
+        "Requirements",
+        "Scope",
+        "Acceptance criteria"
+      ]
+    }
+  },
+  {
+    "kind": "process",
+    "key": "legacy-2",
+    "patch": {
+      "description": "Design clear application boundaries, data constraints and access rules.",
+      "activities": [
+        "Architecture",
+        "Data model",
+        "Authorization"
+      ]
+    }
+  },
+  {
+    "kind": "process",
+    "key": "legacy-3",
+    "patch": {
+      "description": "Plan accessible interfaces with clear feedback and responsive layouts.",
+      "activities": [
+        "Wireframes",
+        "Responsive design",
+        "Accessibility"
+      ]
+    }
+  },
+  {
+    "kind": "process",
+    "key": "legacy-4",
+    "patch": {
+      "description": "Implement small, reviewable components and business rules.",
+      "activities": [
+        "Frontend",
+        "API",
+        "Database"
+      ]
+    }
+  },
+  {
+    "kind": "process",
+    "key": "legacy-5",
+    "patch": {
+      "description": "Verify behavior with automated checks and representative synthetic data.",
+      "activities": [
+        "Unit tests",
+        "Integration checks",
+        "Security review"
+      ]
+    }
+  },
+  {
+    "kind": "process",
+    "key": "legacy-6",
+    "patch": {
+      "description": "Prepare reproducible installation and releases; verify production requirements separately.",
+      "activities": [
+        "CI",
+        "Documentation",
+        "Deployment readiness"
+      ]
+    }
+  },
+  {
+    "kind": "blog",
+    "key": "building-car-rental-system-laravel",
+    "patch": {
+      "content": [
+        {
+          "id": 1,
+          "heading": "Introduction",
+          "paragraphs": [
+            "A modern car rental platform requires more than a simple vehicle catalog. It combines vehicle management, customer requirements, booking functionality, administrative operations and database management.",
+            "Prestige Exotic Car Rental is an independent software development project focused on applying Laravel and relational database concepts to a practical vehicle rental application.",
+            "This article explores the architectural concepts, development practices and technical considerations behind such a platform."
+          ]
+        },
+        {
+          "id": 2,
+          "heading": "Application Architecture",
+          "paragraphs": [
+            "Laravel provides a structured application development environment through the Model-View-Controller architectural pattern.",
+            "Models represent application data, controllers coordinate incoming requests and views present information to users. Service classes can be introduced to separate complex business logic from controllers.",
+            "Separating responsibilities improves maintainability and makes individual application features easier to test and extend."
+          ],
+          "codeLanguage": "PHP",
+          "code": "use App\\Http\\Controllers\\CarController;\n\nRoute::get('/cars', [\n    CarController::class,\n    'index'\n]);"
+        },
+        {
+          "id": 3,
+          "heading": "Relational Database Design",
+          "paragraphs": [
+            "A car rental application can use MySQL to manage vehicles, brands, categories, customers, bookings, reviews and promotional coupons.",
+            "Foreign keys connect related records, while database normalization helps reduce unnecessary duplication and maintain data consistency.",
+            "Laravel Eloquent provides an object-oriented approach to accessing database records and defining relationships."
+          ],
+          "codeLanguage": "PHP",
+          "code": "public function bookings()\n{\n    return $this->hasMany(Booking::class);\n}"
+        },
+        {
+          "id": 4,
+          "heading": "Booking and Availability Management",
+          "paragraphs": [
+            "One of the most important business requirements is preventing conflicting vehicle bookings.",
+            "The system must validate requested rental dates and check whether an existing booking overlaps the requested period.",
+            "Server-side validation is essential because frontend validation alone cannot protect application data. Concurrent booking requests also require appropriate transaction and locking strategies."
+          ]
+        },
+        {
+          "id": 5,
+          "heading": "Application Security",
+          "paragraphs": [
+            "Authentication, authorization, request validation and rate limiting are important considerations when developing a public web application.",
+            "Administrative functionality must be protected through appropriate access control. User input must be validated before it is used in business operations.",
+            "Security should be considered throughout development rather than treated as a single final activity."
+          ]
+        },
+        {
+          "id": 6,
+          "heading": "Artificial Intelligence Integration",
+          "paragraphs": [
+            "Artificial intelligence can enhance a car rental application by helping users express their vehicle requirements using natural language.",
+            "Gemini API integration is used in the local showcase to extract structured customer requirements and support intelligent vehicle recommendations.",
+            "AI-generated responses must be validated against application rules and actual database information before being used to recommend available vehicles."
+          ]
+        },
+        {
+          "id": 7,
+          "heading": "Testing and Future Improvements",
+          "paragraphs": [
+            "Functional testing helps evaluate booking management, authentication, administrative functionality and customer interactions.",
+            "Future improvements can include additional automated tests, performance optimization, improved AI orchestration and more comprehensive application monitoring."
+          ]
+        },
+        {
+          "id": 8,
+          "heading": "Conclusion",
+          "paragraphs": [
+            "Developing a full-stack car rental platform provides practical opportunities to apply software engineering, database design, application security and modern web development concepts.",
+            "The project demonstrates how individual technologies can work together to address practical business requirements while supporting continuous learning and improvement."
+          ]
+        }
+      ],
+      "relatedProjectSlugs": [
+        "prestige-exotic-car-rental"
+      ],
+      "isPlaceholder": false
+    }
+  },
+  {
+    "kind": "blog",
+    "key": "understanding-solid-principles-cpp",
+    "patch": {
+      "content": [
+        {
+          "id": 1,
+          "heading": "Separate responsibilities",
+          "paragraphs": [
+            "A student record should not also be responsible for rendering menus or writing files. Separate storage, business rules and presentation to make changes easier to isolate."
+          ]
+        },
+        {
+          "id": 2,
+          "heading": "Extend through contracts",
+          "paragraphs": [
+            "Open-closed and dependency inversion encourage stable interfaces where alternative implementations are needed. Liskov substitution requires implementations to preserve the contract, not merely inherit a class."
+          ]
+        },
+        {
+          "id": 3,
+          "heading": "Keep interfaces focused",
+          "paragraphs": [
+            "Interface segregation avoids forcing clients to depend on unused methods. Apply these principles when they simplify change, rather than introducing abstractions for every small function."
+          ]
+        }
+      ],
+      "relatedProjectSlugs": [
+        "hotel-room-management-system"
+      ],
+      "isPlaceholder": false
+    }
+  },
+  {
+    "kind": "blog",
+    "key": "integrating-gemini-ai-laravel",
+    "patch": {
+      "content": [
+        {
+          "id": 1,
+          "heading": "Define an AI boundary",
+          "paragraphs": [
+            "Keep model calls in a dedicated service and send only information necessary for the task. Keep API credentials on the server."
+          ]
+        },
+        {
+          "id": 2,
+          "heading": "Validate structured output",
+          "paragraphs": [
+            "Treat generated JSON as untrusted input. Validate types, allowed values and business constraints; never let a model bypass authorization or booking rules."
+          ]
+        },
+        {
+          "id": 3,
+          "heading": "Handle failures",
+          "paragraphs": [
+            "Use timeouts and controlled error handling for unavailable models or invalid responses. Test with synthetic prompts and review generated educational content before publishing."
+          ]
+        }
+      ],
+      "relatedProjectSlugs": [
+        "advanced-javascript-quiz-app"
+      ],
+      "isPlaceholder": false
+    }
+  },
+  {
+    "kind": "blog",
+    "key": "react-typescript-learning-journey",
+    "patch": {
+      "content": [
+        {
+          "id": 1,
+          "heading": "Model interface state",
+          "paragraphs": [
+            "Use explicit types for form values, loading states and results. Separate derived values from state that genuinely needs storage."
+          ]
+        },
+        {
+          "id": 2,
+          "heading": "Component boundaries",
+          "paragraphs": [
+            "Build reusable controls around clear props and keep QR encoding or other domain operations separate from presentation."
+          ]
+        },
+        {
+          "id": 3,
+          "heading": "Verify behavior",
+          "paragraphs": [
+            "Type checking catches some mistakes but not every runtime problem. Exercise keyboard interaction, invalid input and realistic browser workflows."
+          ]
+        }
+      ],
+      "relatedProjectSlugs": [
+        "qr-code-generator"
+      ],
+      "isPlaceholder": false
+    }
+  },
+  {
+    "kind": "blog",
+    "key": "mysql-database-normalization",
+    "patch": {
+      "content": [
+        {
+          "id": 1,
+          "heading": "Start with dependencies",
+          "paragraphs": [
+            "Identify candidate keys and functional dependencies before splitting tables. First normal form requires atomic values in the relational design."
+          ]
+        },
+        {
+          "id": 2,
+          "heading": "Reduce redundancy",
+          "paragraphs": [
+            "Second normal form removes partial dependencies on candidate keys; third normal form restricts transitive dependencies of non-key attributes. BCNF requires every determinant of a nontrivial dependency to be a superkey."
+          ]
+        },
+        {
+          "id": 3,
+          "heading": "Enforce integrity",
+          "paragraphs": [
+            "Use primary and foreign keys, uniqueness constraints and appropriate transactions. In a gradebook, separate students, enrollments, assessments and marks rather than repeating personal details in every mark row."
+          ]
+        }
+      ],
+      "relatedProjectSlugs": [
+        "gradebook-service"
+      ],
+      "isPlaceholder": false
+    }
+  },
+  {
+    "kind": "blog",
+    "key": "understanding-mvc-laravel",
+    "patch": {
+      "content": [
+        {
+          "id": 1,
+          "heading": "Separate HTTP and business logic",
+          "paragraphs": [
+            "Models represent persistent data, controllers coordinate requests and views render output. A service can own complex reservation rules."
+          ]
+        },
+        {
+          "id": 2,
+          "heading": "Validate at the boundary",
+          "paragraphs": [
+            "Authentication and authorization determine who may act. Request validation rejects malformed values before domain operations proceed."
+          ]
+        },
+        {
+          "id": 3,
+          "heading": "Test independently",
+          "paragraphs": [
+            "Test booking rules separately from HTTP endpoints, then verify integration through feature tests. Avoid treating a successful page render as proof that every rule is correct."
+          ]
+        }
+      ],
+      "relatedProjectSlugs": [
+        "hotel-room-management-system"
+      ],
+      "isPlaceholder": false
+    }
+  },
+  {
+    "kind": "blog",
+    "key": "building-mobile-applications-flutter",
+    "patch": {
+      "content": [
+        {
+          "id": 1,
+          "heading": "Compose widgets",
+          "paragraphs": [
+            "Flutter interfaces are built from widgets. Use layout widgets such as Row and Column with constraints appropriate to screen size."
+          ]
+        },
+        {
+          "id": 2,
+          "heading": "Manage state and navigation",
+          "paragraphs": [
+            "Keep mutable state where it is needed and use clear navigation between screens. Start with small prototypes before adopting more complex patterns."
+          ]
+        },
+        {
+          "id": 3,
+          "heading": "Verify on devices",
+          "paragraphs": [
+            "Test layouts on different screen sizes and check input, error messages and navigation. This article describes learning concepts rather than a shipped mobile product."
+          ]
+        }
+      ],
+      "relatedProjectSlugs": [],
+      "isPlaceholder": false
+    }
+  },
+  {
+    "kind": "blog",
+    "key": "git-github-software-developers",
+    "patch": {
+      "content": [
+        {
+          "id": 1,
+          "heading": "Keep commits focused",
+          "paragraphs": [
+            "Review staged changes before committing and exclude credentials, generated dependencies and private data. Preserve original learning repositories when building separate showcase products."
+          ]
+        },
+        {
+          "id": 2,
+          "heading": "Use continuous integration",
+          "paragraphs": [
+            "A workflow can install locked dependencies, run tests and build the application. A failed run is useful evidence: inspect logs, correct the cause and verify the next run."
+          ]
+        },
+        {
+          "id": 3,
+          "heading": "Release with evidence",
+          "paragraphs": [
+            "Tag verified commits and document known limitations. Private repositories and successful CI do not imply that a product is deployed or production certified."
+          ]
+        }
+      ],
+      "relatedProjectSlugs": [
+        "student-management-system"
+      ],
+      "isPlaceholder": false
+    }
+  }
+]

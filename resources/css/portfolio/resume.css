@@ -1,0 +1,515 @@
+/* =========================================
+   PROFESSIONAL RESUME PAGE
+========================================= */
+
+.resume-actions-section {
+    padding-block: 45px;
+
+    background: var(--portfolio-bg);
+}
+
+.resume-document-section {
+    background: var(--portfolio-bg);
+}
+
+/* =========================================
+   RESUME ACTIONS
+========================================= */
+
+.resume-actions-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 24px;
+
+    padding: 30px;
+
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-lg);
+
+    box-shadow: var(--portfolio-shadow-sm);
+}
+
+.resume-actions-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 75px;
+    height: 75px;
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-primary) 12%,
+        var(--portfolio-surface)
+    );
+
+    color: var(--portfolio-primary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 18px;
+}
+
+.resume-actions-information {
+    flex: 1;
+    min-width: 200px;
+}
+
+.resume-actions-information h2 {
+    margin-bottom: 10px;
+
+    color: var(--portfolio-text);
+
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.resume-actions-information p {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.resume-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    width: 100%;
+
+    gap: 12px;
+}
+
+/* =========================================
+   RESUME DOCUMENT
+========================================= */
+
+.resume-document {
+    max-width: 1000px;
+
+    margin-inline: auto;
+
+    padding: clamp(24px, 6vw, 65px);
+
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-xl);
+
+    box-shadow: var(--portfolio-shadow-lg);
+}
+
+/* =========================================
+   DOCUMENT HEADER
+========================================= */
+
+.resume-document-header {
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+
+    border-bottom: 2px solid var(--portfolio-primary);
+}
+
+.resume-document-header h2 {
+    margin-bottom: 12px;
+
+    color: var(--portfolio-text);
+
+    font-size: clamp(35px, 6vw, 60px);
+
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+
+.resume-headline {
+    margin-bottom: 22px;
+
+    color: var(--portfolio-primary);
+
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+.resume-contact-information {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 15px 20px;
+}
+
+.resume-contact-information > span,
+.resume-contact-information > a {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.resume-contact-information svg {
+    flex-shrink: 0;
+
+    color: var(--portfolio-primary);
+}
+
+/* =========================================
+   RESUME SECTIONS
+========================================= */
+
+.resume-content-section {
+    margin-bottom: 32px;
+}
+
+.resume-content-section:last-child {
+    margin-bottom: 0;
+}
+
+.resume-section-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+
+    color: var(--portfolio-primary);
+
+    border-bottom: 1px solid var(--portfolio-border);
+
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.resume-content-section p {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* =========================================
+   TECHNICAL SKILLS
+========================================= */
+
+.resume-skill-groups {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.resume-skill-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 180px)
+        minmax(0, 1fr);
+
+    gap: 18px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px dashed var(--portfolio-border);
+}
+
+.resume-skill-row strong {
+    color: var(--portfolio-text);
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.resume-skill-row p {
+    font-size: 13px;
+}
+
+/* =========================================
+   RESUME RECORDS
+========================================= */
+
+.resume-record-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+.resume-record {
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--portfolio-border);
+}
+
+.resume-record:last-child {
+    padding-bottom: 0;
+
+    border-bottom: 0;
+}
+
+.resume-record-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 9px;
+}
+
+.resume-record h4,
+.resume-additional-projects h4 {
+    color: var(--portfolio-text);
+
+    font-size: 16px;
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+.resume-record h4 a:hover {
+    color: var(--portfolio-primary);
+}
+
+.resume-record-header > span {
+    color: var(--portfolio-text-muted);
+
+    font-size: 12px;
+}
+
+.resume-record p {
+    margin-bottom: 7px;
+
+    font-size: 13px;
+}
+
+.resume-record .resume-record-subtitle {
+    color: var(--portfolio-primary);
+
+    font-weight: 600;
+}
+
+.resume-technologies {
+    margin-top: 10px;
+}
+
+.resume-external-link {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    color: var(--portfolio-primary);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.resume-additional-projects {
+    margin-top: 24px;
+}
+
+.resume-additional-projects ul {
+    padding-left: 20px;
+    margin-top: 12px;
+
+    list-style: disc;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   PROFESSIONAL SOFT SKILLS
+========================================= */
+
+.resume-soft-skills {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 9px;
+}
+
+.resume-soft-skills span {
+    padding: 8px 13px;
+
+    background: var(--portfolio-surface-hover);
+
+    color: var(--portfolio-text-secondary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 8px;
+
+    font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 640px) {
+
+    .resume-actions-card {
+        padding: 20px;
+    }
+
+    .resume-action-buttons > a,
+    .resume-action-buttons > button {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .resume-document {
+        padding: 22px;
+
+        border-radius: 14px;
+    }
+
+    .resume-skill-row {
+        grid-template-columns: 1fr;
+
+        gap: 7px;
+    }
+
+    .resume-contact-information {
+        flex-direction: column;
+    }
+
+    .resume-record-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   PROFESSIONAL PRINT LAYOUT
+========================================= */
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+@media print {
+
+    /* Hide all branches except the resume document */
+
+    body:has(#portfolio-resume-document)
+    *:not(:has(#portfolio-resume-document))
+    :not(#portfolio-resume-document)
+    :not(#portfolio-resume-document *) {
+        /* Intentionally empty:
+           visibility is controlled below. */
+    }
+
+    body:has(#portfolio-resume-document)
+    *:not(:has(#portfolio-resume-document)):not(#portfolio-resume-document):not(#portfolio-resume-document *) {
+        display: none !important;
+    }
+
+    body:has(#portfolio-resume-document),
+    body:has(#portfolio-resume-document) #app,
+    body:has(#portfolio-resume-document) .portfolio-root,
+    body:has(#portfolio-resume-document) .portfolio-main,
+    body:has(#portfolio-resume-document) .resume-document-section,
+    body:has(#portfolio-resume-document) .portfolio-container {
+        display: block !important;
+
+        width: 100% !important;
+        max-width: none !important;
+
+        min-height: 0 !important;
+        height: auto !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        overflow: visible !important;
+
+        background: #ffffff !important;
+
+        color: #111827 !important;
+    }
+
+    #portfolio-resume-document {
+        --portfolio-text: #111827;
+        --portfolio-text-secondary: #374151;
+        --portfolio-text-muted: #4b5563;
+        --portfolio-primary: #164a69;
+        --portfolio-surface: #ffffff;
+        --portfolio-surface-hover: #ffffff;
+        --portfolio-border: #d1d5db;
+
+        width: 100% !important;
+        max-width: none !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #ffffff !important;
+
+        color: #111827 !important;
+
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .resume-document-header h2 {
+        font-size: 28pt;
+    }
+
+    .resume-headline {
+        font-size: 12pt;
+    }
+
+    .resume-content-section {
+        margin-bottom: 20px;
+    }
+
+    .resume-section-heading {
+        font-size: 13pt;
+
+        break-after: avoid;
+    }
+
+    .resume-record,
+    .resume-skill-row {
+        break-inside: avoid;
+    }
+
+    .resume-content-section p {
+        font-size: 10pt;
+    }
+
+    .resume-record h4 {
+        font-size: 11pt;
+    }
+
+    .resume-soft-skills span {
+        padding: 3px 6px;
+
+        background: transparent;
+    }
+
+    #portfolio-resume-document svg {
+        display: none !important;
+    }
+}

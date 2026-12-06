@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "semester": 1,
+    "gpa": 3.18,
+    "cgpa": 3.18,
+    "status": "completed"
+  },
+  {
+    "id": 2,
+    "semester": 2,
+    "gpa": 3.44,
+    "cgpa": 3.68,
+    "status": "completed"
+  },
+  {
+    "id": 3,
+    "semester": 3,
+    "gpa": 3.44,
+    "cgpa": 3.44,
+    "status": "completed"
+  },
+  {
+    "id": 4,
+    "semester": 4,
+    "gpa": 3.18,
+    "cgpa": 3.37,
+    "status": "completed"
+  },
+  {
+    "id": 5,
+    "semester": 5,
+    "gpa": null,
+    "cgpa": null,
+    "status": "in-progress"
+  },
+  {
+    "id": 6,
+    "semester": 6,
+    "gpa": null,
+    "cgpa": null,
+    "status": "upcoming"
+  },
+  {
+    "id": 7,
+    "semester": 7,
+    "gpa": null,
+    "cgpa": null,
+    "status": "upcoming"
+  },
+  {
+    "id": 8,
+    "semester": 8,
+    "gpa": null,
+    "cgpa": null,
+    "status": "upcoming"
+  }
+]

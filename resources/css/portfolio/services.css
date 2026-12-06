@@ -1,0 +1,596 @@
+/* =========================================
+   PROFESSIONAL SERVICES PAGE
+========================================= */
+
+.services-section {
+    background: var(--portfolio-bg);
+
+    border-top: 1px solid var(--portfolio-border);
+
+    scroll-margin-top: 90px;
+}
+
+/* =========================================
+   SERVICES GRID
+========================================= */
+
+.services-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 26px;
+}
+
+/* =========================================
+   SERVICE CARD
+========================================= */
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-lg);
+
+    box-shadow: var(--portfolio-shadow-sm);
+
+    transition:
+        border-color var(--portfolio-transition),
+        box-shadow var(--portfolio-transition),
+        transform var(--portfolio-transition);
+}
+
+.service-card:hover {
+    border-color: var(--portfolio-primary);
+
+    box-shadow: var(--portfolio-shadow-md);
+}
+
+.service-card-content {
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px;
+}
+
+.service-cover {
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: var(--portfolio-surface-hover);
+
+    border-bottom: 1px solid var(--portfolio-border);
+}
+
+.service-cover img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* =========================================
+   SERVICE HEADER
+========================================= */
+
+.service-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 25px;
+}
+
+.service-icon,
+.development-process-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 68px;
+    height: 68px;
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-primary) 12%,
+        var(--portfolio-surface)
+    );
+
+    color: var(--portfolio-primary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 18px;
+}
+
+.service-featured {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 7px 12px;
+
+    color: var(--portfolio-primary);
+
+    background: var(--portfolio-surface-hover);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.service-category {
+    margin-bottom: 12px;
+
+    color: var(--portfolio-accent);
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+
+    color: var(--portfolio-text);
+
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 750;
+
+    line-height: 1.4;
+}
+
+/* =========================================
+   SERVICE READINESS
+========================================= */
+
+.service-readiness {
+    align-self: flex-start;
+
+    padding: 6px 11px;
+
+    margin-bottom: 18px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.service-readiness-project-based {
+    color: var(--portfolio-primary);
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-primary) 10%,
+        transparent
+    );
+}
+
+.service-readiness-developing {
+    color: var(--portfolio-warning);
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-warning) 10%,
+        transparent
+    );
+}
+
+/* =========================================
+   SERVICE DESCRIPTION
+========================================= */
+
+.service-description,
+.service-full-description {
+    margin-bottom: 22px;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.service-technologies {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.service-technologies span {
+    padding: 7px 11px;
+
+    background: var(--portfolio-surface-hover);
+
+    color: var(--portfolio-text-secondary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 8px;
+
+    font-size: 11px;
+}
+
+/* =========================================
+   EXPANDABLE SERVICE DETAILS
+========================================= */
+
+.service-expandable {
+    margin-top: 26px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--portfolio-border);
+}
+
+.service-expand-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    width: 100%;
+
+    color: var(--portfolio-primary);
+
+    font-size: 13px;
+    font-weight: 650;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.service-full-description {
+    margin-top: 24px;
+}
+
+.service-expandable h4 {
+    margin-bottom: 16px;
+
+    color: var(--portfolio-text);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.service-deliverables {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    list-style: none;
+}
+
+.service-deliverables li {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.service-deliverables li svg {
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    color: var(--portfolio-success);
+}
+
+/* =========================================
+   RELATED PROJECTS
+========================================= */
+
+.service-related-projects {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 26px;
+}
+
+.service-related-projects h4 {
+    margin-bottom: 5px;
+}
+
+.service-related-projects a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 12px 15px;
+
+    background: var(--portfolio-bg);
+
+    color: var(--portfolio-text-secondary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 9px;
+
+    font-size: 12px;
+}
+
+.service-related-projects a:hover {
+    color: var(--portfolio-primary);
+
+    border-color: var(--portfolio-primary);
+}
+
+.service-related-projects a svg {
+    flex-shrink: 0;
+
+    color: var(--portfolio-primary);
+}
+
+/* =========================================
+   SERVICE ACTIONS
+========================================= */
+
+.service-card-actions {
+    margin-top: 25px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--portfolio-border);
+}
+
+.service-card-actions > a {
+    width: 100%;
+
+    justify-content: center;
+}
+
+/* =========================================
+   DEVELOPMENT PROCESS
+========================================= */
+
+.development-process-list {
+    max-width: 1050px;
+
+    margin-inline: auto;
+}
+
+.development-process-card {
+    display: grid;
+
+    grid-template-columns:
+        48px 68px minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 24px;
+
+    padding: 30px;
+
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-lg);
+
+    box-shadow: var(--portfolio-shadow-sm);
+}
+
+.development-process-number {
+    color: var(--portfolio-primary);
+
+    font-size: 30px;
+    font-weight: 800;
+
+    line-height: 1.4;
+}
+
+.development-process-content h3 {
+    margin-bottom: 12px;
+
+    color: var(--portfolio-text);
+
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.development-process-content p {
+    margin-bottom: 18px;
+
+    color: var(--portfolio-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.development-process-arrow {
+    display: flex;
+    justify-content: center;
+
+    padding: 16px;
+
+    color: var(--portfolio-primary);
+}
+
+/* =========================================
+   FAQ ACCORDION
+========================================= */
+
+.service-faq-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    max-width: 950px;
+
+    margin-inline: auto;
+}
+
+.service-faq-item {
+    overflow: hidden;
+
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 14px;
+
+    transition:
+        border-color var(--portfolio-transition);
+}
+
+.service-faq-item:hover,
+.service-faq-active {
+    border-color: var(--portfolio-primary);
+}
+
+.service-faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    width: 100%;
+
+    padding: 22px 26px;
+
+    color: var(--portfolio-text);
+
+    font-size: 16px;
+    font-weight: 650;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.service-faq-question svg {
+    flex-shrink: 0;
+
+    color: var(--portfolio-primary);
+}
+
+.service-faq-active .service-faq-question {
+    color: var(--portfolio-primary);
+}
+
+.service-faq-answer {
+    padding: 0 26px 24px;
+}
+
+.service-faq-answer p {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   HOVER EFFECTS
+========================================= */
+
+@media (hover: hover) {
+
+    .service-card:hover {
+        transform: translateY(-4px);
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card-content {
+        padding: 24px;
+    }
+
+    .development-process-card {
+        grid-template-columns:
+            45px minmax(0, 1fr);
+
+        gap: 16px;
+
+        padding: 24px;
+    }
+
+    .development-process-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .development-process-content {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .service-card-content {
+        padding: 20px;
+    }
+
+    .service-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .service-card h3,
+    .development-process-content h3 {
+        font-size: 20px;
+    }
+
+    .development-process-card {
+        padding: 20px;
+    }
+
+    .service-faq-question {
+        padding: 18px;
+
+        font-size: 14px;
+    }
+
+    .service-faq-answer {
+        padding: 0 18px 18px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .service-card,
+    .service-faq-item {
+        transition: none;
+    }
+
+    .service-card:hover {
+        transform: none;
+    }
+}

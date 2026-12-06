@@ -1,0 +1,61 @@
+/* =========================================
+   PROFESSIONAL SOCIAL LINKS
+========================================= */
+
+.portfolio-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-block: 22px;
+}
+
+.portfolio-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 44px;
+
+    padding: 11px 16px;
+
+    background: var(--portfolio-surface);
+
+    color: var(--portfolio-text-secondary);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        color var(--portfolio-transition),
+        background var(--portfolio-transition),
+        border-color var(--portfolio-transition),
+        transform var(--portfolio-transition);
+}
+
+.portfolio-social-link:hover {
+    color: var(--portfolio-primary);
+
+    border-color: var(--portfolio-primary);
+
+    background: var(--portfolio-surface-hover);
+
+    transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-social-link {
+        transition: none;
+    }
+
+    .portfolio-social-link:hover {
+        transform: none;
+    }
+}

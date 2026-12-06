@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Programming & Problem Solving",
+    "description": "Developing programming fundamentals, logical thinking and efficient problem-solving approaches.",
+    "icon": "programming",
+    "subjects": [
+      "Object-Oriented Programming",
+      "Data Structures & Algorithms",
+      "Programming Fundamentals"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Database Engineering",
+    "description": "Understanding relational data models, database design and structured information management.",
+    "icon": "database",
+    "subjects": [
+      "Database Management Systems",
+      "SQL",
+      "Database Normalization",
+      "Entity Relationship Modeling"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Software Engineering & Architecture",
+    "description": "Exploring systematic software development, architectural design and engineering principles.",
+    "icon": "architecture",
+    "subjects": [
+      "Software Engineering",
+      "Software Design & Architecture",
+      "Design Patterns",
+      "Requirements Engineering",
+      "UML"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Artificial Intelligence",
+    "description": "Exploring intelligent algorithms, machine learning concepts and practical AI applications.",
+    "icon": "ai",
+    "subjects": [
+      "Artificial Intelligence",
+      "Search Algorithms",
+      "Machine Learning Concepts",
+      "Intelligent Systems"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Computer Systems",
+    "description": "Understanding computer architecture, operating systems and fundamental computing mechanisms.",
+    "icon": "systems",
+    "subjects": [
+      "Operating Systems",
+      "Computer Organization",
+      "Assembly Language",
+      "Digital Logic Design"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Modern Application Development",
+    "description": "Applying software development concepts to interactive web and mobile applications.",
+    "icon": "applications",
+    "subjects": [
+      "Smart Application Development",
+      "Mobile Application Development",
+      "Web Development",
+      "User Interface Development"
+    ]
+  }
+]

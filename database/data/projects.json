@@ -1,0 +1,326 @@
+[
+  {
+    "id": 1,
+    "title": "Prestige Exotic Car Rental",
+    "slug": "prestige-exotic-car-rental",
+    "description": "A full-stack car rental platform featuring vehicle management, booking availability, coupon management, an administrative dashboard, smart car recommendations and ongoing Gemini AI integration.",
+    "category": "web",
+    "status": "in-development",
+    "image": null,
+    "technologies": [
+      {
+        "name": "Laravel"
+      },
+      {
+        "name": "PHP"
+      },
+      {
+        "name": "MySQL"
+      },
+      {
+        "name": "Blade"
+      },
+      {
+        "name": "JavaScript"
+      },
+      {
+        "name": "Gemini AI"
+      }
+    ],
+    "githubUrl": null,
+    "liveUrl": null,
+    "featured": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": 2,
+    "title": "Hospital Management System",
+    "slug": "hospital-management-system",
+    "description": "A console-based hospital management system developed using object-oriented programming, file handling and modular design for managing doctors, patients and appointments.",
+    "category": "desktop",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "C++"
+      },
+      {
+        "name": "OOP"
+      },
+      {
+        "name": "File Handling"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/Hospital-Management-System",
+    "liveUrl": null,
+    "featured": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": 3,
+    "title": "Advanced JavaScript Quiz App",
+    "slug": "advanced-javascript-quiz-app",
+    "description": "An interactive quiz web application featuring lifelines, difficulty levels, timers, progress tracking and Progressive Web App support.",
+    "category": "web",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "HTML"
+      },
+      {
+        "name": "CSS"
+      },
+      {
+        "name": "JavaScript"
+      },
+      {
+        "name": "PWA"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/advanced-javascript-quiz-app",
+    "liveUrl": null,
+    "featured": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": 4,
+    "title": "Gradebook Service",
+    "slug": "gradebook-service",
+    "description": "A Python-based service implementation for managing academic grades and student records.",
+    "category": "other",
+    "status": "in-development",
+    "image": null,
+    "technologies": [
+      {
+        "name": "Python"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/gradebook-service",
+    "liveUrl": null,
+    "featured": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": 5,
+    "title": "Hotel Room Management System",
+    "slug": "hotel-room-management-system",
+    "description": "A C++ management system for maintaining hotel room details, booking available rooms and releasing occupied rooms using object-oriented programming principles.",
+    "category": "desktop",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "C++"
+      },
+      {
+        "name": "OOP"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/Hotel-Room-Management-System-C-",
+    "liveUrl": null,
+    "featured": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": 6,
+    "title": "Student Management System",
+    "slug": "student-management-system",
+    "description": "A C++ application for adding, displaying, searching, deleting and sorting student records using vectors and reusable functions.",
+    "category": "desktop",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "C++"
+      },
+      {
+        "name": "STL"
+      },
+      {
+        "name": "Vectors"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/Student-Management-System-C-Project-",
+    "liveUrl": null,
+    "featured": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": 7,
+    "title": "Software Construction Lab",
+    "slug": "software-construction-lab",
+    "description": "A collection of practical lab implementations and foundational programming exercises in Software Construction and Development.",
+    "category": "other",
+    "status": "in-development",
+    "image": null,
+    "technologies": [
+      {
+        "name": "Python"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/software-construction-lab",
+    "liveUrl": null,
+    "featured": false,
+    "isPlaceholder": false
+  },
+  {
+    "id": 8,
+    "title": "Quiz Management System",
+    "slug": "quiz-management-system",
+    "description": "A console-based quiz management application featuring interactive questions and Easy, Medium and Hard difficulty levels.",
+    "category": "desktop",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "C++"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/Quiz-Management-System",
+    "liveUrl": null,
+    "featured": false,
+    "isPlaceholder": false
+  },
+  {
+    "id": 9,
+    "title": "Tic Tac Toe Game",
+    "slug": "tic-tac-toe-game",
+    "description": "A two-player console-based Tic Tac Toe game using object-oriented programming, move validation and winner detection.",
+    "category": "desktop",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "C++"
+      },
+      {
+        "name": "OOP"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/Tic-Tac-Toe-Game-in-C-OOP-Project-",
+    "liveUrl": null,
+    "featured": false,
+    "isPlaceholder": false
+  },
+  {
+    "id": 10,
+    "title": "Age Calculator",
+    "slug": "age-calculator",
+    "description": "A web application that calculates age in years, months and days using JavaScript date processing.",
+    "category": "web",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "HTML"
+      },
+      {
+        "name": "CSS"
+      },
+      {
+        "name": "JavaScript"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/age-calculator-js",
+    "liveUrl": null,
+    "featured": false,
+    "isPlaceholder": false
+  },
+  {
+    "id": 11,
+    "title": "JavaScript Calculator",
+    "slug": "javascript-calculator",
+    "description": "A responsive calculator application supporting basic arithmetic operations with an interactive web interface.",
+    "category": "web",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "HTML"
+      },
+      {
+        "name": "CSS"
+      },
+      {
+        "name": "JavaScript"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/calculator-html-css-js",
+    "liveUrl": null,
+    "featured": false,
+    "isPlaceholder": false
+  },
+  {
+    "id": 12,
+    "title": "Random Color Generator",
+    "slug": "random-color-generator",
+    "description": "An interactive web application that generates random colors and displays their corresponding hexadecimal color codes.",
+    "category": "web",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "HTML"
+      },
+      {
+        "name": "CSS"
+      },
+      {
+        "name": "JavaScript"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/random-color-generator-html-css-js",
+    "liveUrl": null,
+    "featured": false,
+    "isPlaceholder": false
+  },
+  {
+    "id": 13,
+    "title": "Random Code Generator",
+    "slug": "random-code-generator",
+    "description": "A JavaScript application that generates random alphanumeric codes instantly, demonstrating randomization and DOM manipulation.",
+    "category": "web",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "HTML"
+      },
+      {
+        "name": "CSS"
+      },
+      {
+        "name": "JavaScript"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/random-code-generator-html-css-js",
+    "liveUrl": null,
+    "featured": false,
+    "isPlaceholder": false
+  },
+  {
+    "id": 14,
+    "title": "QR Code Generator",
+    "slug": "qr-code-generator",
+    "description": "A web-based QR code generation application that converts user-provided text and URLs into QR code images.",
+    "category": "web",
+    "status": "completed",
+    "image": null,
+    "technologies": [
+      {
+        "name": "HTML"
+      },
+      {
+        "name": "CSS"
+      },
+      {
+        "name": "JavaScript"
+      }
+    ],
+    "githubUrl": "https://github.com/burhanahmad878/qr-code-generator-html-css-js",
+    "liveUrl": null,
+    "featured": false,
+    "isPlaceholder": false
+  }
+]

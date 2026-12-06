@@ -1,0 +1,84 @@
+[
+  {
+    "id": 1,
+    "level": "bachelor",
+    "qualification": "BS Software Engineering",
+    "institution": "Sir Syed CASE Institute of Technology",
+    "board": null,
+    "location": "Islamabad, Pakistan",
+    "fieldOfStudy": "Software Engineering",
+    "startYear": 2024,
+    "endYear": 2028,
+    "status": "in-progress",
+    "semester": 5,
+    "totalSemesters": 8,
+    "result": {
+      "type": "cgpa",
+      "obtained": 3.4,
+      "total": 4
+    },
+    "logo": null,
+    "description": "Currently pursuing a Bachelor of Science in Software Engineering, developing knowledge in software development, database engineering, artificial intelligence, software architecture and modern application development.",
+    "coursework": [
+      "Object-Oriented Programming",
+      "Database Management Systems",
+      "Data Structures & Algorithms",
+      "Software Engineering",
+      "Software Design & Architecture",
+      "Operating Systems",
+      "Artificial Intelligence",
+      "Smart Application Development"
+    ],
+    "achievements": []
+  },
+  {
+    "id": 2,
+    "level": "intermediate",
+    "qualification": "FSc — Pre-Engineering",
+    "institution": "Allama Iqbal Model School and College",
+    "board": "BISE Malakand",
+    "location": "Pakistan",
+    "fieldOfStudy": "Pre-Engineering",
+    "startYear": null,
+    "endYear": 2024,
+    "status": "completed",
+    "semester": null,
+    "totalSemesters": null,
+    "result": {
+      "type": "marks",
+      "obtained": 958,
+      "total": 1200
+    },
+    "logo": null,
+    "description": "Completed intermediate education in Pre-Engineering, developing a strong academic foundation in mathematics, physics and analytical problem-solving.",
+    "coursework": [
+      "Mathematics",
+      "Physics",
+      "Chemistry"
+    ],
+    "achievements": []
+  },
+  {
+    "id": 3,
+    "level": "matriculation",
+    "qualification": "Matriculation — Science",
+    "institution": "Allama Iqbal Model School and College",
+    "board": "BISE Malakand",
+    "location": "Pakistan",
+    "fieldOfStudy": "Science",
+    "startYear": null,
+    "endYear": 2022,
+    "status": "completed",
+    "semester": null,
+    "totalSemesters": null,
+    "result": {
+      "type": "marks",
+      "obtained": 878,
+      "total": 1100
+    },
+    "logo": null,
+    "description": "Completed secondary school education in the Science group, establishing a foundation in scientific concepts, mathematics and academic problem-solving.",
+    "coursework": [],
+    "achievements": []
+  }
+]

@@ -1,0 +1,272 @@
+/* =========================================
+   PROFESSIONAL STATISTICS SECTION
+========================================= */
+
+.statistics-section {
+    position: relative;
+
+    background: var(--portfolio-bg);
+
+    border-top: 1px solid var(--portfolio-border);
+
+    scroll-margin-top: 90px;
+}
+
+/* ==============================
+   SECTION HEADING
+============================== */
+
+.statistics-heading {
+    max-width: 760px;
+
+    margin-inline: auto;
+    margin-bottom: 45px;
+
+    text-align: center;
+}
+
+.statistics-eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+    color: var(--portfolio-accent);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.statistics-heading h2 {
+    margin-bottom: 18px;
+
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 750;
+
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.statistics-heading p {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* ==============================
+   STATISTICS GRID
+============================== */
+
+.statistics-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+/* ==============================
+   STATISTIC CARD
+============================== */
+
+.statistic-card {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 36px 20px;
+
+    background: var(--portfolio-surface);
+
+    border: 1px solid var(--portfolio-border);
+    border-radius: var(--portfolio-radius-lg);
+
+    box-shadow: var(--portfolio-shadow-sm);
+
+    text-align: center;
+
+    transition:
+        transform var(--portfolio-transition),
+        border-color var(--portfolio-transition),
+        box-shadow var(--portfolio-transition);
+}
+
+.statistic-card::before {
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    left: 20%;
+    right: 20%;
+
+    height: 2px;
+
+    background: var(--portfolio-gradient);
+
+    opacity: 0;
+
+    transition: opacity var(--portfolio-transition);
+}
+
+@media (hover: hover) {
+    .statistic-card:hover {
+        transform: translateY(-6px);
+
+        border-color: var(--portfolio-primary);
+
+        box-shadow: var(--portfolio-shadow-md);
+    }
+
+    .statistic-card:hover::before {
+        opacity: 1;
+    }
+}
+
+/* ==============================
+   STATISTIC ICON
+============================== */
+
+.statistic-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    margin-bottom: 24px;
+
+    background: color-mix(
+        in srgb,
+        var(--portfolio-primary) 12%,
+        var(--portfolio-surface)
+    );
+
+    color: var(--portfolio-primary);
+
+    border-radius: 18px;
+}
+
+/* ==============================
+   ANIMATED NUMBER
+============================== */
+
+.statistic-number {
+    margin-bottom: 12px;
+
+    color: var(--portfolio-primary);
+
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+
+    line-height: 1.1;
+    letter-spacing: -2px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==============================
+   CARD INFORMATION
+============================== */
+
+.statistic-card h3 {
+    margin-bottom: 8px;
+
+    color: var(--portfolio-text);
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.statistic-card p {
+    color: var(--portfolio-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==============================
+   SECTION BOTTOM
+============================== */
+
+.statistics-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 35px;
+
+    color: var(--portfolio-text-muted);
+
+    font-size: 13px;
+    text-align: center;
+}
+
+.statistics-status-dot {
+    flex-shrink: 0;
+
+    width: 8px;
+    height: 8px;
+
+    background: var(--portfolio-success);
+
+    border-radius: 50%;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1024px) {
+    .statistics-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .statistics-grid {
+        gap: 12px;
+    }
+
+    .statistic-card {
+        padding: 24px 12px;
+    }
+
+    .statistic-icon {
+        width: 48px;
+        height: 48px;
+
+        margin-bottom: 18px;
+    }
+
+    .statistic-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .statistic-number {
+        font-size: 36px;
+    }
+
+    .statistic-card h3 {
+        font-size: 14px;
+    }
+
+    .statistic-card p {
+        font-size: 12px;
+    }
+}
