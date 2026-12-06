@@ -15,7 +15,7 @@
 <text x="501" y="145" font-size="30" fill="#f1f5f9" font-weight="700" text-anchor="start">0</text>
 <rect x="715" y="85" width="217" height="79" rx="8" fill="#1e293b"/>
 <text x="730" y="110" font-size="13" fill="#a5b4fc" font-weight="400" text-anchor="start">12-week commits</text>
-<text x="730" y="145" font-size="30" fill="#f1f5f9" font-weight="700" text-anchor="start">3</text>
+<text x="730" y="145" font-size="30" fill="#f1f5f9" font-weight="700" text-anchor="start">5</text>
 <rect x="28" y="180" width="438" height="304" rx="12" fill="#172237"/>
 <rect x="480" y="180" width="452" height="304" rx="12" fill="#172237"/>
 <text x="48" y="213" font-size="18" fill="#e2e8f0" font-weight="700" text-anchor="start">Language distribution</text>
@@ -47,13 +47,13 @@
 <path d="M524 430.0H908" stroke="#334155" stroke-width="1"/>
 <text x="518" y="434.0" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">0</text>
 <path d="M524 387.75H908" stroke="#334155" stroke-width="1"/>
-<text x="518" y="391.75" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">0.75</text>
+<text x="518" y="391.75" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">1.25</text>
 <path d="M524 345.5H908" stroke="#334155" stroke-width="1"/>
-<text x="518" y="349.5" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">1.5</text>
+<text x="518" y="349.5" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">2.5</text>
 <path d="M524 303.25H908" stroke="#334155" stroke-width="1"/>
-<text x="518" y="307.25" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">2.25</text>
+<text x="518" y="307.25" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">3.75</text>
 <path d="M524 261.0H908" stroke="#334155" stroke-width="1"/>
-<text x="518" y="265.0" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">3</text>
+<text x="518" y="265.0" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">5</text>
 <text x="541" y="449" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="middle">09/14</text>
 <text x="634" y="449" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="middle">10/05</text>
 <text x="727" y="449" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="middle">10/26</text>
