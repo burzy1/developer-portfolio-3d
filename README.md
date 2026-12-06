@@ -50,7 +50,7 @@ Verified locally on December 6, 2026.
 
 ## Project Insights
 
-Automated repository analytics will be added through GitHub Actions.
+![Project Insights](docs/private-insights/dashboard.svg)
 
 ## Development Roadmap
 
@@ -60,4 +60,5 @@ Automated repository analytics will be added through GitHub Actions.
 - Three.js and React Three Fiber integration
 - Interactive technology planets
 - Advanced project visualization
+
 

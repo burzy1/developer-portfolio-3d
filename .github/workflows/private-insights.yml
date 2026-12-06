@@ -1,0 +1,35 @@
+name: Refresh private project insights
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 5 * * 1'
+  push:
+    paths:
+      - '.github/workflows/private-insights.yml'
+      - '.github/private-insights/generate.py'
+permissions:
+  contents: write
+concurrency:
+  group: private-project-insights
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository_owner == 'burzy1' && github.event.repository.private == true && github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Generate repository analytics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/private-insights/generate.py
+      - name: Publish changed graphic
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/private-insights/dashboard.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh private project insights [skip ci]'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
