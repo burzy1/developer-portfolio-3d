@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title"><title id="title">Repository insights: language distribution and weekly commit activity</title>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="960" height="530" rx="18" fill="#0f172a"/>
+<text x="28" y="41" font-size="23" fill="#e2e8f0" font-weight="700" text-anchor="start">PROJECT INSIGHTS</text>
+<text x="28" y="66" font-size="16" fill="#93c5fd" font-weight="400" text-anchor="start">developer-portfolio-3d</text>
+<text x="932" y="41" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="end">Updated 2026-12-06 UTC</text>
+<rect x="28" y="85" width="217" height="79" rx="8" fill="#1e293b"/>
+<text x="43" y="110" font-size="13" fill="#a5b4fc" font-weight="400" text-anchor="start">Stars</text>
+<text x="43" y="145" font-size="30" fill="#f1f5f9" font-weight="700" text-anchor="start">1</text>
+<rect x="257" y="85" width="217" height="79" rx="8" fill="#1e293b"/>
+<text x="272" y="110" font-size="13" fill="#a5b4fc" font-weight="400" text-anchor="start">Forks</text>
+<text x="272" y="145" font-size="30" fill="#f1f5f9" font-weight="700" text-anchor="start">0</text>
+<rect x="486" y="85" width="217" height="79" rx="8" fill="#1e293b"/>
+<text x="501" y="110" font-size="13" fill="#a5b4fc" font-weight="400" text-anchor="start">Open issues + PRs</text>
+<text x="501" y="145" font-size="30" fill="#f1f5f9" font-weight="700" text-anchor="start">0</text>
+<rect x="715" y="85" width="217" height="79" rx="8" fill="#1e293b"/>
+<text x="730" y="110" font-size="13" fill="#a5b4fc" font-weight="400" text-anchor="start">12-week commits</text>
+<text x="730" y="145" font-size="30" fill="#f1f5f9" font-weight="700" text-anchor="start">3</text>
+<rect x="28" y="180" width="438" height="304" rx="12" fill="#172237"/>
+<rect x="480" y="180" width="452" height="304" rx="12" fill="#172237"/>
+<text x="48" y="213" font-size="18" fill="#e2e8f0" font-weight="700" text-anchor="start">Language distribution</text>
+<text x="500" y="213" font-size="18" fill="#e2e8f0" font-weight="700" text-anchor="start">Weekly commit activity</text>
+<rect x="48.0" y="232" width="215.357" height="12" rx="0" fill="#60a5fa"/>
+<rect x="48" y="259" width="10" height="10" rx="2" fill="#60a5fa"/>
+<text x="68" y="270" font-size="14" fill="#cbd5e1" font-weight="400" text-anchor="start">TypeScript</text>
+<text x="445" y="270" font-size="14" fill="#e2e8f0" font-weight="400" text-anchor="end">54.1%</text>
+<rect x="263.357" y="232" width="113.971" height="12" rx="0" fill="#a78bfa"/>
+<rect x="48" y="287" width="10" height="10" rx="2" fill="#a78bfa"/>
+<text x="68" y="298" font-size="14" fill="#cbd5e1" font-weight="400" text-anchor="start">PHP</text>
+<text x="445" y="298" font-size="14" fill="#e2e8f0" font-weight="400" text-anchor="end">28.6%</text>
+<rect x="377.328" y="232" width="65.643" height="12" rx="0" fill="#34d399"/>
+<rect x="48" y="315" width="10" height="10" rx="2" fill="#34d399"/>
+<text x="68" y="326" font-size="14" fill="#cbd5e1" font-weight="400" text-anchor="start">CSS</text>
+<text x="445" y="326" font-size="14" fill="#e2e8f0" font-weight="400" text-anchor="end">16.5%</text>
+<rect x="442.972" y="232" width="1.186" height="12" rx="0" fill="#fbbf24"/>
+<rect x="48" y="343" width="10" height="10" rx="2" fill="#fbbf24"/>
+<text x="68" y="354" font-size="14" fill="#cbd5e1" font-weight="400" text-anchor="start">JavaScript</text>
+<text x="445" y="354" font-size="14" fill="#e2e8f0" font-weight="400" text-anchor="end">0.3%</text>
+<rect x="444.158" y="232" width="1.034" height="12" rx="0" fill="#f472b6"/>
+<rect x="48" y="371" width="10" height="10" rx="2" fill="#f472b6"/>
+<text x="68" y="382" font-size="14" fill="#cbd5e1" font-weight="400" text-anchor="start">PowerShell</text>
+<text x="445" y="382" font-size="14" fill="#e2e8f0" font-weight="400" text-anchor="end">0.3%</text>
+<rect x="445.192" y="232" width="0.808" height="12" rx="0" fill="#22d3ee"/>
+<rect x="48" y="399" width="10" height="10" rx="2" fill="#22d3ee"/>
+<text x="68" y="410" font-size="14" fill="#cbd5e1" font-weight="400" text-anchor="start">Blade</text>
+<text x="445" y="410" font-size="14" fill="#e2e8f0" font-weight="400" text-anchor="end">0.2%</text>
+<path d="M524 430.0H908" stroke="#334155" stroke-width="1"/>
+<text x="518" y="434.0" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">0</text>
+<path d="M524 387.75H908" stroke="#334155" stroke-width="1"/>
+<text x="518" y="391.75" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">0.75</text>
+<path d="M524 345.5H908" stroke="#334155" stroke-width="1"/>
+<text x="518" y="349.5" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">1.5</text>
+<path d="M524 303.25H908" stroke="#334155" stroke-width="1"/>
+<text x="518" y="307.25" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">2.25</text>
+<path d="M524 261.0H908" stroke="#334155" stroke-width="1"/>
+<text x="518" y="265.0" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="end">3</text>
+<text x="541" y="449" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="middle">09/14</text>
+<text x="634" y="449" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="middle">10/05</text>
+<text x="727" y="449" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="middle">10/26</text>
+<text x="820" y="449" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="middle">11/16</text>
+<rect x="873" y="261.0" width="19" height="169.0" rx="3" fill="#a78bfa"/>
+<text x="882" y="449" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="middle">11/30</text>
+<text x="500" y="471" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="start">UTC weeks â€¢ current week may be incomplete</text>
+<text x="28" y="510" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="start">Source: GitHub repository API and default-branch history â€¢ bot analytics commits excluded</text>
+</g></svg>
