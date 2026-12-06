@@ -1,4 +1,15 @@
-# DeveloperPortfolio
+﻿# DeveloperPortfolio
+
+### Burhan Ahmad — Software Engineering Portfolio
+
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql)
+![Tests](https://img.shields.io/badge/Tests-145_Passed-success)
+![Assertions](https://img.shields.io/badge/Assertions-1163-success)
+![Status](https://img.shields.io/badge/Status-In_Development-blue)
+
 
 Personal software engineering portfolio for Burhan Ahmad. Laravel 13, Inertia, React, TypeScript, Tailwind CSS and MySQL.
 
@@ -19,3 +30,34 @@ Run `php artisan test` (isolated SQLite in-memory configuration), `npx tsc --noE
 Source control excludes local environment files, database backups, private media and dependencies. A separate protected database/media backup is required for deployment. Production indexing and HTTPS protections must be configured and verified before launch. Gemini is optional and sends consented questions and matching published facts to Google.
 
 See [release checklist](docs/RELEASE.md). This project is locally developed; production deployment is not claimed.
+
+
+## Latest Verification Results
+
+Verified locally on December 6, 2026.
+
+| Verification | Result |
+|---|---|
+| Laravel automated tests | 145 passed |
+| Assertions | 1,163 passed |
+| TypeScript validation | Passed |
+| Production build | Passed |
+| Modules transformed | 2,431 |
+| Composer audit | No known vulnerabilities |
+| NPM audit | 0 reported vulnerabilities |
+| Test duration | 8.37 seconds |
+| Build duration | 5.07 seconds |
+
+## Project Insights
+
+Automated repository analytics will be added through GitHub Actions.
+
+## Development Roadmap
+
+- Professional repository documentation
+- Automated repository analytics
+- Interactive 3D developer workspace
+- Three.js and React Three Fiber integration
+- Interactive technology planets
+- Advanced project visualization
+
