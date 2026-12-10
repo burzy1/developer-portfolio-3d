@@ -60,8 +60,7 @@ export function ProjectHotspotTour({
             </label>}
             <figure className="project-motion-demo__figure">
                 {canZoom ? <div className="project-motion-demo__photo">
-                    <img key={item.image} src={item.image} alt={label || 'Application screenshot'} 
-                        loading="lazy" decoding="async"
+                    <img key={item.image} src={item.image} alt={label || 'Application screenshot'} loading="lazy" decoding="async"
                         style={{ transformOrigin: `${x}% ${y}%` }}
                         data-zoom={zoomed} onError={() => setBroken(item.image)} />
                     {point && <button className="project-motion-demo__marker"

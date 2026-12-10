@@ -69,7 +69,6 @@ html[data-portfolio-motion='reduced'] :is(.portfolio-motion-settings-demo span, 
     animation: none;
 }
 html[data-portfolio-motion='reduced'] .portfolio-blog-chapter-rail { transition: none; }
-
 /* Style the existing published-source cards without touching assistant TSX. 
    If the custom markup is different, the sources remain static and usable. */
 @media (prefers-reduced-motion: no-preference) {

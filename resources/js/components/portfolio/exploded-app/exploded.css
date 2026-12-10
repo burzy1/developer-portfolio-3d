@@ -14,8 +14,7 @@
 .portfolio-exploded-head { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:1.1rem; }
 .portfolio-exploded-head p { color:#beccdf; margin:.3rem 0 0; font-size:.9rem; }
 .portfolio-exploded-kicker { display:inline-flex; align-items:center; gap:7px; color:#a5f0de; font:650 .71rem ui-monospace,monospace; letter-spacing:.14em; }
-.portfolio-exploded-toggle { display:inline-flex; align-items:center; gap:8px; padding:.6rem .9rem; min-height:44px; flex:none; 
-    border-radius:10px; background:#133e43; color:#ddfff7; border:1px solid #79c8bb; font-size:.84rem; font-weight:700; cursor:pointer; }
+.portfolio-exploded-toggle { display:inline-flex; align-items:center; gap:8px; padding:.6rem .9rem; min-height:44px; flex:none; border-radius:10px; background:#133e43; color:#ddfff7; border:1px solid #79c8bb; font-size:.84rem; font-weight:700; cursor:pointer; }
 .portfolio-exploded-toggle:hover { background:#1f5558; }
 .portfolio-exploded-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; align-items:start; }
 .portfolio-exploded-scene {
