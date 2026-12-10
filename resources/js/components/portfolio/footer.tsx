@@ -379,6 +379,15 @@ export default function Footer() {
 
                         </p>
 
+                        <nav aria-label="Legal" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                            <Link href="/privacy-policy" className="underline underline-offset-4 hover:no-underline">
+                                Privacy Policy
+                            </Link>
+                            <Link href="/terms-and-conditions" className="underline underline-offset-4 hover:no-underline">
+                                Terms &amp; Conditions
+                            </Link>
+                        </nav>
+
                     </div>
 
                     <div className="portfolio-footer-bottom-actions">

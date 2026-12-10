@@ -707,3 +707,22 @@
         transform: none;
     }
 }
+
+/* The floating artwork is decorative; only the visible pill launches chat. */
+.cinematic-assistant:has(> .mascot-launcher),
+.cinematic-assistant > .mascot-launcher {
+    pointer-events: none;
+}
+
+.cinematic-assistant > .mascot-launcher .mascot-label {
+    pointer-events: auto;
+}
+
+.cinematic-assistant > .mascot-launcher:focus-visible {
+    outline: none;
+}
+
+.cinematic-assistant > .mascot-launcher:focus-visible .mascot-label {
+    outline: 2px solid #22d3ee;
+    outline-offset: 4px;
+}

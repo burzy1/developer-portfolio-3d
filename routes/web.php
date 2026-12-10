@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Portfolio\LegalPagesController;
 use App\Http\Controllers\Portfolio\ProjectController
     as PublicProjectController;
 
@@ -12,6 +13,12 @@ use App\Http\Controllers\Portfolio\ProjectController
 
 Route::inertia('/', 'portfolio/home')
     ->name('home');
+
+Route::get('/privacy-policy', [LegalPagesController::class, 'privacy'])
+    ->name('portfolio.privacy-policy');
+
+Route::get('/terms-and-conditions', [LegalPagesController::class, 'terms'])
+    ->name('portfolio.terms-and-conditions');
 
 Route::inertia('/about', 'portfolio/about')
     ->name('portfolio.about');
@@ -104,6 +111,13 @@ Route::middleware(['auth', 'verified','admin'])->group(function () {
 
     Route::inertia('/dashboard', 'dashboard')
         ->name('dashboard');
+
+    Route::get('/dashboard/legal-pages', [LegalPagesController::class, 'edit'])
+        ->name('dashboard.legal-pages');
+
+    Route::put('/dashboard/legal-pages/{document}', [LegalPagesController::class, 'update'])
+        ->whereIn('document', ['privacy-policy', 'terms-and-conditions'])
+        ->name('dashboard.legal-pages.update');
 
     Route::get('/dashboard/{module}', function (string $module) {
         abort_unless(in_array($module, ['profile','technologies','projects','certifications','educations','semester-results','academic-knowledge-areas','experience','achievements','services','process','faqs','resume','blog','about','philosophy','competencies','learning','opportunities','settings','inquiries','media'], true), 404);

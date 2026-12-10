@@ -586,3 +586,8 @@
 .portfolio-footer-bottom{padding-block:14px;gap:12px}
 @media(max-width:1100px){.portfolio-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.portfolio-footer-brand{grid-column:auto}}
 @media(max-width:480px){.portfolio-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.portfolio-footer-brand{grid-column:1/-1}.portfolio-footer-cta{padding:18px;margin-bottom:22px}.portfolio-footer-bottom{padding-bottom:64px}}
+
+/* Keep the footer arrow left of the bottom-right assistant on narrow screens. */
+.portfolio-footer-bottom {
+    padding-inline-end: max(0px, calc(162px - (100vw - 100%) / 2));
+}
