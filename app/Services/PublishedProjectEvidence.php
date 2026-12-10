@@ -97,7 +97,7 @@ final class PublishedProjectEvidence
     /** @return list<string>|null Null means not an explicit evidence request. */
     private function requestedTechnologies(string $question): ?array
     {
-        $prefix = '/\A(?:what\s+has\s+burhan\s+built\s+(?:with|using)|(?:show|list|find)\s+(?:me\s+)?(?:the\s+)?published\s+(?:case\s+studies|projects)\s+(?:using|with|built\s+with|that\s+use))\s+(.+)\z/iu';
+        $prefix = '/\A(?:(?:what\s+(?:has\s+burhan\s+built|have\s+you\s+built|did\s+you\s+build|you\s+built|burhan\s+built))\s+(?:with|using)|(?:show|list|find)\s+(?:me\s+)?(?:the\s+)?(?:published\s+)?(?:case\s+studies|projects)\s+(?:using|with|built\s+with|that\s+use))\s+(.+)\z/iu';
 
         if (! preg_match($prefix, trim($question), $match)) {
             return null;

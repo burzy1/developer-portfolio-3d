@@ -20,9 +20,8 @@ type Source = {
 
 type Answer = {
     answer: string;
-    mode: 'local' | 'gemini' | 'conversation';
+    mode: 'local' | 'conversation';
     sources: Source[];
-    fallback_reason?: string | null;
     context?: string | null;
 };
 
@@ -36,22 +35,12 @@ type Turn = {
 let sessionTurns: Turn[] = [];
 let sessionContext: string | null = null;
 
-const consentKey = 'portfolio-ai-consent-v2';
 const prompts = [
     'Which projects use Python?',
     'Which projects use React?',
     'Tell me about education',
     'Show all projects',
 ] as const;
-
-function readConsent(): boolean {
-    try {
-        return typeof window !== 'undefined'
-            && sessionStorage.getItem(consentKey) === 'yes';
-    } catch {
-        return false;
-    }
-}
 
 export async function phase6Post<T>(url: string, body: object): Promise<T> {
     const token = document
@@ -122,7 +111,6 @@ function FormattedText({ text }: { text: string }) {
 export default function Phase6Assistant() {
     const [open, setOpen] = useState(false);
     const [question, setQuestion] = useState('');
-    const [useAi, setUseAi] = useState(false);
     const [busy, setBusy] = useState(false);
     const [turns, setTurns] = useState<Turn[]>([]);
     const [speaking, setSpeaking] = useState(false);
@@ -136,7 +124,6 @@ export default function Phase6Assistant() {
 
     useEffect(() => {
         alive.current = true;
-        setUseAi(readConsent());
         setTurns(sessionTurns);
 
         return () => {
@@ -173,15 +160,6 @@ export default function Phase6Assistant() {
         sessionTurns = next;
         if (alive.current) {
             setTurns(next);
-        }
-    }
-
-    function consent(checked: boolean) {
-        setUseAi(checked);
-        try {
-            sessionStorage.setItem(consentKey, checked ? 'yes' : 'no');
-        } catch {
-            // Browser storage may be unavailable.
         }
     }
 
@@ -245,7 +223,6 @@ export default function Phase6Assistant() {
         try {
             const answer = await phase6Post<Answer>('/portfolio-tools/ask', {
                 question: q,
-                use_ai: useAi,
                 previous_question: sessionContext,
             });
 
@@ -253,8 +230,8 @@ export default function Phase6Assistant() {
                 return;
             }
 
-            if (answer.context) {
-                sessionContext = answer.context;
+            if (answer.mode !== 'conversation') {
+                sessionContext = answer.sources.length ? (answer.context ?? null) : null;
             }
 
             update(next.map((turn, index) =>
@@ -332,9 +309,7 @@ export default function Phase6Assistant() {
                                     ? 'Preparing answer…'
                                     : speaking
                                         ? 'Reading aloud…'
-                                        : useAi
-                                            ? 'Gemini enabled'
-                                            : 'Local knowledge mode'}
+                                        : 'Local knowledge mode'}
                             </p>
                         </div>
                         <button
@@ -420,19 +395,10 @@ export default function Phase6Assistant() {
                                     <div className="mr-3 space-y-3 rounded-2xl rounded-tl-sm bg-slate-100 p-4 dark:bg-slate-800">
                                         <p className="flex items-center gap-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
                                             <Sparkles size={14} />
-                                            {turn.answer.mode === 'gemini'
-                                                ? 'Gemini-generated answer'
-                                                : turn.answer.mode === 'conversation'
-                                                    ? 'Portfolio assistant'
-                                                    : 'Local portfolio search'}
+                                            {turn.answer.mode === 'conversation'
+                                                ? 'Portfolio assistant'
+                                                : 'Local portfolio search'}
                                         </p>
-
-                                        {turn.answer.fallback_reason && (
-                                            <p className="text-xs opacity-80">
-                                                Local fallback:{' '}
-                                                {turn.answer.fallback_reason.replace(/_/g, ' ')}.
-                                            </p>
-                                        )}
 
                                         <FormattedText text={turn.answer.answer} />
 
@@ -496,9 +462,7 @@ export default function Phase6Assistant() {
                                 <span className="animate-pulse rounded-full bg-indigo-500 p-1" />
                                 <span className="animate-pulse rounded-full bg-indigo-500 p-1" />
                                 <span className="animate-pulse rounded-full bg-indigo-500 p-1" />
-                                {useAi
-                                    ? 'Preparing an answer…'
-                                    : 'Searching published information…'}
+                                Searching published information…
                             </div>
                         )}
                         <div ref={bottom} />
@@ -508,20 +472,9 @@ export default function Phase6Assistant() {
                         onSubmit={submit}
                         className="shrink-0 space-y-2 border-t border-slate-200 p-3 dark:border-slate-700"
                     >
-                        <label className="flex items-start gap-2 text-xs leading-relaxed">
-                            <input
-                                type="checkbox"
-                                className="mt-0.5 accent-indigo-600"
-                                checked={useAi}
-                                disabled={busy}
-                                onChange={(event) => consent(event.target.checked)}
-                            />
-                            <span>
-                                Enable Gemini for this tab. Your question, relevant follow-up
-                                context and matching public facts are sent to Google. Do not
-                                enter private information.
-                            </span>
-                        </label>
+                        <p className="text-xs leading-relaxed">
+                            Answers use published portfolio information. Please don’t enter private information.
+                        </p>
 
                         <div className="flex items-end gap-2">
                             <textarea

@@ -36,14 +36,48 @@ class PortfolioAssistantTest extends TestCase {
         $this->postJson('/portfolio-tools/ask',['question'=>'Tell me about education','use_ai'=>false])->assertOk()->assertJsonPath('sources.0.type','education')->assertJsonPath('sources.0.title','BS Software Engineering');
         Http::assertNothingSent();
     }
-    public function test_gemini_uses_only_matching_public_facts():void {
-        Http::fake(['https://generativelanguage.googleapis.com/*'=>Http::response(['candidates'=>[['content'=>['parts'=>[['text'=>'GradeAxis uses Python.']]]]]],200)]);
-        $this->postJson('/portfolio-tools/ask',['question'=>'Which projects use Python?','use_ai'=>true])->assertOk()->assertJsonPath('mode','gemini')->assertJsonPath('sources.0.title','GradeAxis');
-        Http::assertSent(function($request){$body=json_encode($request->data());return str_contains($body,'GradeAxis')&&!str_contains($body,'Private secret project')&&!str_contains($body,'Python experience');});
-    }
-    public function test_gemini_failure_falls_back_and_guest_cannot_test_admin():void {
-        Http::fake(['https://generativelanguage.googleapis.com/*'=>Http::response(['error'=>['status'=>'RESOURCE_EXHAUSTED']],429)]);
-        $this->postJson('/portfolio-tools/ask',['question'=>'Which projects use Python?','use_ai'=>true])->assertOk()->assertJsonPath('mode','local')->assertJsonPath('fallback_reason','http_429');
+    public function test_public_visitor_cannot_enable_gemini(): void
+    {
+        Http::fake();
+        $this->postJson('/portfolio-tools/ask', ['question' => 'Which projects use Python?', 'use_ai' => true])
+            ->assertOk()->assertJsonPath('mode', 'local')->assertJsonPath('fallback_reason', null)
+            ->assertJsonPath('sources.0.url', '/projects/gradeaxis')->assertJsonCount(1, 'sources');
         $this->postJson('/admin/integrations/test-gemini')->assertUnauthorized();
+        Http::assertNothingSent();
+    }
+
+    public function test_roman_urdu_variants_stay_local(): void
+    {
+        Http::fake();
+        foreach (['Aaap kaise ho', 'Aap kaisay hain?', 'Hey! Kaise ho aap?', 'Kia haal hai?'] as $question) {
+            $this->postJson('/portfolio-tools/ask', ['question' => $question])
+                ->assertOk()->assertJsonPath('mode', 'conversation')
+                ->assertJsonPath('answer', 'Main theek hoon, shukriya! Aap kaise hain?')
+                ->assertJsonCount(0, 'sources');
+        }
+        $this->assertNull(app(\App\Services\PortfolioKnowledge::class)->greeting('Aap Laravel kaise use karte ho?'));
+        Http::assertNothingSent();
+    }
+
+    public function test_starting_point_is_grounded_in_the_previous_public_project_list(): void
+    {
+        Http::fake();
+        $path = '/portfolio-tools/ask';
+        $question = 'which project to look at first';
+        $this->postJson($path, ['question' => $question])->assertOk()->assertJsonCount(0, 'sources')
+            ->assertJsonPath('context', null);
+        $prior = $this->postJson($path, ['question' => 'what you built with Python'])->assertOk()
+            ->assertJsonCount(1, 'sources')->assertJsonPath('sources.0.url', '/projects/gradeaxis')->json('context');
+        $this->postJson($path, ['question' => $question, 'previous_question' => $prior])
+            ->assertOk()->assertJsonPath('answer', 'Start with **GradeAxis**, the first matching published project in the list. The case study lists: Python.')
+            ->assertJsonCount(1, 'sources')->assertJsonPath('sources.0.url', '/projects/gradeaxis')
+            ->assertJsonPath('context', $prior)->assertDontSee('Private secret project');
+        $unknown = 'Show projects using UnlistedTestingTechnology.';
+        $this->postJson($path, ['question' => $unknown])->assertOk()->assertJsonCount(0, 'sources');
+        $this->postJson($path, ['question' => $question, 'previous_question' => $unknown])
+            ->assertOk()->assertJsonCount(0, 'sources');
+        $this->postJson($path, ['question' => $question, 'previous_question' => 'Tell me about education'])
+            ->assertOk()->assertJsonCount(0, 'sources');
+        Http::assertNothingSent();
     }
 }

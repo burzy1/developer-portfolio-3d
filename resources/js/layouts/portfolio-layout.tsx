@@ -27,7 +27,8 @@ export default function PortfolioLayout({
     children,
 }: PortfolioLayoutProps) {
     const { url } = usePage();
-    const isHome = url.split('?')[0] === '/';
+    const pathname = url.split(/[?#]/, 1)[0].replace(/\/+$/, '') || '/';
+    const isHome = pathname === '/';
     const [immersive, setImmersive] = useState(true);
     useEffect(() => { try { setImmersive(localStorage.getItem('portfolio-immersive') !== 'off'); } catch { /* storage optional */ } }, []);
     function toggleImmersive() { const next = !immersive; setImmersive(next); try { localStorage.setItem('portfolio-immersive', next ? 'on' : 'off'); } catch { /* storage optional */ } }
@@ -58,9 +59,10 @@ export default function PortfolioLayout({
                 tabIndex={-1}
             >
                 <PortfolioRouteMorph />
-                {!isHome && <ImmersiveScene key={url.split('?')[0]} />}
+                {/* These siblings must use distinct keys so React removes the old scene. */}
+                {!isHome && <ImmersiveScene key={`scene:${pathname}`} />}
                 <PortfolioMotion />
-                <div className="universe-page-transition" key={url.split('?')[0]}>{children}</div>
+                <div className="universe-page-transition" key={`content:${pathname}`}>{children}</div>
             </main>
 
             {/* Global Footer */}

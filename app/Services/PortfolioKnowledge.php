@@ -81,8 +81,18 @@ class PortfolioKnowledge
         $greeting = '(?:hi|hello|hey)(?: there)?|(?:good )?(?:morning|afternoon|evening)|salaam|salam|assalaa?m(?:u)?[ -]+alaikum|as[ -]salaa?m(?:u)?[ -]+alaikum|السلام عليكم';
         $withoutGreeting = preg_replace('/\A(?:'.$greeting.')[ ,.!?]+/u', '', $phrase) ?? $phrase;
 
+        $urduCheckIn = '/\A(?:(?:a{1,4}p) )?kais(?:e|ay|ai|ey|i) (?:h(?:ai|ei|e)n|hai|ho)(?: a{1,4}p)?\z/u';
+        if (preg_match($urduCheckIn, $withoutGreeting) || preg_match('/\A(?:kya|kia) haal (?:hai|hain)\z/u', $withoutGreeting)) {
+            $prefix = preg_match('/\A(?:salaam|salam|assalaa?m|as[ -]salaa?m|السلام)/u', $phrase)
+                ? 'Wa alaikum assalam! '
+                : '';
+            return $prefix.'Main theek hoon, shukriya! Aap kaise hain?';
+        }
+
         $naturalReplies = [
-            "(?:how (?:are you(?: doing)?(?: today)?|is it going|is your day(?: going)?)|how(?:'s|s) (?:it going|your day(?: going)?)|what(?:'s|s) up|(?:aap|ap) kais(?:e|ay|i) (?:hain|ho|hen)|kais(?:e|ay|i) (?:hain|ho|hen)|kya haal hai)"
+            'shukriya|bohat shukriya|bohut shukriya' => 'Koi baat nahi! Burhan ke projects ke baare mein bhi pooch sakte hain.',
+            'allah (?:hafiz|hafeez)' => 'Allah Hafiz! Apna khayal rakhein.',
+            "(?:how (?:are you(?: doing)?(?: today)?|is it going|is your day(?: going)?)|how(?:'s|s) (?:it going|your day(?: going)?)|what(?:'s|s) up)"
                 => 'I’m here to help! Want to explore Burhan’s projects or tech stack?',
             'good morning|morning'
                 => 'Good morning! What would you like to explore in Burhan’s portfolio?',
@@ -96,9 +106,9 @@ class PortfolioKnowledge
                 => 'Hello! I’m Burhan’s portfolio assistant. Want to take a look at his projects?',
             "(?:what can you (?:do|help me with)|who are you|are you burhan|are you (?:a bot|an ai)|can you help(?: me)?|could you help(?: me)?|how can you help(?: me)?)"
                 => 'I’m Burhan’s portfolio assistant. I can help you find his published projects, tech stack, education, and services. Try asking, “What has Burhan built with Laravel?”',
-            'thanks(?: a lot| so much| for (?:the|your) help)?|thank you(?: so much| very much| for (?:the|your) help)?|thankyou|shukriya'
+            'thanks(?: a lot| so much| for (?:the|your) help)?|thank you(?: so much| very much| for (?:the|your) help)?|thankyou'
                 => 'You’re welcome! Feel free to ask about another project or skill.',
-            'bye(?: bye)?|good ?bye|see you(?: later| soon)?|take care|good night|allah (?:hafiz|hafeez)'
+            'bye(?: bye)?|good ?bye|see you(?: later| soon)?|take care|good night'
                 => 'Take care! You can come back any time to explore more of Burhan’s work.',
         ];
 
