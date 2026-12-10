@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+import './motion-preference/chapters.css';
 
 import { ListTree } from 'lucide-react';
 
@@ -24,6 +26,35 @@ export default function BlogTableOfContents({
 
     const [activeSection, setActiveSection] =
         useState<number | null>(null);
+
+    const listRef = useRef<HTMLOListElement>(null);
+    const railRef = useRef<HTMLSpanElement>(null);
+    const activeRef = useRef<HTMLAnchorElement>(null);
+
+    useEffect(() => {
+        const list = listRef.current;
+        const rail = railRef.current;
+        const active = activeRef.current;
+        if (!list || !rail || !active) return;
+
+        const place = () => {
+            const origin = list.getBoundingClientRect();
+            const destination = active.getBoundingClientRect();
+            rail.style.setProperty('--chapter-offset', `${destination.top - origin.top}px`);
+            rail.style.setProperty('--chapter-height', `${destination.height}px`);
+            rail.dataset.visible = 'true';
+        };
+
+        place();
+        const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(place) : null;
+        observer?.observe(list);
+        observer?.observe(active);
+        window.addEventListener('resize', place);
+        return () => {
+            observer?.disconnect();
+            window.removeEventListener('resize', place);
+        };
+    }, [activeSection, sections]);
 
     useEffect(() => {
 
@@ -117,7 +148,9 @@ export default function BlogTableOfContents({
 
             </h2>
 
-            <ol>
+            <div className="portfolio-blog-chapter-list">
+            <span ref={railRef} className="portfolio-blog-chapter-rail" aria-hidden="true" />
+            <ol ref={listRef}>
 
                 {sections.map((section, index) => (
 
@@ -125,6 +158,7 @@ export default function BlogTableOfContents({
 
                         <a
                             href={`#${getBlogSectionId(section.id)}`}
+                            ref={activeSection === section.id ? activeRef : undefined}
                             aria-current={
                                 activeSection === section.id
                                     ? 'location'
@@ -153,6 +187,7 @@ export default function BlogTableOfContents({
                 ))}
 
             </ol>
+            </div>
 
         </nav>
     );

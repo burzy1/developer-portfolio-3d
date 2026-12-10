@@ -1,5 +1,7 @@
 import usePortfolioContent from '@/hooks/use-portfolio-content';
 import { useState } from 'react';
+import { useRemember } from '@inertiajs/react';
+import BlogTopicMap, { buildTopics, topicKey } from '@/components/portfolio/blog-topic-map/topic-map';
 
 import {
     BookOpen,
@@ -46,22 +48,16 @@ const POSTS_PER_PAGE = 6;
 export default function BlogExplorer() {
     const { blogPosts: visibleBlogPosts } = usePortfolioContent();
 
-    const availableTags = Array.from(
-        new Set(
-            visibleBlogPosts.flatMap(
-                (post) => post.tags,
-            ),
-        ),
-    ).sort((a, b) => a.localeCompare(b));
-
+    const availableTags = buildTopics(visibleBlogPosts);
 
     const [search, setSearch] = useState('');
 
     const [category, setCategory] =
         useState<BlogCategory | 'all'>('all');
 
-    const [tag, setTag] =
-        useState('all');
+    const [rememberedTag, setTag] = useRemember('all', 'portfolio-blog-topic-v1');
+    const tag = availableTags.some(({ key }) => key === rememberedTag)
+        ? rememberedTag : 'all';
 
     const [sortBy, setSortBy] =
         useState<BlogSort>('featured');
@@ -98,7 +94,7 @@ export default function BlogExplorer() {
 
             const matchesTag =
                 tag === 'all' ||
-                post.tags.includes(tag);
+                post.tags.some((item) => topicKey(item) === tag);
 
             const matchesFeatured =
                 !featuredOnly ||
@@ -248,6 +244,15 @@ export default function BlogExplorer() {
 
                 </div>
 
+                <BlogTopicMap
+                    topics={availableTags}
+                    selected={tag}
+                    onChoose={(topic) => {
+                        setTag(topic);
+                        setCurrentPage(1);
+                    }}
+                />
+
                 {/* FILTER PANEL */}
 
                 <div className="project-explorer-panel">
@@ -344,11 +349,11 @@ export default function BlogExplorer() {
                                 {availableTags.map((item) => (
 
                                     <option
-                                        key={item}
-                                        value={item}
+                                        key={item.key}
+                                        value={item.key}
                                     >
 
-                                        {item}
+                                        {item.label}
 
                                     </option>
 

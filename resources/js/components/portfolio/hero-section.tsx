@@ -1,3 +1,5 @@
+import { useImmersiveMode } from '@/components/portfolio/immersive-mode';
+import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import SocialLinks from '@/components/portfolio/social-links';
 
@@ -45,6 +47,8 @@ const technologies = [
 ========================================= */
 
 export default function HeroSection() {
+    const immersive = useImmersiveMode();
+    const [motionPaused, setMotionPaused] = useState(false);
     const { profile: portfolioProfile } =
     usePortfolioProfile();
     const animatedTitle = useTypewriter(
@@ -115,7 +119,7 @@ export default function HeroSection() {
                     </div>
 
                     <p className="hero-description">
-                        {portfolioProfile.introduction}
+                        Software Engineering student and aspiring Full-Stack Developer building secure, scalable web applications and AI-powered solutions.
                     </p>
 
                     {/* Professional Actions */}
@@ -151,6 +155,7 @@ export default function HeroSection() {
 
                     </div>
 
+                    <SocialLinks />
                     {/* Technology Badges */}
 
                     <div
@@ -179,7 +184,10 @@ export default function HeroSection() {
 
                 {/* Profile Visual */}
 
-                <div className="hero-visual">
+                <div className="hero-visual" onPointerMove={e => { const r=e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--scene-x', `${(e.clientX-r.left-r.width/2)/r.width*12}deg`); e.currentTarget.style.setProperty('--scene-y', `${-(e.clientY-r.top-r.height/2)/r.height*8}deg`); }} onPointerLeave={e => { e.currentTarget.style.removeProperty('--scene-x'); e.currentTarget.style.removeProperty('--scene-y'); }}>
+                    {immersive && <div className={`cinematic-workspace ${motionPaused ? "workspace-paused" : ""}`}><img src="/immersive/cinematic-workspace.webp" alt="Cinematic developer workstation with coding monitors and illuminated keyboard" fetchPriority="high"/><div className="cinematic-workspace-caption"><span>01 / DIGITAL WORKSPACE</span><button type="button" aria-pressed={motionPaused} onClick={()=>setMotionPaused(p=>!p)}>{motionPaused ? "Resume motion" : "Pause motion"}</button></div></div>}
+                    {immersive && <div className="hero-portrait-overlay"><img src="/immersive/burhan-portrait.webp" alt={portfolioProfile.name}/><div><strong>{portfolioProfile.name}</strong><span>Software Engineering · Full-Stack</span></div></div>}
+                    <div className={immersive ? 'cinematic-profile-original' : 'cinematic-profile-classic'}>
 
                     <div
                         className="hero-profile-ring"
@@ -254,6 +262,7 @@ export default function HeroSection() {
                         </div>
                     </div>
 
+                    </div>
                 </div>
 
             </div>
@@ -272,4 +281,3 @@ export default function HeroSection() {
         </section>
     );
 }
-<SocialLinks />

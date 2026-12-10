@@ -1,4 +1,5 @@
 import usePortfolioProfile from '@/hooks/use-portfolio-profile';
+import usePortfolioContent from '@/hooks/use-portfolio-content';
 import { Link } from '@inertiajs/react';
 
 import {
@@ -14,6 +15,7 @@ import {
 
 export default function ResumeActions() {
     const { profile: portfolioProfile } = usePortfolioProfile();
+    const { resume } = usePortfolioContent();
 
     const handlePrint = () => {
         window.print();
@@ -70,17 +72,19 @@ export default function ResumeActions() {
 
                         )}
 
-                        <button
-                            type="button"
-                            onClick={handlePrint}
-                            className="portfolio-btn-outline"
-                        >
+                        {resume && (
+                            <button
+                                type="button"
+                                onClick={handlePrint}
+                                className="portfolio-btn-outline"
+                            >
 
-                            <Printer size={18} />
+                                <Printer size={18} />
 
-                            Print Resume
+                                Print Resume
 
-                        </button>
+                            </button>
+                        )}
 
                         <Link
                             href="/projects"

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Link } from '@inertiajs/react';
+import AchievementProof from '@/components/portfolio/skills-achievements-final/achievement-proof';
 
 import {
     Trophy,
@@ -14,10 +14,8 @@ import {
     Building2,
     ChevronDown,
     ChevronUp,
-    ArrowUpRight,
     CheckCircle2,
     Star,
-    ExternalLink,
 } from 'lucide-react';
 
 import type { LucideIcon } from 'lucide-react';
@@ -294,48 +292,11 @@ export default function AchievementCard({
 
                 )}
 
-                {/* ACHIEVEMENT ACTIONS */}
-
-                {(relatedProject ||
-                    achievement.evidenceUrl) && (
-
-                    <div className="achievement-actions">
-
-                        {relatedProject && (
-
-                            <Link
-                                href={`/projects/${relatedProject.slug}`}
-                                className="achievement-action-link"
-                            >
-
-                                View Related Project
-
-                                <ArrowUpRight size={17} />
-
-                            </Link>
-
-                        )}
-
-                        {achievement.evidenceUrl && (
-
-                            <a
-                                href={achievement.evidenceUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="achievement-action-link"
-                            >
-
-                                View Supporting Evidence
-
-                                <ExternalLink size={17} />
-
-                            </a>
-
-                        )}
-
-                    </div>
-
-                )}
+                <AchievementProof
+                    project={relatedProject}
+                    evidenceUrl={achievement.evidenceUrl}
+                    date={formattedDate}
+                />
 
             </div>
 

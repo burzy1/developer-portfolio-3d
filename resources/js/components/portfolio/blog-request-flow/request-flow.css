@@ -1,0 +1,36 @@
+.profile-request-flow { margin:0 0 clamp(1.3rem,3vw,2.3rem); padding:clamp(.95rem,2.5vw,1.55rem); min-width:0; border:1px solid #445a78;
+ border-radius:17px;background:radial-gradient(ellipse at 16% 0%,#1d4654,transparent 61%),#111d31;color:#f1f8ff;scroll-margin-top:86px; }
+.profile-request-flow h2,.profile-request-flow h3 { margin:0; color:inherit; line-height:1.14; letter-spacing:-.033em; }
+.profile-request-flow h2 { font-size:clamp(1.42rem,3.6vw,2.1rem); }
+.profile-request-flow h3 { font-size:clamp(1.05rem,2.6vw,1.36rem); margin:.32rem 0; }
+.profile-request-flow-kicker { display:inline-flex; align-items:center; gap:6px; color:#a4f1de; font:650 .68rem ui-monospace,monospace; letter-spacing:.13em; }
+.profile-request-flow-heading p,.profile-request-flow-panel p { margin:.45rem 0 .82rem; font-size:.85rem; color:#c2d2e4; line-height:1.56; }
+.profile-request-flow-heading { margin-bottom:.9rem; }
+.profile-request-flow-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.48rem; margin-bottom:.7rem; }
+.profile-request-flow-step { display:flex; flex-direction:column; min-width:0; position:relative; gap:7px; border:1px solid #405b7e; border-radius:10px; background:#192943;
+ color:#edf7ff; text-align:left; padding:.53rem; min-height:79px; font:inherit; cursor:pointer; overflow-wrap:anywhere; }
+.profile-request-flow-step>span:last-child { display:grid; gap:.12rem; }
+.profile-request-flow-step small { font-size:.63rem; color:#bed0e3; }
+.profile-request-flow-step strong { font-size:.78rem; line-height:1.15; }
+.profile-request-flow-node { display:grid; width:30px; height:30px; place-items:center; border-radius:7px; background:#253f5c; color:#afe2f8; }
+.profile-request-flow-step[data-reached=true] .profile-request-flow-node { color:#bffcf0;background:#23525d; }
+.profile-request-flow-step[aria-current='step'] { border-color:#89e0ce;background:#183c49; }
+.profile-request-flow-step[aria-current='step']::after { content:''; position:absolute; inset:auto 0 0; height:2px; background:#a0f4df;
+ transform-origin:left; animation:profile-request-progress .43s cubic-bezier(.2,.75,.2,1) both; }
+.profile-request-flow-panel { min-width:0; padding:.85rem; border:1px solid #405675; border-radius:12px; background:#152139; }
+.profile-request-flow-frame { animation:profile-request-frame .28s cubic-bezier(.2,.75,.2,1) both; }
+.profile-request-flow-frame pre { margin:.52rem 0; padding:.62rem .65rem; border-radius:7px;background:#0c1627;color:#dfeeff;font-size:.77rem;white-space:pre-wrap;overflow-wrap:anywhere; }
+.profile-request-flow-panel .profile-request-flow-location { margin:0;font-size:.74rem; }
+.profile-request-flow-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; margin-top:.7rem; }
+.profile-request-flow-actions button,.profile-request-flow-actions a { display:inline-flex;align-items:center;justify-content:center;gap:.3rem; min-height:42px; padding:.38rem .58rem;
+ border-radius:8px; color:#e8f7ff;font-size:.8rem; }
+.profile-request-flow-actions button { border:1px solid #546e8c;background:#1c304a;cursor:pointer; }
+.profile-request-flow-actions button:disabled { opacity:.45;cursor:default; }
+.profile-request-flow-actions a { margin-inline-start:auto; color:#b8fff0; text-decoration:underline; text-underline-offset:3px; }
+.profile-request-flow :focus-visible { outline:2px solid #adffea;outline-offset:3px; }
+@keyframes profile-request-progress { from{transform:scaleX(.05)}to{transform:scaleX(1)} }
+@keyframes profile-request-frame { from{transform:translateX(9px)}to{transform:none} }
+@media(max-width:650px) { .profile-request-flow-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:390px) { .profile-request-flow-actions a {margin-inline-start:0;width:100%;justify-content:flex-start;} }
+@media(prefers-reduced-motion:reduce) {.profile-request-flow-frame,.profile-request-flow-step[aria-current='step']::after{animation:none;}}
+html[data-portfolio-motion='reduced'] :is(.profile-request-flow-frame,.profile-request-flow-step[aria-current='step']::after){animation:none;}

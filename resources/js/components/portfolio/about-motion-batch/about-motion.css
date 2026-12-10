@@ -1,0 +1,156 @@
+.b24-portrait {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    perspective: 750px;
+}
+.b24-portrait__image {
+    position: relative;
+    transform: translate3d(calc(var(--b24-portrait-x, 0) * -7px), calc(var(--b24-portrait-y, 0) * -7px), 0)
+        rotateY(calc(var(--b24-portrait-x, 0) * 2deg)) rotateX(calc(var(--b24-portrait-y, 0) * -2deg)) scale(1.15);
+    transition: transform 180ms ease-out;
+}
+.b24-portrait__background, .b24-portrait__foreground {
+    position: absolute;
+    inset: -8px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.75;
+}
+.b24-portrait__background {
+    background: radial-gradient(ellipse at 95% 100%, color-mix(in srgb, var(--portfolio-primary) 35%, transparent), transparent 58%);
+    transform: translate3d(calc(var(--b24-portrait-x, 0) * 4px), calc(var(--b24-portrait-y, 0) * 4px), 0);
+}
+.b24-portrait__foreground {
+    inset: 12px;
+    border: 1px solid color-mix(in srgb, white 48%, transparent);
+    border-radius: 19px;
+    transform: translate3d(calc(var(--b24-portrait-x, 0) * 11px), calc(var(--b24-portrait-y, 0) * 11px), 0);
+    transition: transform 180ms ease-out;
+}
+.b24-about-motion {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 1rem;
+    margin-block: clamp(1.5rem, 5vw, 4rem);
+}
+.b24-about-card {
+    border: 1px solid var(--portfolio-border);
+    border-radius: 1.2rem;
+    padding: clamp(1rem, 3vw, 1.65rem);
+    background: var(--portfolio-surface);
+    color: var(--portfolio-text);
+    min-width: 0;
+    scroll-margin-top: 6rem;
+}
+.b24-about-card h2 {
+    font-size: clamp(1.25rem, 3vw, 1.7rem);
+    margin: 0.4rem 0 0.65rem;
+    font-weight: 750;
+}
+.b24-about-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    letter-spacing: 0.11em;
+    font-size: 0.7rem;
+    color: var(--portfolio-primary);
+}
+.b24-compass__layout {
+    display: grid;
+    grid-template-columns: minmax(5rem, 0.48fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+}
+.b24-compass__dial {
+    perspective: 480px;
+}
+.b24-compass__dial svg {
+    width: 100%;
+    color: var(--portfolio-primary);
+    transform: rotateX(24deg) rotateZ(-8deg);
+    filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--portfolio-primary) 28%, transparent));
+}
+.b24-compass__dial circle, .b24-compass__dial > svg > path {
+    stroke: currentColor;
+    stroke-width: 1.6;
+    fill: color-mix(in srgb, currentColor 8%, transparent);
+}
+.b24-compass__needle {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    transition: transform 440ms cubic-bezier(.2,.75,.25,1);
+}
+.b24-compass__needle path { fill: currentColor; }
+.b24-compass__needle path + path { opacity: 0.45; }
+.b24-compass__dial .b24-compass__pin { fill: var(--portfolio-surface); }
+.b24-compass__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+.b24-compass__options button, .b24-compass__description a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.b24-compass__options button {
+    min-height: 2.65rem;
+    padding: 0.42rem 0.6rem;
+    background: var(--portfolio-surface-hover);
+    border: 1px solid var(--portfolio-border);
+    color: var(--portfolio-text);
+    border-radius: 0.65rem;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+.b24-compass__options button[aria-pressed="true"] {
+    border-color: var(--portfolio-primary);
+    box-shadow: inset 0 -2px currentColor;
+}
+.b24-about-card :focus-visible { outline: 2px solid var(--portfolio-primary); outline-offset: 3px; }
+.b24-compass__description p { color: var(--portfolio-text-secondary); font-size: 0.91rem; margin-top: 0.72rem; }
+.b24-compass__description a { color: var(--portfolio-primary); margin-top: 0.52rem; text-decoration: underline; }
+.b24-bio-route svg {
+    display: block;
+    width: 100%;
+    max-height: 10rem;
+    color: var(--portfolio-primary);
+    border: 1px solid var(--portfolio-border);
+    border-radius: 0.85rem;
+    background: radial-gradient(circle, color-mix(in srgb, currentColor 28%, transparent) 1px, transparent 1.1px) 0 0 / 16px 16px, var(--portfolio-surface-hover);
+}
+.b24-bio-route__guide {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    opacity: 0.45;
+}
+.b24-bio-route__path {
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    fill: none;
+}
+.b24-bio-route[data-seen="true"] .b24-bio-route__path { animation: b24-biography-route-draw 1.15s ease-out both; }
+@keyframes b24-biography-route-draw {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+.b24-bio-route circle { fill: var(--portfolio-surface); stroke: currentColor; stroke-width: 2; }
+.b24-bio-route__labels { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0.4rem 0 0.3rem; }
+.b24-bio-route small { color: var(--portfolio-text-secondary); }
+@media (max-width: 470px) {
+    .b24-compass__layout { grid-template-columns: minmax(0, 1fr); }
+    .b24-compass__dial { max-width: 7rem; }
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .b24-portrait__image { transform: scale(1.15); transition: none; }
+    .b24-portrait__background, .b24-portrait__foreground { display: none; }
+    .b24-compass__needle { transition: none; }
+    .b24-bio-route[data-seen="true"] .b24-bio-route__path { animation: none; }
+}
+html[data-portfolio-motion="reduced"] .b24-portrait__image { transform: scale(1.15); transition: none; }
+html[data-portfolio-motion="reduced"] .b24-portrait__background, html[data-portfolio-motion="reduced"] .b24-portrait__foreground { display: none; }
+html[data-portfolio-motion="reduced"] .b24-compass__needle { transition: none; }
+html[data-portfolio-motion="reduced"] .b24-bio-route[data-seen="true"] .b24-bio-route__path { animation: none; }

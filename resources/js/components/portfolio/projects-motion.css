@@ -1,0 +1,14 @@
+.project-explorer-section[data-projects-motion] { position: relative; }
+.projects-motion-item { display: grid; min-inline-size: 0; }
+.projects-motion-exits {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+    z-index: 1;
+}
+.projects-motion-exit { position: absolute; margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .projects-motion-exits { display: none; }
+}
+html[data-portfolio-motion='reduced'] .projects-motion-exits { display: none; }

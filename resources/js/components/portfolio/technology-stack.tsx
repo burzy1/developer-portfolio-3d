@@ -70,7 +70,7 @@ const technologyIcons: Record<string, IconType> = {
    TECHNOLOGY STACK COMPONENT
 ========================================= */
 
-export default function TechnologyStack() {
+export default function TechnologyStack({ preview = false }: { preview?: boolean }) {
 
     const {
     technologies: portfolioTechnologies,
@@ -78,6 +78,8 @@ export default function TechnologyStack() {
 
     const [activeCategory, setActiveCategory] =
         useState<TechnologyCategory | 'all'>('all');
+
+    const [expanded, setExpanded] = useState(false);
 
     /* Filter Technologies */
 
@@ -88,6 +90,8 @@ export default function TechnologyStack() {
                 (technology) =>
                     technology.category === activeCategory,
             );
+
+    const visibleTechnologies = preview && !expanded ? filteredTechnologies.slice(0, 8) : filteredTechnologies;
 
     /* Count Technologies */
 
@@ -183,7 +187,7 @@ export default function TechnologyStack() {
                     className="technology-results"
                     aria-live="polite"
                 >
-                    Showing {filteredTechnologies.length} of{' '}
+                    Showing {visibleTechnologies.length} of{' '}
                     {portfolioTechnologies.length} technologies
                 </p>
 
@@ -191,7 +195,7 @@ export default function TechnologyStack() {
 
                 <div className="technology-grid">
 
-                    {filteredTechnologies.map((technology) => {
+                    {visibleTechnologies.map((technology) => {
 
                         const Icon =
                             technologyIcons[technology.icon];
@@ -259,6 +263,7 @@ export default function TechnologyStack() {
 
                 </div>
 
+                {preview && filteredTechnologies.length > 8 && <div className="technology-preview-actions"><button type="button" className="portfolio-btn-outline" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}>{expanded ? 'Show fewer technologies' : `Show ${filteredTechnologies.length - 8} more technologies`} <ArrowUpRight size={18}/></button></div>}
                 {/* Bottom CTA */}
 
                 <div className="technology-bottom">
@@ -269,10 +274,10 @@ export default function TechnologyStack() {
                     </p>
 
                     <Link
-                        href="/projects"
+                        href="/skills"
                         className="portfolio-btn-outline"
                     >
-                        Explore My Projects
+                        Explore All Skills
                         <ArrowUpRight size={18} />
                     </Link>
 

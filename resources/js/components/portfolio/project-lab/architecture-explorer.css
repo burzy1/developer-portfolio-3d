@@ -1,0 +1,215 @@
+.pfe-architecture { scroll-margin-top: 6rem; }
+.pfe-architecture-surface {
+    --pfe-arch-ink: #f1f5ff;
+    --pfe-arch-muted: #bbcae8;
+    --pfe-arch-signal: #a7f3ff;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    border: 1px solid #43547c;
+    border-radius: clamp(1rem, 4vw, 1.75rem);
+    background: radial-gradient(ellipse at 94% 0%, #273964 0%, transparent 58%), #121b31;
+    box-shadow: 0 18px 45px rgb(2 8 23 / 18%);
+    color: var(--pfe-arch-ink);
+    overflow-wrap: anywhere;
+}
+
+.pfe-architecture-header { margin-block-end: 1.5rem; }
+.pfe-architecture-kicker {
+    margin: 0;
+    color: var(--pfe-arch-signal);
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+.pfe-architecture-header h2 {
+    margin-block: 0.45rem 0.6rem;
+    font-size: clamp(1.6rem, 5vw, 2.55rem);
+    font-weight: 750;
+    line-height: 1.15;
+}
+.pfe-architecture-header > p:not(.pfe-architecture-kicker),
+.pfe-architecture-copy > p:not(.pfe-architecture-kicker) {
+    margin-block: 0.4rem 0;
+    color: var(--pfe-arch-muted);
+    line-height: 1.65;
+}
+.pfe-architecture-note { font-size: 0.825rem; }
+.pfe-architecture-views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-block: 1rem 0.65rem;
+}
+.pfe-architecture-views button {
+    min-height: 2.75rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid #55709e;
+    border-radius: 0.6rem;
+    background: #192640;
+    color: var(--pfe-arch-ink);
+    font-size: 0.875rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+.pfe-architecture-views button:hover,
+.pfe-architecture-views button[aria-pressed='true'] {
+    border-color: #8bd7ff;
+    color: var(--pfe-arch-signal);
+    background: #263d62;
+}
+.pfe-architecture-views button:focus-visible {
+    outline: 2px solid var(--pfe-arch-signal);
+    outline-offset: 3px;
+}
+
+.pfe-architecture-flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.45rem), 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    perspective: 900px;
+}
+.pfe-architecture-flow li { min-width: 0; }
+.pfe-architecture-flow button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.55rem;
+    align-items: center;
+    width: 100%;
+    min-height: 3.25rem;
+    height: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #506390;
+    border-radius: 0.65rem;
+    background: #1d2a47;
+    color: var(--pfe-arch-ink);
+    text-align: start;
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.3;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0a1325;
+}
+.pfe-architecture-flow button:hover,
+.pfe-architecture-flow button[aria-pressed='true'] {
+    border-color: #8bd7ff;
+    background: #263d62;
+}
+.pfe-architecture-flow button[aria-pressed='true'] {
+    box-shadow: 0 4px 0 #0d203b, 0 0 18px #92dcff28;
+}
+.pfe-architecture-flow button:focus-visible {
+    outline: 2px solid var(--pfe-arch-signal);
+    outline-offset: 3px;
+}
+.pfe-architecture-number {
+    color: var(--pfe-arch-signal);
+    font-family: ui-monospace, monospace;
+    font-size: 0.78rem;
+}
+
+.pfe-architecture-detail {
+    margin-block-start: 1.15rem;
+    min-height: 11.5rem;
+    padding: clamp(1rem, 3vw, 1.65rem);
+    border: 1px solid #40527b;
+    border-radius: 0.95rem;
+    background: #111a2e;
+}
+.pfe-architecture-copy h3 {
+    margin-block: 0.4rem 0;
+    font-size: clamp(1.25rem, 3vw, 1.55rem);
+    font-weight: 730;
+}
+.pfe-architecture-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.pfe-architecture-tags li {
+    padding: 0.25rem 0.65rem;
+    border-radius: 99rem;
+    border: 1px solid #4d668f;
+    color: var(--pfe-arch-muted);
+    font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pfe-architecture-flow button { transition: background-color 160ms ease, transform 200ms ease; }
+    .pfe-architecture-flow button[aria-pressed='true'] { transform: translateZ(8px) rotateX(3deg); }
+    .pfe-architecture-copy { animation: pfe-architecture-enter 200ms ease-out; }
+    @keyframes pfe-architecture-enter {
+        from { opacity: 0.75; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+@media (max-width: 480px) {
+    .pfe-architecture-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pfe-architecture-detail { min-height: 0; }
+}
+
+@media (min-width: 900px) {
+    .pfe-architecture-flow[data-journey] {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .pfe-architecture-flow[data-journey] li { position: relative; }
+    .pfe-architecture-flow[data-journey] li:not(:last-child)::after {
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-end: -0.67rem;
+        width: 0.34rem;
+        height: 0.34rem;
+        border-block-start: 1px solid #8bd7ff;
+        border-inline-end: 1px solid #8bd7ff;
+        transform: translateY(-50%) rotate(45deg);
+        pointer-events: none;
+        content: '';
+    }
+}
+
+.pfe-architecture-playback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.8rem;
+    margin-block: -0.4rem 1rem;
+}
+.pfe-architecture-playback button {
+    min-height: 2.75rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 0.6rem;
+    border: 1px solid #8bd7ff;
+    background: #263d62;
+    color: var(--pfe-arch-signal);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+.pfe-architecture-playback button:disabled {
+    border-color: #64748b;
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+.pfe-architecture-playback button:focus-visible {
+    outline: 2px solid var(--pfe-arch-signal);
+    outline-offset: 3px;
+}
+.pfe-architecture-playback p {
+    margin: 0;
+    color: var(--pfe-arch-muted);
+    font-size: 0.825rem;
+}
+html[data-portfolio-motion='reduced'] .pfe-architecture-flow button {
+    transition: none;
+    transform: none;
+}
+html[data-portfolio-motion='reduced'] .pfe-architecture-copy {
+    animation: none;
+}

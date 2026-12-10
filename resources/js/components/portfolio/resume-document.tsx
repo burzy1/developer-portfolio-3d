@@ -1,4 +1,5 @@
 import usePortfolioContent from '@/hooks/use-portfolio-content';
+import ResumeLoupe from '@/components/portfolio/skills-resume-motion-batch/resume-loupe';
 import { Link } from '@inertiajs/react';
 
 import {
@@ -186,6 +187,8 @@ export default function ResumeDocument() {
                         </div>
 
                     </header>
+
+                    <ResumeLoupe />
 
                     {/* =========================
                        PROFESSIONAL SUMMARY

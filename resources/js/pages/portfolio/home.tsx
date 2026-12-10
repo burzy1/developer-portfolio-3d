@@ -1,3 +1,6 @@
+import { UniverseHub, TechnologyHolograms, EngineeringRoadmap } from '@/components/portfolio/universe-experience';
+import ImmersiveScene from '@/components/portfolio/immersive-scene';
+import ImmersiveAiLab from '@/components/portfolio/immersive-ai-lab';
 import { Head } from '@inertiajs/react';
 
 import HeroSection from '@/components/portfolio/hero-section';
@@ -21,18 +24,24 @@ export default function Home() {
             </Head>
 
             <HeroSection />
+            <ImmersiveScene />
+            <UniverseHub />
 
             <FeaturedProjects />
 
             <ProfessionalStatistics />
 
-            <TechnologyStack />
+            <TechnologyStack preview />
+            <TechnologyHolograms />
+
+            <ImmersiveAiLab />
 
             <AboutSection />
 
             <CertificationsSection />
 
             <EducationSection />
+            <EngineeringRoadmap />
 
         </>
     );

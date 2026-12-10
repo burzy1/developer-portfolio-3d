@@ -1,0 +1,69 @@
+.portfolio-learning-path {
+    margin-bottom: 2rem;
+    padding: clamp(0.9rem, 2.2vw, 1.45rem);
+    border: 1px solid var(--portfolio-border);
+    border-radius: 1rem;
+    background: var(--portfolio-surface);
+    color: var(--portfolio-text);
+    scroll-margin-top: 6rem;
+}
+.portfolio-learning-path__header { display: flex; align-items: flex-start; gap: 0.65rem; }
+.portfolio-learning-path__header svg { color: var(--portfolio-primary); flex: none; margin-top: 0.18rem; }
+.portfolio-learning-path__header h3 { font-size: 1.25rem; font-weight: 740; }
+.portfolio-learning-path__header p { font-size: 0.88rem; color: var(--portfolio-text-secondary); }
+.portfolio-learning-path__diagram {
+    display: block;
+    width: min(100%, 52rem);
+    height: auto;
+    margin-inline: auto;
+}
+.portfolio-learning-path__rail,
+.portfolio-learning-path__trace {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+.portfolio-learning-path__rail { stroke: var(--portfolio-border); }
+.portfolio-learning-path__trace {
+    stroke: var(--portfolio-primary);
+    transition: stroke-dasharray 500ms cubic-bezier(.2,.8,.2,1);
+}
+.portfolio-learning-path__point {
+    fill: var(--portfolio-surface);
+    stroke: var(--portfolio-primary);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+.portfolio-learning-path__point[data-current="true"] { fill: var(--portfolio-primary); }
+.portfolio-learning-path__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0.5rem;
+}
+.portfolio-learning-path__steps button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem;
+    min-height: 2.65rem;
+    border: 1px solid var(--portfolio-border);
+    border-radius: 0.6rem;
+    background: var(--portfolio-surface-hover);
+    color: var(--portfolio-text);
+    text-align: left;
+    font-size: 0.86rem;
+    cursor: pointer;
+}
+.portfolio-learning-path__steps button span { color: var(--portfolio-text-muted); font-variant-numeric: tabular-nums; }
+.portfolio-learning-path__steps button[aria-pressed="true"] { border-color: var(--portfolio-primary); font-weight: 720; box-shadow: inset 0 -2px var(--portfolio-primary); }
+.portfolio-learning-path__detail { margin-top: 0.9rem; padding: 0.85rem; border-inline-start: 2px solid var(--portfolio-primary); background: var(--portfolio-surface-hover); overflow-wrap: anywhere; }
+.portfolio-learning-path__detail h4 { font-weight: 740; margin-block: 0.2rem; }
+.portfolio-learning-path__status { font-size: 0.78rem; font-weight: 660; color: var(--portfolio-text-muted); }
+.portfolio-learning-path__detail a { display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 0.55rem; text-decoration: underline; }
+.portfolio-learning-path :focus-visible { outline: 2px solid var(--portfolio-primary); outline-offset: 2px; }
+.roadmap-item[id^="learning-milestone-"] { scroll-margin-top: 7rem; }
+@media (max-width: 550px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .portfolio-learning-path__trace { transition: none; }
+}
+html[data-portfolio-motion="reduced"] .portfolio-learning-path__trace { transition: none; }

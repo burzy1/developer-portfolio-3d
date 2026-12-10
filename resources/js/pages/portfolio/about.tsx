@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import AboutMotionBatch from '@/components/portfolio/about-motion-batch/about-motion';
 
 import PageHeader from
     '@/components/portfolio/page-header';
@@ -58,6 +59,8 @@ export default function About() {
             {/* Professional Biography */}
 
             <AboutSection showAboutButton={false} />
+
+            <AboutMotionBatch />
 
             {/* Professional Statistics */}
 

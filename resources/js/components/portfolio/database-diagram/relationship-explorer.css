@@ -1,0 +1,23 @@
+.portfolio-db-explorer { --er-accent: var(--portfolio-primary, #6455c7); padding: 1rem; border: 1px solid var(--portfolio-border, #60658a); border-radius: 1rem; background: var(--portfolio-surface); scroll-margin-top: 6rem; }
+.portfolio-db-explorer header { display: flex; gap: .65rem; align-items: flex-start; }
+.portfolio-db-explorer header svg { flex-shrink: 0; margin-top: .2rem; color: var(--er-accent); }
+.portfolio-db-explorer h3,.portfolio-db-explorer h4 { font-weight: 730; }
+.portfolio-db-explorer header p, .portfolio-db-explorer__result p { color: var(--portfolio-text-secondary); }
+.portfolio-db-explorer__tables { display: flex; flex-wrap: wrap; gap: .45rem; margin: .85rem 0; }
+.portfolio-db-explorer__tables button { min-height: 2.65rem; border-radius: .6rem; padding: .35rem .65rem; color: inherit; border: 1px solid var(--portfolio-border, #60658a); background: var(--portfolio-surface-hover); cursor: pointer; overflow-wrap: anywhere; max-width: 100%; }
+.portfolio-db-explorer__tables button[aria-pressed="true"] { border-color: var(--er-accent); box-shadow: inset 0 -2px var(--er-accent); font-weight: 710; }
+.portfolio-db-explorer :focus-visible { outline: 2px solid var(--er-accent); outline-offset: 2px; }
+.portfolio-db-explorer__diagram { display: block; width: 100%; max-width: 45rem; margin: .6rem 0; border-radius: .7rem; background: radial-gradient(circle, color-mix(in srgb, var(--er-accent) 32%, transparent) 1px, transparent 1.2px) 0 0 / 15px 15px, var(--portfolio-surface-hover); border: 1px solid var(--portfolio-border); }
+.portfolio-db-explorer__diagram rect { fill: var(--portfolio-surface); stroke: var(--er-accent); }
+.portfolio-db-explorer__diagram .portfolio-db-explorer__source { stroke-width: 2; }
+.portfolio-db-explorer__diagram text { fill: var(--portfolio-text); font: 13px ui-monospace, monospace; }
+.portfolio-db-explorer__path { stroke: var(--er-accent); stroke-width: 2.3; fill: none; stroke-dasharray: 1; animation: portfolio-er-trace 480ms ease both; }
+@keyframes portfolio-er-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.portfolio-db-explorer__result, .portfolio-db-explorer details { margin-top: .65rem; }
+.portfolio-db-explorer ul { list-style: disc outside; padding-left: 1.35rem; overflow-wrap: anywhere; }
+.portfolio-db-explorer summary { cursor: pointer; color: var(--er-accent); width: fit-content; }
+@media (max-width: 620px) { .portfolio-db-explorer__diagram { display: none; } }
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+    .portfolio-db-explorer__path { animation: none; }
+}
+html[data-portfolio-motion="reduced"] .portfolio-db-explorer__path { animation: none; }

@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import CertificateInspector from '@/components/portfolio/certificate-inspector/viewer';
 import {
     getCertificationValidity,
     certificationValidityLabels,
@@ -28,6 +29,7 @@ import {
 
 interface CertificateCardProps {
     certification: PortfolioCertification;
+    inspectIn3D?: boolean;
 }
 
 /* =========================================
@@ -58,6 +60,7 @@ function formatDate(date: string | null): string {
 
 export default function CertificateCard({
     certification,
+    inspectIn3D = false,
 }: CertificateCardProps) {
 
     const dialogRef =
@@ -337,7 +340,7 @@ export default function CertificateCard({
 
                 <dialog
                     ref={dialogRef}
-                    className="certificate-dialog"
+                    className={inspectIn3D ? "certificate-dialog certificate-dialog--inspector" : "certificate-dialog"}
                     aria-label={`${certification.title} preview`}
                 >
 
@@ -360,12 +363,16 @@ export default function CertificateCard({
 
                     </div>
 
-                    <img
-                        src={certification.image}
-                        alt={`${certification.title} full certificate`}
-                        className="certificate-dialog-image"
-                        loading="lazy"
-                    />
+                    {inspectIn3D ? (
+                        <CertificateInspector certification={certification} dialogRef={dialogRef} />
+                    ) : (
+                        <img
+                            src={certification.image}
+                            alt={`${certification.title} full certificate`}
+                            className="certificate-dialog-image"
+                            loading="lazy"
+                        />
+                    )}
 
                 </dialog>
 

@@ -1,4 +1,7 @@
+import EducationDepthTimeline from '@/components/portfolio/education-3d/timeline';
 import { Head } from '@inertiajs/react';
+import { DepthPanel } from '@/components/portfolio/next-3d/panel';
+import { EducationToWorkTimeline } from '@/components/portfolio/next-3d/learning-tools';
 
 import PageHeader from
     '@/components/portfolio/page-header';
@@ -63,6 +66,10 @@ export default function Education() {
 
             {/* ACADEMIC OVERVIEW */}
 
+            <EducationDepthTimeline />
+            <DepthPanel id="education-to-work" number="08" title="Education-to-Work Timeline">
+                <EducationToWorkTimeline />
+            </DepthPanel>
             <AcademicOverview />
 
             {/* UNIVERSITY DEGREE PROGRESS */}

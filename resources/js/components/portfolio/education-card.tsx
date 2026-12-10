@@ -74,9 +74,10 @@ export default function EducationCard({
 
     const detailsId = `education-details-${education.id}`;
 
+    const displayAchievements = education.achievements.filter((item) => !/^Project:\s+[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(item.trim()));
     const hasAdditionalDetails =
         education.coursework.length > 0 ||
-        education.achievements.length > 0;
+        displayAchievements.length > 0;
 
     /* Format Education Period */
 
@@ -392,7 +393,7 @@ export default function EducationCard({
 
                             {/* Academic Achievements */}
 
-                            {education.achievements.length > 0 && (
+                            {displayAchievements.length > 0 && (
 
                                 <div className="education-achievements">
 
@@ -406,7 +407,7 @@ export default function EducationCard({
 
                                     <ul>
 
-                                        {education.achievements.map(
+                                        {displayAchievements.map(
                                             (achievement) => (
 
                                                 <li key={achievement}>

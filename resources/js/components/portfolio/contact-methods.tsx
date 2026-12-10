@@ -1,3 +1,5 @@
+import ContactPath from './contact-motion-batch/contact-path';
+
 import {
     Mail,
     Phone,
@@ -263,6 +265,8 @@ export default function ContactMethods() {
                                             <Icon size={28} />
 
                                         </div>
+
+                                        <ContactPath />
 
                                         <ArrowUpRight
                                             size={19}

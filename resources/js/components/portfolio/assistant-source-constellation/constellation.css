@@ -1,0 +1,102 @@
+.portfolio-source-constellation {
+    --source-rail: 18px;
+    --source-gap: .5rem;
+    --source-node-y: 1.1rem;
+    display: grid;
+    gap: var(--source-gap);
+    min-width: 0;
+}
+
+.portfolio-source-constellation > p {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+}
+
+.portfolio-source-constellation > p::before {
+    content: '';
+    width: .5rem;
+    height: .5rem;
+    flex: 0 0 .5rem;
+    margin-inline: .1rem;
+    border-radius: 2px;
+    background: var(--portfolio-primary, #6366f1);
+    transform: rotate(45deg);
+}
+
+.portfolio-source-constellation > a {
+    position: relative;
+    min-width: 0;
+    margin-inline-start: var(--source-rail);
+    overflow-wrap: anywhere;
+}
+
+/* Vertical links connect each returned source to the next, never to empty rows. */
+.portfolio-source-constellation > a::before {
+    position: absolute;
+    content: '';
+    inset-inline-start: calc(-1 * var(--source-rail) + 5px);
+    inset-block-start: var(--source-node-y);
+    inset-block-end: calc(-1 * var(--source-node-y) - var(--source-gap) - 2px);
+    border-inline-start: 1px dashed var(--portfolio-primary, #6366f1);
+    opacity: .68;
+    pointer-events: none;
+}
+
+.portfolio-source-constellation > a:first-of-type::before {
+    inset-block-start: calc(-1 * var(--source-gap) - 1px);
+}
+
+.portfolio-source-constellation > a:last-of-type::before {
+    inset-block-end: auto;
+    height: 0;
+}
+
+.portfolio-source-constellation > a:only-of-type::before {
+    height: calc(var(--source-gap) + var(--source-node-y) + 1px);
+}
+
+.portfolio-source-constellation > a::after {
+    position: absolute;
+    content: '';
+    inset-inline-start: calc(-1 * var(--source-rail) + 2px);
+    inset-block-start: calc(var(--source-node-y) - 3px);
+    width: calc(var(--source-rail) - 2px);
+    height: 7px;
+    color: var(--portfolio-primary, #6366f1);
+    background:
+        radial-gradient(circle at center, currentColor 2px, transparent 2.8px) left center / 7px 7px no-repeat,
+        linear-gradient(currentColor, currentColor) right center / calc(100% - 4px) 1px no-repeat;
+    opacity: .72;
+    pointer-events: none;
+}
+
+.portfolio-source-constellation > a:focus-visible {
+    outline: 2px solid var(--portfolio-primary, #6366f1);
+    outline-offset: 2px;
+}
+
+.portfolio-source-constellation > a:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px currentColor);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 681px) {
+    html:not([data-portfolio-motion='reduced']) .portfolio-source-constellation > a::after {
+        transform-origin: left center;
+        animation: portfolio-assistant-source-trace 420ms ease-out both;
+    }
+
+    html:not([data-portfolio-motion='reduced']) .portfolio-source-constellation > a:nth-of-type(2)::after {
+        animation-delay: 55ms;
+    }
+
+    html:not([data-portfolio-motion='reduced']) .portfolio-source-constellation > a:nth-of-type(n+3)::after {
+        animation-delay: 105ms;
+    }
+}
+
+@keyframes portfolio-assistant-source-trace {
+    from { transform: scaleX(.15); }
+    to { transform: scaleX(1); }
+}

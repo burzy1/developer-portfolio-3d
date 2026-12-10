@@ -1,0 +1,17 @@
+.portfolio-blog-chapter-list { position: relative; }
+.portfolio-blog-chapter-rail {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 1;
+    width: 3px;
+    height: var(--chapter-height, 0);
+    background: var(--portfolio-primary, #6366f1);
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(var(--chapter-offset, 0));
+    transition: transform 230ms ease-out, height 230ms ease-out;
+}
+.portfolio-blog-chapter-rail[data-visible='true'] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .portfolio-blog-chapter-rail { transition: none; } }

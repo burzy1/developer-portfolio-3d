@@ -1,4 +1,8 @@
+import SkillsEvidence from '@/components/portfolio/orbit-motion/skills-motion-evidence';
+import StackMap from '@/components/portfolio/orbit-motion/stack-map';
 import { Head } from '@inertiajs/react';
+import { DepthPanel } from '@/components/portfolio/next-3d/panel';
+import { SkillsToProjectsBridge } from '@/components/portfolio/next-3d/learning-tools';
 
 import PageHeader from
     '@/components/portfolio/page-header';
@@ -15,6 +19,8 @@ import TechnicalCompetencies from
 import LearningRoadmap from
     '@/components/portfolio/learning-roadmap';
 
+import usePortfolioProjects from '@/hooks/use-portfolio-projects';
+
 import usePortfolioTechnologies from
     '@/hooks/use-portfolio-technologies';
 
@@ -23,9 +29,8 @@ import usePortfolioTechnologies from
 ========================================= */
 
 export default function Skills() {
-    const {
-    technologies: portfolioTechnologies,
-} = usePortfolioTechnologies();
+    const { technologies } = usePortfolioTechnologies();
+    const { projects } = usePortfolioProjects();
 
     return (
         <>
@@ -68,6 +73,11 @@ export default function Skills() {
             {/* Existing Technology Stack */}
 
             <TechnologyStack />
+            <DepthPanel id="skills-project-bridge" number="07" title="Skills-to-Projects Bridge">
+                <SkillsToProjectsBridge />
+            </DepthPanel>
+            <SkillsEvidence projects={projects} technologies={technologies} />
+            <StackMap />
 
             {/* Software Engineering Competencies */}
 

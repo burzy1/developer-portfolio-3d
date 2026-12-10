@@ -1,3 +1,4 @@
+import PortfolioBlogRequestFlow from '@/components/portfolio/blog-request-flow/request-flow';
 import usePortfolioContent from '@/hooks/use-portfolio-content';
 import { Head, Link } from '@inertiajs/react';
 
@@ -371,6 +372,7 @@ function BlogArticle({
                             className="blog-article-body"
                         >
 
+                            <PortfolioBlogRequestFlow slug={post.slug} primaryIsPublished={visibleBlogPosts.some(article => article.slug === 'how-laravel-inertia-and-react-work-together' && canReadBlogPost(article))} />
                             {post.content.map((section) => (
 
                                 <section

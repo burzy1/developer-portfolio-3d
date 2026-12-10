@@ -1,0 +1,49 @@
+.portfolio-back-top.portfolio-reading-orbit {
+    position: relative;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+
+.portfolio-reading-orbit__ring {
+    position: absolute;
+    inset: 1px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+    pointer-events: none;
+    fill: none;
+    stroke: currentColor;
+}
+
+.portfolio-reading-orbit__track {
+    opacity: 0.25;
+    stroke-width: 1.5;
+}
+
+.portfolio-reading-orbit__progress {
+    stroke-width: 2.4;
+    stroke-linecap: butt;
+}
+
+.portfolio-reading-orbit:focus-visible {
+    outline: 2px solid var(--portfolio-primary);
+    outline-offset: 3px;
+}
+
+html[data-portfolio-motion='reduced'] .portfolio-back-top.portfolio-reading-orbit {
+    transition: none;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+    .portfolio-back-top.portfolio-reading-orbit {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* Keep the footer control clear of the existing fixed corner contact helper. */
+.portfolio-footer:has(.portfolio-reading-orbit) {
+    padding-block-end: 3rem;
+}

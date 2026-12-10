@@ -1,4 +1,5 @@
 import usePortfolioContent from '@/hooks/use-portfolio-content';
+import ServiceBlueprint from '@/components/portfolio/service-blueprint/blueprint';
 import {
     MessagesSquare,
     Layers3,
@@ -77,83 +78,88 @@ export default function DevelopmentProcess() {
 
                 </div>
 
-                {/* PROCESS TIMELINE */}
+                <ServiceBlueprint steps={developmentProcess} />
 
-                <div className="development-process-list">
+                {developmentProcess.length > 0 && (
+                    <details className="portfolio-service-blueprint-full">
+                        <summary>Read all stages</summary>
+                        <div className="development-process-list">
 
-                    {developmentProcess.map(
-                        (step, index) => {
+                            {developmentProcess.map(
+                                (step, index) => {
 
-                            const Icon =
-                                processIcons[step.icon] ??
-                                Workflow;
+                                    const Icon =
+                                        processIcons[step.icon] ??
+                                        Workflow;
 
-                            return (
+                                    return (
 
-                                <div key={step.id}>
+                                        <div key={step.id}>
 
-                                    <article className="development-process-card">
+                                            <article className="development-process-card">
 
-                                        <div className="development-process-number">
+                                                <div className="development-process-number">
 
-                                            {String(index + 1)
-                                                .padStart(2, '0')}
+                                                    {String(index + 1)
+                                                        .padStart(2, '0')}
+
+                                                </div>
+
+                                                <div className="development-process-icon">
+
+                                                    <Icon size={30} />
+
+                                                </div>
+
+                                                <div className="development-process-content">
+
+                                                    <h3>{step.title}</h3>
+
+                                                    <p>{step.description}</p>
+
+                                                    <div className="service-technologies">
+
+                                                        {step.activities.map(
+                                                            (activity) => (
+
+                                                                <span key={activity}>
+
+                                                                    {activity}
+
+                                                                </span>
+
+                                                            ),
+                                                        )}
+
+                                                    </div>
+
+                                                </div>
+
+                                            </article>
+
+                                            {index <
+                                                developmentProcess.length - 1 && (
+
+                                                <div className="development-process-arrow">
+
+                                                    <ArrowDown
+                                                        size={23}
+                                                        aria-hidden="true"
+                                                    />
+
+                                                </div>
+
+                                            )}
 
                                         </div>
 
-                                        <div className="development-process-icon">
+                                    );
+                                },
+                            )}
 
-                                            <Icon size={30} />
-
-                                        </div>
-
-                                        <div className="development-process-content">
-
-                                            <h3>{step.title}</h3>
-
-                                            <p>{step.description}</p>
-
-                                            <div className="service-technologies">
-
-                                                {step.activities.map(
-                                                    (activity) => (
-
-                                                        <span key={activity}>
-
-                                                            {activity}
-
-                                                        </span>
-
-                                                    ),
-                                                )}
-
-                                            </div>
-
-                                        </div>
-
-                                    </article>
-
-                                    {index <
-                                        developmentProcess.length - 1 && (
-
-                                        <div className="development-process-arrow">
-
-                                            <ArrowDown
-                                                size={23}
-                                                aria-hidden="true"
-                                            />
-
-                                        </div>
-
-                                    )}
-
-                                </div>
-
-                            );
-                        },
-                    )}
-
-                </div>
+                        </div>
+                    </details>
+                )}
 
             </div>
 

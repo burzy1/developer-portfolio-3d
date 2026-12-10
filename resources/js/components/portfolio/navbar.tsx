@@ -31,6 +31,10 @@ import {
 } from '@/config/portfolio-navigation';
 
 import { useAppearance } from '@/hooks/use-appearance';
+import { showPortfolioThemeWave } from './theme-wave-batch/reveal';
+import type { MouseEvent as ReactMouseEvent } from 'react';
+import PortfolioMotionPreference from './motion-preference/control';
+import RouteIndicator from './route-indicator';
 
 /* =========================================
    DROPDOWN NAVIGATION ICONS
@@ -65,6 +69,8 @@ export default function Navbar() {
     const [mobileDropdown, setMobileDropdown] =
         useState<string | null>(null);
 
+    const indicatorParent = useRef<HTMLDivElement>(null);
+
     const navbarRef =
         useRef<HTMLElement | null>(null);
 
@@ -85,11 +91,9 @@ export default function Navbar() {
        THEME SWITCHER
     ===================================== */
 
-    const toggleTheme = () => {
-
-        updateAppearance(
-            isDark ? 'light' : 'dark',
-        );
+    const toggleTheme = (event: ReactMouseEvent<HTMLButtonElement>) => {
+        updateAppearance(isDark ? 'light' : 'dark');
+        showPortfolioThemeWave(event.currentTarget);
     };
 
     /* =====================================
@@ -262,7 +266,9 @@ export default function Navbar() {
             className="portfolio-navbar"
         >
 
-            <div className="portfolio-container portfolio-navbar-inner">
+            <div className="portfolio-container portfolio-navbar-inner" ref={indicatorParent}>
+
+                <RouteIndicator parent={indicatorParent} path={url} />
 
                 {/* =============================
                     BRAND
@@ -476,6 +482,8 @@ export default function Navbar() {
                 ============================== */}
 
                 <div className="portfolio-navbar-actions">
+
+                    <PortfolioMotionPreference />
 
                     {/* THEME SWITCH */}
 

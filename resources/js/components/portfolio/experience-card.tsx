@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Link } from '@inertiajs/react';
+import ExperienceEvidence from '@/components/portfolio/experience-evidence/stack';
 
 import {
     BriefcaseBusiness,
@@ -13,8 +13,6 @@ import {
     MapPin,
     ChevronDown,
     ChevronUp,
-    CheckCircle2,
-    ArrowUpRight,
     ExternalLink,
 } from 'lucide-react';
 
@@ -40,6 +38,7 @@ import usePortfolioProjects from
 
 interface ExperienceCardProps {
     experience: PortfolioExperience;
+    defaultExpanded?: boolean;
 }
 
 /* =========================================
@@ -70,12 +69,13 @@ const experienceIcons:
 
 export default function ExperienceCard({
     experience,
+    defaultExpanded = false,
 }: ExperienceCardProps) {
 
     const { projects: portfolioProjects } =
     usePortfolioProjects();
 
-    const [expanded, setExpanded] = useState(false);
+    const [expanded, setExpanded] = useState(defaultExpanded);
 
     const Icon = experienceIcons[experience.type];
 
@@ -297,105 +297,11 @@ export default function ExperienceCard({
                             hidden={!expanded}
                         >
 
-                            {/* RESPONSIBILITIES */}
-
-                            {experience.responsibilities.length > 0 && (
-
-                                <div className="experience-detail-section">
-
-                                    <h4>Roles & Responsibilities</h4>
-
-                                    <ul>
-
-                                        {experience.responsibilities.map(
-                                            (responsibility) => (
-
-                                                <li key={responsibility}>
-
-                                                    <CheckCircle2 size={17} />
-
-                                                    <span>
-                                                        {responsibility}
-                                                    </span>
-
-                                                </li>
-
-                                            ),
-                                        )}
-
-                                    </ul>
-
-                                </div>
-
-                            )}
-
-                            {/* CONTRIBUTIONS */}
-
-                            {experience.contributions.length > 0 && (
-
-                                <div className="experience-detail-section">
-
-                                    <h4>Key Contributions</h4>
-
-                                    <ul>
-
-                                        {experience.contributions.map(
-                                            (contribution) => (
-
-                                                <li key={contribution}>
-
-                                                    <CheckCircle2 size={17} />
-
-                                                    <span>
-                                                        {contribution}
-                                                    </span>
-
-                                                </li>
-
-                                            ),
-                                        )}
-
-                                    </ul>
-
-                                </div>
-
-                            )}
-
-                            {/* RELATED PROJECTS */}
-
-                            {relatedProjects.length > 0 && (
-
-                                <div className="experience-detail-section">
-
-                                    <h4>Related Projects</h4>
-
-                                    <div className="experience-project-links">
-
-                                        {relatedProjects.map(
-                                            (project) => (
-
-                                                <Link
-                                                    key={project.id}
-                                                    href={`/projects/${project.slug}`}
-                                                >
-
-                                                    <Code2 size={17} />
-
-                                                    <span>
-                                                        {project.title}
-                                                    </span>
-
-                                                    <ArrowUpRight size={15} />
-
-                                                </Link>
-
-                                            ),
-                                        )}
-
-                                    </div>
-
-                                </div>
-
+                            {expanded && (
+                                <ExperienceEvidence
+                                    experience={experience}
+                                    projects={relatedProjects}
+                                />
                             )}
 
                         </div>

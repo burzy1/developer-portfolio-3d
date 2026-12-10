@@ -28,6 +28,7 @@
 @import './portfolio/blog-details.css';
 @import './portfolio/contact.css';
 @import "./admin-settings.css";
+@import "./portfolio/immersive.css";
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

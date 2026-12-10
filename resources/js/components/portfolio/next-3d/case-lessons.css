@@ -1,0 +1,159 @@
+.n10-lesson-sample {
+    padding-inline-start: 0.7rem;
+    border-inline-start: 3px solid var(--portfolio-accent, #0e7490);
+}
+
+.n10-lesson-range {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    margin: 0.35rem 0 0.1rem;
+    accent-color: var(--portfolio-primary, #6366f1);
+}
+
+.n10-lesson-calendar {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.25rem;
+}
+
+.n10-lesson-calendar > span {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border: 1px solid var(--portfolio-border, #cbd5e1);
+    border-radius: 0.45rem;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(0.65rem, 2.3vw, 0.85rem);
+    font-weight: 650;
+}
+
+.n10-lesson-calendar > span:not([data-timeline-state='open'])::after {
+    font-size: 0.7rem;
+    line-height: 1;
+}
+
+.n10-lesson-calendar [data-timeline-state='reserved'] {
+    background: #e0e7ff;
+    color: #312e81;
+}
+.n10-lesson-calendar [data-timeline-state='reserved']::after { content: 'B'; }
+.n10-lesson-calendar [data-timeline-state='selected'] {
+    background: #ccfbf1;
+    color: #134e4a;
+}
+.n10-lesson-calendar [data-timeline-state='selected']::after { content: 'Y'; }
+.n10-lesson-calendar [data-timeline-state='overlap'] {
+    background: #fde68a;
+    color: #78350f;
+}
+.n10-lesson-calendar [data-timeline-state='overlap']::after { content: '!'; }
+
+.n10-lesson-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    margin-block: 0.65rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+.n10-lesson-legend li::before {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-inline-end: 0.3rem;
+    border: 1px solid #64748b;
+    border-radius: 0.12rem;
+    content: '';
+}
+.n10-lesson-legend [data-swatch='reserved']::before { background: #e0e7ff; }
+.n10-lesson-legend [data-swatch='selected']::before { background: #ccfbf1; }
+.n10-lesson-legend [data-swatch='overlap']::before { background: #fde68a; }
+
+.n10-lesson-inputs label {
+    display: block;
+    margin-block-end: 0.3rem;
+    font-weight: 600;
+}
+.n10-lesson-inputs select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+    border: 1px solid var(--portfolio-border, #cbd5e1);
+    border-radius: 0.6rem;
+    color: var(--portfolio-text, #0f172a);
+    background: var(--portfolio-surface, #fff);
+}
+.n10-lesson-inputs .n10-lesson-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    min-height: 2.75rem;
+}
+
+.n10-lesson-outcome {
+    margin-block: 0.8rem;
+    padding: 0.75rem;
+    border: 1px solid var(--portfolio-border, #cbd5e1);
+    border-radius: 0.6rem;
+    background: var(--portfolio-surface-hover, #f1f5f9);
+}
+.n10-lesson-outcome h3 {
+    margin-block: 0 0.35rem;
+    font-size: 1rem;
+    font-weight: 750;
+}
+.n10-lesson-outcome p { margin-block: 0.25rem 0; }
+
+.n10-lesson-system-flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    margin-block: 0.8rem;
+    list-style: none;
+    perspective: 740px;
+}
+.n10-lesson-system-flow button {
+    width: 100%;
+    min-height: 3.3rem;
+    height: 100%;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.n10-lesson-step-number {
+    margin-inline-end: 0.45rem;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 420px) {
+    .n10-lesson-calendar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .n10-lesson-system-flow { grid-template-columns: minmax(0, 1fr); }
+}
+
+.n10-lesson-stage-shell {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+    padding-block: 0.65rem 0.15rem;
+    perspective: 680px;
+}
+.n10-lesson-stage-card { grid-column: span 2; min-width: 0; }
+.n10-lesson-stage-card[data-stage='2'] { grid-column: 2 / span 2; }
+.n10-lesson-stage-card[data-stage='1'] { grid-column: 1 / -1; }
+
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-portfolio-motion='reduced']) [data-depth='on'] .n10-lesson-update {
+        animation: n10-lesson-enter 240ms ease-out;
+    }
+    @keyframes n10-lesson-enter {
+        from { opacity: 0.65; transform: translateX(-0.45rem) rotateY(-6deg) translateZ(-8px); }
+        to { opacity: 1; transform: translateX(0) rotateY(0deg) translateZ(0); }
+    }
+}
+@media (max-width: 420px) {
+    .n10-lesson-stage-card, .n10-lesson-stage-card[data-stage] { grid-column: 1 / -1; }
+}

@@ -1,4 +1,6 @@
 import { Head } from '@inertiajs/react';
+import { DepthPanel } from '@/components/portfolio/next-3d/panel';
+import { ServiceHandoff } from '@/components/portfolio/next-3d/service-handoff';
 
 import PageHeader from
     '@/components/portfolio/page-header';
@@ -58,6 +60,9 @@ export default function Services() {
             {/* PROFESSIONAL SERVICES */}
 
             <ServiceExplorer />
+            <DepthPanel id="service-inquiry-handoff" number="09" title="Service-to-Inquiry Handoff">
+                <ServiceHandoff />
+            </DepthPanel>
 
             {/* DEVELOPMENT WORKFLOW */}
 

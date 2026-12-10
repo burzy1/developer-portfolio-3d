@@ -6,8 +6,7 @@ import PageHeader from
 import ResumeActions from
     '@/components/portfolio/resume-actions';
 
-import ResumeDocument from
-    '@/components/portfolio/resume-document';
+import ResumePrintPanel from '@/components/portfolio/final-career/resume-print-panel';
 
 import ProfessionalConnections from
     '@/components/portfolio/professional-connections';
@@ -58,7 +57,7 @@ export default function Resume() {
 
             {/* DYNAMIC PROFESSIONAL RESUME */}
 
-            <ResumeDocument />
+            <ResumePrintPanel />
 
             {/* PROFESSIONAL CONNECTIONS */}
 

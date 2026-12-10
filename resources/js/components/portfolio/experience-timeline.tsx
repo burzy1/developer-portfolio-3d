@@ -1,5 +1,7 @@
 import usePortfolioContent from '@/hooks/use-portfolio-content';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+import './final-career/career-panels.css';
 
 import {
     BriefcaseBusiness,
@@ -17,6 +19,12 @@ import type {
     ExperienceType,
 } from '@/types/portfolio';
 
+const roleHash = /^#experience-role-(\d+)$/;
+
+function currentRoleHash() {
+    return typeof window === 'undefined' ? null : window.location.hash.match(roleHash)?.[1] ?? null;
+}
+
 /* =========================================
    EXPERIENCE TIMELINE
 ========================================= */
@@ -29,6 +37,22 @@ export default function ExperienceTimeline() {
         useState<ExperienceType | 'all'>('all');
 
     const [search, setSearch] = useState('');
+    const [selectedId, setSelectedId] = useState<string | null>(null);
+    const [pendingJump, setPendingJump] = useState<string | null>(null);
+
+    useEffect(() => {
+        const syncHash = () => {
+            const id = currentRoleHash();
+            if (!id) return;
+            setSelectedId(id);
+            setCategory('all');
+            setSearch('');
+            setPendingJump(id);
+        };
+        syncHash();
+        window.addEventListener('hashchange', syncHash);
+        return () => window.removeEventListener('hashchange', syncHash);
+    }, []);
 
     const experiences = portfolioExperience.filter(
         (experience) => !experience.isPlaceholder,
@@ -56,6 +80,16 @@ export default function ExperienceTimeline() {
             return matchesCategory && matchesSearch;
         },
     );
+
+    const selected = filteredExperience.find(({ id }) => String(id) === selectedId)
+        ?? filteredExperience[0];
+
+    useEffect(() => {
+        if (!pendingJump) return;
+        const target = document.getElementById(`experience-role-${pendingJump}`);
+        target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        setPendingJump(null);
+    }, [pendingJump]);
 
     const resetFilters = () => {
         setCategory('all');
@@ -221,17 +255,33 @@ export default function ExperienceTimeline() {
 
                 {filteredExperience.length > 0 ? (
 
-                    <div className="experience-timeline">
-
-                        {filteredExperience.map((experience) => (
-
-                            <ExperienceCard
-                                key={experience.id}
-                                experience={experience}
-                            />
-
-                        ))}
-
+                    <div className="final-career-milestones">
+                        <div className="final-career-milestones__rail" role="group" aria-label="Published experience milestones">
+                            {filteredExperience.map((experience) => (
+                                <button
+                                    type="button"
+                                    key={experience.id}
+                                    aria-pressed={experience.id === selected?.id}
+                                    aria-controls="experience-milestone-detail"
+                                    onClick={() => setSelectedId(String(experience.id))}
+                                >
+                                    <strong>{experience.title}</strong>
+                                    <span>{experience.organization}</span>
+                                </button>
+                            ))}
+                        </div>
+                        <div id="experience-milestone-detail" className="final-career-milestones__detail">
+                            {selected && (
+                                <div id={`experience-role-${selected.id}`} key={selected.id}
+                                    className="final-career-milestones__role">
+                                    <div className="final-career-milestones__role-bar">
+                                        <p role="status">Selected role: {selected.title}</p>
+                                        <a href={`#experience-role-${selected.id}`}>Link to this role</a>
+                                    </div>
+                                    <ExperienceCard experience={selected} defaultExpanded />
+                                </div>
+                            )}
+                        </div>
                     </div>
 
                 ) : (

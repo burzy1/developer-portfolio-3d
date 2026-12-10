@@ -9,6 +9,12 @@ class IntegrationController {
     public function ask(Request $request,PortfolioKnowledge $knowledge,PortfolioGemini $gemini,PortfolioMetrics $metrics){
         $data=$request->validate(['question'=>'required|string|min:2|max:500','use_ai'=>'sometimes|boolean','previous_question'=>'nullable|string|max:1000']);
         $question=trim($data['question']);
+        // Explicit case-study requests use exact, public database evidence only.
+        $evidence = app(\App\Services\PublishedProjectEvidence::class)->answer($question);
+        if ($evidence !== null) {
+            $metrics->record('assistant_request');
+            return response()->json($evidence);
+        }
         $resolved=$knowledge->resolve($question,$data['previous_question']??null);
         $greeting=$knowledge->greeting($question);
         $matches=$greeting?[]:$knowledge->search($question,$knowledge->entries(),$data['previous_question']??null);

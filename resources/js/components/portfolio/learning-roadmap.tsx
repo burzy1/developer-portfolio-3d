@@ -1,4 +1,5 @@
 import usePortfolioContent from '@/hooks/use-portfolio-content';
+import LearningPath from '@/components/portfolio/skills-resume-motion-batch/learning-path';
 import {
     Route as RouteIcon,
     Monitor,
@@ -109,6 +110,8 @@ export default function LearningRoadmap() {
 
                 </div>
 
+                <LearningPath milestones={learningRoadmap} />
+
                 {/* Roadmap Items */}
 
                 <div className="roadmap-timeline">
@@ -126,6 +129,7 @@ export default function LearningRoadmap() {
 
                             <article
                                 key={milestone.id}
+                                id={`learning-milestone-${milestone.id}`}
                                 className="roadmap-item"
                             >
 

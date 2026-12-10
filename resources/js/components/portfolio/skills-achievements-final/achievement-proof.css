@@ -1,0 +1,51 @@
+.portfolio-achievement-proof, .portfolio-achievement-proof__missing { margin-top: 0.8rem; }
+.portfolio-achievement-proof__missing { font-size: 0.8rem; color: var(--portfolio-text-muted); }
+.portfolio-achievement-proof > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.65rem;
+    gap: 0.4rem;
+    border: 1px solid var(--portfolio-border);
+    border-radius: 0.55rem;
+    padding: 0.45rem 0.65rem;
+    color: var(--portfolio-text);
+    font-size: 0.83rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+.portfolio-achievement-proof > summary::-webkit-details-marker { display: none; }
+.portfolio-achievement-proof > summary:focus-visible,
+.portfolio-achievement-proof__links a:focus-visible { outline: 2px solid var(--portfolio-primary); outline-offset: 2px; }
+.portfolio-achievement-proof[open] > summary { border-color: var(--portfolio-primary); }
+.portfolio-achievement-proof__panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: 0.55rem;
+    padding: 0.6rem;
+    border: 1px solid var(--portfolio-border);
+    border-radius: 0.62rem;
+    background: var(--portfolio-surface-hover);
+}
+.portfolio-achievement-proof[open] .portfolio-achievement-proof__panel::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 8%, color-mix(in srgb, var(--portfolio-primary) 22%, transparent) 49%, transparent 84%);
+    content: '';
+    pointer-events: none;
+    animation: portfolio-achievement-proof-sweep 575ms ease-out both;
+}
+.portfolio-achievement-proof__date { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.35rem; font-size: 0.8rem; color: var(--portfolio-text-secondary); }
+.portfolio-achievement-proof__links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+@keyframes portfolio-achievement-proof-sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+@media (max-width: 600px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .portfolio-achievement-proof[open] .portfolio-achievement-proof__panel::before { content: none; animation: none; }
+}
+html[data-portfolio-motion="reduced"] .portfolio-achievement-proof[open] .portfolio-achievement-proof__panel::before {
+    content: none;
+    animation: none;
+}

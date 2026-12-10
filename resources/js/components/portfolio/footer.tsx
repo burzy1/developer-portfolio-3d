@@ -1,8 +1,9 @@
 import usePortfolioContent from '@/hooks/use-portfolio-content';
 import { Link, usePage } from '@inertiajs/react';
 
+import ReadingOrbit from './contact-motion-batch/reading-orbit';
+
 import {
-    ArrowUp,
     ArrowUpRight,
     Github,
     Linkedin,
@@ -92,21 +93,6 @@ export default function Footer() {
 
     const currentYear = new Date().getFullYear();
 
-    const scrollToTop = () => {
-
-        const reduceMotion = window.matchMedia(
-            '(prefers-reduced-motion: reduce)',
-        ).matches;
-
-        window.scrollTo({
-            top: 0,
-
-            behavior: reduceMotion
-                ? 'instant'
-                : 'smooth',
-        });
-    };
-
     return (
         <footer className="portfolio-footer">
 
@@ -140,9 +126,7 @@ export default function Footer() {
 
                         <p>
 
-                            Interested in software development,
-                            collaboration or professional
-                            opportunities? Let's connect.
+                            Open to collaboration and professional opportunities.
 
                         </p>
 
@@ -188,7 +172,7 @@ export default function Footer() {
 
                         <p className="portfolio-footer-description">
 
-                            {portfolioProfile.introduction}
+                            Building secure, scalable web applications and AI-powered solutions.
 
                         </p>
 
@@ -220,7 +204,7 @@ export default function Footer() {
                                                 title={social.label}
                                             >
 
-                                                <Icon size={18} />
+                                                <Icon size={24} strokeWidth={2} aria-hidden="true" />
 
                                             </a>
 
@@ -405,17 +389,7 @@ export default function Footer() {
 
                         </span>
 
-                        <button
-                            type="button"
-                            className="portfolio-back-top"
-                            onClick={scrollToTop}
-                            aria-label="Scroll back to top"
-                            title="Back to top"
-                        >
-
-                            <ArrowUp size={19} />
-
-                        </button>
+                        <ReadingOrbit />
 
                     </div>
 

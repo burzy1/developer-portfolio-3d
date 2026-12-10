@@ -1,6 +1,8 @@
+import { useImmersiveMode } from '@/components/portfolio/immersive-mode';
 import usePortfolioContent from '@/hooks/use-portfolio-content';
 import { Link } from '@inertiajs/react';
 import SocialLinks from '@/components/portfolio/social-links';
+import PortraitWireframe from '@/components/portfolio/final-scene-motion/portrait-wireframe';
 
 import {
     UserRound,
@@ -44,6 +46,7 @@ interface AboutSectionProps {
 export default function AboutSection({
     showAboutButton = true,
 }: AboutSectionProps) {
+    const immersive = useImmersiveMode();
     const { about: portfolioAbout } = usePortfolioContent();
 
     const { profile: portfolioProfile } =
@@ -75,8 +78,7 @@ export default function AboutSection({
                     </h2>
 
                     <p>
-                        Passion for technology.
-                        Commitment to continuous learning.
+                        Building reliable software with curiosity, discipline and purpose.
                     </p>
 
                 </div>
@@ -87,15 +89,16 @@ export default function AboutSection({
 
                     {/* Profile Image */}
 
-                    <div className="about-visual">
+                    <div className="about-visual refined-about-visual">
 
                         <div className="about-image-decoration" />
+                        {immersive && <span className="about-orbit" aria-hidden="true"/>}
 
                         <div className="about-image-card">
 
-                           {portfolioProfile.aboutImage ? (
+                           {(immersive || portfolioProfile.aboutImage) ? (
                                 <img
-                                    src={portfolioProfile.aboutImage}
+                                    src={immersive ? "/immersive/burhan-portrait.webp" : portfolioProfile.aboutImage ?? undefined}
                                     alt={portfolioProfile.name}
                                     className="about-image"
                                     loading="lazy"
@@ -115,6 +118,7 @@ export default function AboutSection({
 
                                 </div>
                             )}
+                            {!showAboutButton && <PortraitWireframe />}
 
                         </div>
 

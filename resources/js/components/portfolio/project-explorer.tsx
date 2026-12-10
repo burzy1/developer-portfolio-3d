@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import PortfolioProjectWall from './project-wall/wall';
+import { ProjectScreenshotShelf } from '@/components/portfolio/final-project-motion/project-motion';
+import { useRemember } from '@inertiajs/react';
+import { useProjectsMotion } from './projects-motion';
 
 import {
     Search,
@@ -27,7 +30,7 @@ type ProjectSort =
     | 'title-asc'
     | 'title-desc';
 
-type ProjectView = 'grid' | 'list';
+type ProjectView = 'grid' | 'list' | 'wall';
 
 /* =========================================
    ADVANCED PROJECT EXPLORER
@@ -43,25 +46,25 @@ export default function ProjectExplorer() {
         )),
     ).sort((a, b) => a.localeCompare(b));
 
-    const [search, setSearch] = useState('');
+    const [search, setSearch] = useRemember('', 'portfolio.projects.search');
 
     const [category, setCategory] =
-        useState<ProjectCategory | 'all'>('all');
+        useRemember<ProjectCategory | 'all'>('all', 'portfolio.projects.category');
 
     const [technology, setTechnology] =
-        useState('all');
+        useRemember('all', 'portfolio.projects.technology');
 
     const [status, setStatus] =
-        useState<ProjectStatus | 'all'>('all');
+        useRemember<ProjectStatus | 'all'>('all', 'portfolio.projects.status');
 
     const [featuredOnly, setFeaturedOnly] =
-        useState(false);
+        useRemember(false, 'portfolio.projects.featured');
 
     const [sortBy, setSortBy] =
-        useState<ProjectSort>('featured');
+        useRemember<ProjectSort>('featured', 'portfolio.projects.sort');
 
     const [viewMode, setViewMode] =
-        useState<ProjectView>('grid');
+        useRemember<ProjectView>('grid', 'portfolio.projects.view');
 
     const realProjects = portfolioProjects.filter(
         (project) => !project.isPlaceholder,
@@ -151,6 +154,10 @@ export default function ProjectExplorer() {
         setSortBy('featured');
     };
 
+    const { rootRef, exitsRef, capture } = useProjectsMotion(
+        JSON.stringify([viewMode, ...filteredProjects.map((project) => project.id)]),
+    );
+
     const hasActiveFilters =
         search.trim() !== '' ||
         category !== 'all' ||
@@ -163,6 +170,8 @@ export default function ProjectExplorer() {
         <section
             className="portfolio-section project-explorer-section"
             aria-label="Explore projects"
+            data-projects-motion
+            ref={rootRef}
         >
 
             <div className="portfolio-container">
@@ -188,7 +197,7 @@ export default function ProjectExplorer() {
 
                 {/* Advanced Filter Panel */}
 
-                <div className="project-explorer-panel">
+                <div className="project-explorer-panel" onChangeCapture={capture} onClickCapture={capture}>
 
                     <div className="project-filter-heading">
 
@@ -388,7 +397,7 @@ export default function ProjectExplorer() {
 
                 {/* Results Toolbar */}
 
-                <div className="project-results-toolbar">
+                <div className="project-results-toolbar" onClickCapture={capture}>
 
                     <p aria-live="polite">
 
@@ -413,6 +422,7 @@ export default function ProjectExplorer() {
                         role="group"
                         aria-label="Project display mode"
                     >
+                        <button type="button" className={'portfolio-wall-view-trigger' + (viewMode === 'wall' ? ' project-view-active' : '')} aria-label="3D Wall view" aria-pressed={viewMode === 'wall'} onClick={() => setViewMode('wall')}>3D Wall</button>
 
                         <button
                             type="button"
@@ -446,9 +456,11 @@ export default function ProjectExplorer() {
 
                 </div>
 
+                <ProjectScreenshotShelf projects={filteredProjects} />
+
                 {/* Project Results */}
 
-                {filteredProjects.length > 0 ? (
+                {filteredProjects.length > 0 && viewMode === 'wall' ? (<PortfolioProjectWall projects={filteredProjects} preferredTechnology={technology} />) : filteredProjects.length > 0 ? (
 
                     <div
                         className={
@@ -462,10 +474,13 @@ export default function ProjectExplorer() {
 
                         {filteredProjects.map((project) => (
 
-                            <ProjectCard
+                            <div
                                 key={project.id}
-                                project={project}
-                            />
+                                className="projects-motion-item"
+                                data-projects-motion-id={project.id}
+                            >
+                                <ProjectCard project={project} animateCover={viewMode === 'grid'} />
+                            </div>
 
                         ))}
 
@@ -473,7 +488,7 @@ export default function ProjectExplorer() {
 
                 ) : (
 
-                    <div className="projects-empty">
+                    <div className="projects-empty" onClickCapture={capture}>
 
                         <FolderOpen size={50} />
 
@@ -498,6 +513,7 @@ export default function ProjectExplorer() {
 
             </div>
 
+            <div className="projects-motion-exits" aria-hidden="true" ref={exitsRef} />
         </section>
     );
 }

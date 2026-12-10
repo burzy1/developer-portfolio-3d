@@ -1,0 +1,48 @@
+.portfolio-edu-atlas-wrap { position:relative; z-index:1; width:min(calc(100% - 2rem),1120px); margin:clamp(1.2rem,4vw,2.5rem) auto; scroll-margin-top:94px; }
+.portfolio-edu-atlas { padding:clamp(1rem,3.6vw,2.15rem); min-width:0; border:1px solid #465878; border-radius:20px; color:#f0f7ff;
+ background:radial-gradient(ellipse at 11% 6%,#204254,transparent 61%),#101b2e; }
+.portfolio-edu-atlas h2,.portfolio-edu-atlas h3 { color:inherit; margin:0; line-height:1.12; }
+.portfolio-edu-atlas h2 { font-size:clamp(1.65rem,4vw,2.65rem); letter-spacing:-.047em; }
+.portfolio-edu-atlas-head p { margin:.4rem 0 1.15rem; color:#c0cedf; font-size:.9rem; }
+.portfolio-edu-atlas-kicker,.portfolio-edu-atlas-stage-label { color:#a8eddd; font:650 .69rem ui-monospace,monospace; letter-spacing:.13em; }
+.portfolio-edu-atlas-kicker { display:inline-flex; align-items:center; gap:7px; margin-bottom:.45rem; }
+.portfolio-edu-atlas-body { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:.85rem; align-items:stretch; }
+.portfolio-edu-atlas-stage { position:relative; min-height:234px; display:grid; place-items:center; isolation:isolate; overflow:hidden; perspective:530px;
+ border:1px solid #466184; border-radius:14px; background:radial-gradient(ellipse at center,#23536789,transparent 68%),
+ linear-gradient(#87afd521 1px,transparent 1px),linear-gradient(90deg,#87afd521 1px,transparent 1px),#0c1526;
+ background-size:auto,25px 25px,25px 25px,auto; background-position:center; }
+.portfolio-edu-atlas-stage-label { position:absolute; left:12px; top:11px; z-index:11; }
+.portfolio-edu-atlas-orbit { position:absolute; width:70%; height:46%; transform:translateY(38px) rotateX(58deg); border:1px solid #7ed1f175; border-radius:50%;
+ box-shadow:0 0 0 25px #80aadb18,0 0 0 46px #80aadb0b; }
+.portfolio-edu-atlas-card { position:absolute; display:grid; justify-items:center; gap:.2rem; width:min(43%,174px); min-height:116px; padding:.85rem .35rem;
+ border-radius:12px; border:1px solid #8396b2; color:#e4f5fb; background:linear-gradient(140deg,#2a485d,#1d2a4b); text-align:center; z-index:var(--order);
+ transform:translate3d(calc(var(--offset) * clamp(55px,13vw,110px)),calc(var(--distance) * 16px),calc(var(--distance) * -88px)) rotateY(calc(var(--offset) * -22deg));
+ transition:transform .56s cubic-bezier(.18,.82,.18,1),opacity .37s ease,border-color .21s ease; opacity:.62; box-shadow:0 10px 26px #050b18aa; }
+.portfolio-edu-atlas-card[data-active='true'] { opacity:1; border-color:#8ce7d5; box-shadow:0 10px 32px #0e1327,0 0 24px #4eb7aa42; }
+.portfolio-edu-atlas-card[data-distant='true'] { opacity:0; }
+.portfolio-edu-atlas-card svg { color:#b3f8e8; }
+.portfolio-edu-atlas-card b { font-size:1rem; overflow-wrap:anywhere; }
+.portfolio-edu-atlas-card span { color:#bed2e4; font-size:.73rem; }
+.portfolio-edu-atlas-detail { min-width:0; padding:clamp(1rem,2.6vw,1.6rem); border:1px solid #465a78; border-radius:14px; background:#142139; overflow-wrap:anywhere; }
+.portfolio-edu-atlas-detail-meta { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .68rem; }
+.portfolio-edu-atlas-detail-meta span { border:1px solid #4b7188; padding:.16rem .42rem; border-radius:7px; color:#caf6ed; font-size:.71rem; }
+.portfolio-edu-atlas-detail h3 { font-size:clamp(1.13rem,2.6vw,1.8rem); letter-spacing:-.022em; }
+.portfolio-edu-atlas-institution { margin:.5rem 0 .3rem; color:#d2e3f1; font-weight:600; }
+.portfolio-edu-atlas-field,.portfolio-edu-atlas-description { margin:.3rem 0 0; color:#b9cbe0; font-size:.86rem; line-height:1.55; }
+.portfolio-edu-atlas-controls { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1rem; }
+.portfolio-edu-atlas-controls button { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; min-height:44px; gap:.4rem; padding:.35rem .7rem;
+ border:1px solid #536b8c; border-radius:8px; color:#e8f6ff; background:#1a2c46; font-size:.86rem; cursor:pointer; }
+.portfolio-edu-atlas-controls button span { color:#bad5e7; font-size:.72rem; }
+.portfolio-edu-atlas-controls button[aria-pressed='true'],.portfolio-edu-atlas-controls button:hover:not(:disabled) { background:#214954; border-color:#87cabc; }
+.portfolio-edu-atlas-controls button:focus-visible { outline:2px solid #a9ffe9; outline-offset:3px; }
+.portfolio-edu-atlas-controls button:disabled { opacity:.38; cursor:default; }
+@media(max-width:700px) {
+  .portfolio-edu-atlas-body { grid-template-columns:1fr; }
+  .portfolio-edu-atlas-stage { min-height:164px; }
+}
+@media(max-width:700px),(pointer:coarse),(prefers-reduced-motion:reduce) {
+  .portfolio-edu-atlas-card { transition:none; transform:none; }
+  .portfolio-edu-atlas-card[data-active='false'] { visibility:hidden; }
+}
+html[data-portfolio-motion='reduced'] .portfolio-edu-atlas-card { transition:none; transform:none; }
+html[data-portfolio-motion='reduced'] .portfolio-edu-atlas-card[data-active='false'] { visibility:hidden; }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 185">
+<title>Stylized placeholder portrait, not a photograph</title>
+<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#86a6ff"/><stop offset="1" stop-color="#35477f"/></linearGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#c1aafa"/><stop offset="1" stop-color="#426486"/></linearGradient></defs>
+<circle cx="155" cy="88" r="73" fill="#254260" stroke="#8ec5e8" stroke-opacity=".55"/>
+<path d="M75 171c6-35 26-49 58-53h45c24 3 49 22 57 53" fill="url(#a)"/>
+<path d="M141 122v-22h28v22l-14 16z" fill="#9fb5d1"/>
+<path d="M120 71c0-26 18-39 36-39s35 17 35 39c0 30-16 52-35 52s-36-22-36-52z" fill="url(#b)"/>
+<path d="M118 76c-2-22 0-37 12-47 16-15 43-10 54 5 9 11 10 27 7 38l-9-21c-9 6-33 9-54 4z" fill="#1b2547"/>
+<path d="M137 81h6m24 0h6m-25 21q7 4 14 0" fill="none" stroke="#29354e" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

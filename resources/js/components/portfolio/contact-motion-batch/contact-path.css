@@ -1,0 +1,71 @@
+.contact-method-top .portfolio-contact-path {
+    flex: 1;
+    min-width: 0;
+    height: 2.1rem;
+    color: var(--portfolio-text-muted);
+    pointer-events: none;
+}
+
+.portfolio-contact-path path {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.portfolio-contact-path__track {
+    stroke-width: 1;
+    stroke-dasharray: 2 4;
+    opacity: 0.5;
+}
+
+.portfolio-contact-path__light {
+    color: var(--portfolio-primary);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset 330ms cubic-bezier(0.22, 0.65, 0.36, 1), opacity 120ms ease;
+}
+
+.portfolio-contact-path__terminal {
+    fill: currentColor;
+    opacity: 0.55;
+}
+
+.contact-method-card:focus-visible {
+    outline: 2px solid var(--portfolio-primary);
+    outline-offset: 3px;
+}
+
+.contact-method-card:focus-visible .portfolio-contact-path__light {
+    stroke-dashoffset: 0;
+    opacity: 1;
+}
+
+.contact-method-card:focus-visible :is(.portfolio-contact-path__terminal, .contact-method-arrow) {
+    color: var(--portfolio-primary);
+    opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .contact-method-card:hover .portfolio-contact-path__light {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+
+    .contact-method-card:hover .portfolio-contact-path__terminal {
+        color: var(--portfolio-primary);
+        opacity: 1;
+    }
+}
+
+html[data-portfolio-motion='reduced'] .portfolio-contact-path__light {
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce), (max-width: 680px), (pointer: coarse) {
+    .portfolio-contact-path__light {
+        transition: none;
+    }
+}

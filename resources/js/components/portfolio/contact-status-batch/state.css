@@ -1,0 +1,74 @@
+.contact-status-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.contact-status-batch,
+.contact-readiness {
+    border: 1px solid var(--portfolio-border);
+    border-radius: 14px;
+    background: var(--portfolio-surface-hover);
+    color: var(--portfolio-text);
+    padding: .85rem 1rem;
+}
+
+.contact-status-batch {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    border-inline-start: 3px solid var(--portfolio-primary);
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+}
+
+.contact-status-batch > svg { flex: none; }
+.contact-status-batch[data-state='success'] { border-inline-start-color: var(--portfolio-success, #047857); }
+.contact-status-batch[data-state='error'] { border-inline-start-color: var(--portfolio-danger, #dc2626); }
+.contact-status-batch[data-state='error']:focus-visible { outline: 2px solid var(--portfolio-primary); outline-offset: 3px; }
+.contact-status-batch[data-state='error'] { scroll-margin-top: 6rem; }
+.contact-status-batch ul { padding-inline-start: 1.1rem; list-style: disc; margin-top: .45rem; }
+.contact-status-batch li + li { margin-top: .25rem; }
+.contact-status-batch li button { cursor: pointer; font-weight: 650; text-decoration: underline; }
+
+.contact-readiness > h3 { font-weight: 720; }
+.contact-readiness > p { margin-top: .2rem; color: var(--portfolio-text-secondary); font-size: .84rem; }
+.contact-readiness progress { width: 100%; height: .5rem; accent-color: var(--portfolio-primary); }
+.contact-readiness ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: .4rem .55rem;
+    margin-top: .55rem;
+}
+.contact-readiness li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .35rem;
+    padding: .42rem .5rem;
+    border: 1px solid var(--portfolio-border);
+    border-radius: .55rem;
+    font-size: .79rem;
+}
+.contact-readiness small { color: var(--portfolio-text-secondary); }
+.contact-readiness li[data-ready='true'] small { color: var(--portfolio-success, #047857); font-weight: 700; }
+
+@keyframes portfolio-inquiry-status-in {
+    from { opacity: .65; transform: translateY(3px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes portfolio-inquiry-sending {
+    to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+    html:not([data-portfolio-motion='reduced']) .contact-status-batch {
+        animation: portfolio-inquiry-status-in 170ms ease-out both;
+    }
+    html:not([data-portfolio-motion='reduced']) .contact-status-batch[data-state='sending'] > svg {
+        animation: portfolio-inquiry-sending 850ms linear infinite;
+    }
+}

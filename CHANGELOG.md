@@ -1,4 +1,12 @@
-﻿# Changelog
+# Changelog
+
+## [Unreleased] — immersive upgrade candidate
+
+- Added route-specific projected 3D scenes, selectable skill planets, camera controls and a 3D experience toggle.
+- Added original local SVG assets and a robot-themed AI laboratory and launcher.
+- Added dimensional styling across public pages, admin and authentication screens.
+- Full Windows application regression and release verification pending.
+
 
 All notable project changes will be documented here.
 

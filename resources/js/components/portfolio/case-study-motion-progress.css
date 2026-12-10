@@ -1,0 +1,70 @@
+.pf-case-progress {
+    display: grid;
+    gap: 0.65rem;
+    padding: clamp(0.9rem, 3vw, 1.4rem);
+    border: 1px solid var(--portfolio-border, #e2e8f0);
+    border-radius: var(--portfolio-radius-lg, 20px);
+    background: var(--portfolio-surface, #fff);
+}
+.pf-case-progress > p {
+    margin: 0;
+    color: var(--portfolio-text, #0f172a);
+    font-weight: 700;
+}
+.pf-case-progress-meter {
+    position: sticky;
+    top: calc(var(--pf-case-header-height, 4.5rem) + 0.25rem);
+    z-index: 5;
+    display: grid;
+    gap: 0.2rem;
+    margin-block: -0.95rem;
+    padding: 0.35rem 0.7rem 0.45rem;
+    border: 1px solid var(--portfolio-border, #e2e8f0);
+    border-radius: 0.65rem;
+    background: var(--portfolio-surface, #fff);
+    color: var(--portfolio-text-secondary, #475569);
+    box-shadow: 0 4px 10px rgb(15 23 42 / 9%);
+    font-size: 0.8rem;
+}
+.pf-case-progress-meter > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+.pf-case-progress-meter progress {
+    width: 100%;
+    height: 0.35rem;
+    accent-color: var(--portfolio-primary, #4f46e5);
+}
+.pf-case-progress ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.45rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.pf-case-progress a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--portfolio-border, #e2e8f0);
+    border-radius: 0.55rem;
+    color: var(--portfolio-text-secondary, #475569);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+.pf-case-progress a:hover,
+.pf-case-progress a[aria-current='location'] {
+    border-color: var(--portfolio-primary, #4f46e5);
+    color: var(--portfolio-primary, #4f46e5);
+    background: var(--portfolio-surface-hover, #f1f5f9);
+}
+.pf-case-progress a:focus-visible {
+    outline: 2px solid var(--portfolio-primary, #4f46e5);
+    outline-offset: 2px;
+}
+.case-study-content > [id^='project-'] {
+    scroll-margin-top: calc(var(--pf-case-header-height, 4.5rem) + 3.5rem);
+}

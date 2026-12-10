@@ -1,4 +1,4 @@
-﻿# DeveloperPortfolio
+# DeveloperPortfolio
 
 ### Burhan Ahmad — Software Engineering Portfolio
 
@@ -79,3 +79,7 @@ Software Engineering Student | Full-Stack Developer
 - [GitHub](https://github.com/burzy1)
 - [LinkedIn](https://www.linkedin.com/in/burhan-ahmad-9b1949333/)
 
+
+## Immersive visual upgrade (unreleased candidate)
+
+Route-specific projected 3D scenes, selectable technology planets, AI robot lab, original SVG fallbacks and a reversible 3D experience toggle are included in this candidate. Existing functionality is retained; this is a software-projected Canvas/CSS renderer, not Three.js/WebGL. See [visual architecture and verification](docs/IMMERSIVE-3D.md) and [installation guidance](START-HERE.md). Full regression testing is required before release.

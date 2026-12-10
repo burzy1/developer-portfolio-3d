@@ -1,0 +1,22 @@
+.portfolio-navbar-inner { position: relative; }
+.portfolio-active-route-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--portfolio-primary, #7866ff);
+    transform: translate3d(var(--route-x, 0px), var(--route-y, 0px), 0) scaleX(var(--route-scale, 0));
+    transform-origin: left center;
+    pointer-events: none;
+    opacity: 0;
+}
+[data-route-indicator=ready] .portfolio-active-route-track {
+    opacity: 1;
+    transition: transform .3s cubic-bezier(.2,.72,.28,1);
+}
+[data-route-indicator=ready] .portfolio-desktop-nav .portfolio-nav-link.portfolio-nav-active::after { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { [data-route-indicator=ready] .portfolio-active-route-track { transition: none; } }
+html[data-portfolio-motion=reduced] [data-route-indicator=ready] .portfolio-active-route-track { transition: none; }
+@media (max-width: 1024px) { .portfolio-active-route-track { display: none; } }

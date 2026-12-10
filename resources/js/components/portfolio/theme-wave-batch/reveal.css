@@ -1,0 +1,20 @@
+.portfolio-theme-wave-effect {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--portfolio-wave-x) var(--portfolio-wave-y), rgba(104, 111, 255, 0.18), rgba(76, 104, 220, 0.07) 65%, rgba(85, 91, 233, 0.035));
+    animation: portfolio-theme-accent-reveal 480ms cubic-bezier(.19,.7,.29,1) both;
+}
+html.dark .portfolio-theme-wave-effect {
+    background: radial-gradient(circle at var(--portfolio-wave-x) var(--portfolio-wave-y), rgba(143, 125, 255, 0.21), rgba(61, 114, 214, 0.08) 65%, rgba(81, 82, 229, 0.04));
+}
+@keyframes portfolio-theme-accent-reveal {
+    0% { clip-path: circle(0 at var(--portfolio-wave-x) var(--portfolio-wave-y)); opacity: 1; }
+    65% { opacity: 0.62; }
+    100% { clip-path: circle(var(--portfolio-wave-radius) at var(--portfolio-wave-x) var(--portfolio-wave-y)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+    .portfolio-theme-wave-effect { display: none; animation: none; }
+}
+html[data-portfolio-motion="reduced"] .portfolio-theme-wave-effect { display: none; animation: none; }

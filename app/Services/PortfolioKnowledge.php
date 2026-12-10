@@ -72,6 +72,42 @@ class PortfolioKnowledge
         return $q;
     }
     public function greeting(string $q):?string {
+        // Begin portfolio natural replies v2.
+        // Match complete phrases so greetings do not swallow portfolio questions.
+        $phrase = strtolower(str_replace(['’', '‘'], "'", trim($q)));
+        $phrase = preg_replace('/\s+/u', ' ', $phrase) ?? $phrase;
+        $phrase = trim($phrase, " \t\r\n!?,.");
+
+        $greeting = '(?:hi|hello|hey)(?: there)?|(?:good )?(?:morning|afternoon|evening)|salaam|salam|assalaa?m(?:u)?[ -]+alaikum|as[ -]salaa?m(?:u)?[ -]+alaikum|السلام عليكم';
+        $withoutGreeting = preg_replace('/\A(?:'.$greeting.')[ ,.!?]+/u', '', $phrase) ?? $phrase;
+
+        $naturalReplies = [
+            "(?:how (?:are you(?: doing)?(?: today)?|is it going|is your day(?: going)?)|how(?:'s|s) (?:it going|your day(?: going)?)|what(?:'s|s) up|(?:aap|ap) kais(?:e|ay|i) (?:hain|ho|hen)|kais(?:e|ay|i) (?:hain|ho|hen)|kya haal hai)"
+                => 'I’m here to help! Want to explore Burhan’s projects or tech stack?',
+            'good morning|morning'
+                => 'Good morning! What would you like to explore in Burhan’s portfolio?',
+            'good afternoon|afternoon'
+                => 'Good afternoon! Want to see what Burhan has built?',
+            'good evening|evening'
+                => 'Good evening! I can help you explore Burhan’s projects, skills, or education.',
+            'salaam|salam|assalaa?m(?:u)?[ -]+alaikum|as[ -]salaa?m(?:u)?[ -]+alaikum|السلام عليكم'
+                => 'Wa alaikum assalam! What would you like to know about Burhan’s work?',
+            '(?:hi|hello|hey) there|nice to meet you|pleased to meet you'
+                => 'Hello! I’m Burhan’s portfolio assistant. Want to take a look at his projects?',
+            "(?:what can you (?:do|help me with)|who are you|are you burhan|are you (?:a bot|an ai)|can you help(?: me)?|could you help(?: me)?|how can you help(?: me)?)"
+                => 'I’m Burhan’s portfolio assistant. I can help you find his published projects, tech stack, education, and services. Try asking, “What has Burhan built with Laravel?”',
+            'thanks(?: a lot| so much| for (?:the|your) help)?|thank you(?: so much| very much| for (?:the|your) help)?|thankyou|shukriya'
+                => 'You’re welcome! Feel free to ask about another project or skill.',
+            'bye(?: bye)?|good ?bye|see you(?: later| soon)?|take care|good night|allah (?:hafiz|hafeez)'
+                => 'Take care! You can come back any time to explore more of Burhan’s work.',
+        ];
+
+        foreach ($naturalReplies as $pattern => $reply) {
+            if (preg_match('/\A(?:'.$pattern.')\z/u', $phrase) || ($withoutGreeting !== $phrase && preg_match('/\A(?:'.$pattern.')\z/u', $withoutGreeting))) {
+                return $reply;
+            }
+        }
+        // End portfolio natural replies v2.
         if(preg_match('/^(?:hi|hello|hey|assalam(?:u)? alaikum|salam|good morning|good afternoon|good evening)[\s!.?]*$/i',trim($q)))return 'Hello! I am Burhan’s software developer portfolio assistant. Ask me about his published projects, technology stacks, education or services.';
         if(preg_match('/^(?:thanks|thank you|thankyou)[\s!.?]*$/i',trim($q)))return 'You’re welcome! Feel free to ask about another project or skill.';
         return null;

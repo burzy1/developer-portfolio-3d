@@ -1,4 +1,11 @@
+import ExplodedPortfolioApp from './exploded-app/exploded-app';
 import { useRef, useState } from 'react';
+import { ProjectHotspotTour, QuizoraDataPulse, readHotspot, supportsHotspotTour } from './projects-motion-batch/project-demos';
+
+import ArchitectureExplorer from './project-lab/architecture-explorer';
+import BookingDemo from './project-lab/booking-demo';
+import RelationshipExplorer from './database-diagram/relationship-explorer';
+import CaseStudyProgress from './case-study-motion-progress';
 
 import {
     CarFront,
@@ -19,7 +26,7 @@ import {
     Code2,
     Lightbulb,
     CheckCircle2,
-    ArrowDown,
+    // The Project Lab renders its own connectors.
     BookOpen,
     ImageIcon,
     X,
@@ -32,6 +39,14 @@ import type {
     ProjectCaseStudy,
     ProjectScreenshot,
 } from '@/types/portfolio';
+
+// Known aliases for the Car Rental project. For a custom slug, add it here.
+const carRentalProjectSlugs = new Set([
+    'prestige-exotic-car-rental',
+    'burhan-car-rental',
+    'car-rental-ai',
+    'car-rental',
+]);
 
 interface ProjectCaseStudyProps {
     project: PortfolioProject;
@@ -69,11 +84,15 @@ export default function ProjectCaseStudyContent({
     caseStudy,
 }: ProjectCaseStudyProps) {
 
+    const contentRef = useRef<HTMLDivElement | null>(null);
     const dialogRef =
         useRef<HTMLDialogElement | null>(null);
 
     const [selectedImage, setSelectedImage] =
         useState<ProjectScreenshot | null>(null);
+
+    const galleryCaption = (caption: string) => supportsHotspotTour(project.slug)
+        ? readHotspot(caption).label : caption;
 
     const openScreenshot = (
         screenshot: ProjectScreenshot,
@@ -83,7 +102,8 @@ export default function ProjectCaseStudyContent({
     };
 
     return (
-        <div className="case-study-content">
+        <div ref={contentRef} className="case-study-content">
+            <CaseStudyProgress key={project.slug} contentRef={contentRef} projectSlug={project.slug} />
 
             {/* PROJECT OVERVIEW */}
 
@@ -189,77 +209,22 @@ export default function ProjectCaseStudyContent({
 
             )}
 
-            {/* SYSTEM ARCHITECTURE */}
+            {/* PRESERVE LAB: SYSTEM ARCHITECTURE & SAMPLE DEMO */}
+            <ExplodedPortfolioApp project={project} caseStudy={caseStudy} />
+            <ArchitectureExplorer
+                key={project.slug}
+                projectTitle={project.title}
+                steps={caseStudy?.architecture ?? []}
+                isCarRental={carRentalProjectSlugs.has(project.slug)}
+            />
 
-            {caseStudy &&
-                caseStudy.architecture.length > 0 && (
-
-                <section
-                    id="project-architecture"
-                    className="case-study-section"
-                >
-
-                    <h2>System Architecture</h2>
-
-                    <p>
-                        A conceptual overview of the
-                        application's architectural layers.
-                    </p>
-
-                    <div className="case-study-architecture">
-
-                        {caseStudy.architecture.map(
-                            (layer, index) => (
-
-                                <div key={layer.id}>
-
-                                    <article className="case-study-architecture-layer">
-
-                                        <span>
-                                            LAYER {index + 1}
-                                        </span>
-
-                                        <h3>{layer.title}</h3>
-
-                                        <p>{layer.description}</p>
-
-                                        <div className="case-study-tags">
-
-                                            {layer.technologies.map(
-                                                (technology) => (
-
-                                                    <span key={technology}>
-                                                        {technology}
-                                                    </span>
-
-                                                ),
-                                            )}
-
-                                        </div>
-
-                                    </article>
-
-                                    {index <
-                                        caseStudy.architecture.length - 1 && (
-
-                                        <div className="case-study-architecture-arrow">
-
-                                            <ArrowDown size={24} />
-
-                                        </div>
-
-                                    )}
-
-                                </div>
-
-                            ),
-                        )}
-
-                    </div>
-
-                </section>
-
+            {carRentalProjectSlugs.has(project.slug) && (
+                <div id="project-booking-demo" className="pf-case-booking-anchor">
+                    <BookingDemo key={project.slug} />
+                </div>
             )}
+
+            <QuizoraDataPulse key={project.slug} project={project} />
 
             {/* DATABASE ENTITIES */}
 
@@ -278,26 +243,7 @@ export default function ProjectCaseStudyContent({
                         the application.
                     </p>
 
-                    <div className="case-study-database-grid">
-
-                        {caseStudy.databaseEntities.map(
-                            (entity) => (
-
-                                <div
-                                    key={entity}
-                                    className="case-study-database-item"
-                                >
-
-                                    <Database size={20} />
-
-                                    <span>{entity}</span>
-
-                                </div>
-
-                            ),
-                        )}
-
-                    </div>
+                    <RelationshipExplorer key={project.slug} entries={caseStudy.databaseEntities} />
 
                 </section>
 
@@ -424,6 +370,7 @@ export default function ProjectCaseStudyContent({
             >
 
                 <h2>Project Gallery</h2>
+                <ProjectHotspotTour key={project.slug} project={project} screenshots={caseStudy?.screenshots ?? []} />
 
                 {caseStudy &&
                     caseStudy.screenshots.length > 0 ? (
@@ -444,12 +391,12 @@ export default function ProjectCaseStudyContent({
 
                                     <img
                                         src={screenshot.image}
-                                        alt={screenshot.caption}
+                                        alt={galleryCaption(screenshot.caption)}
                                         loading="lazy" decoding="async"
                                     />
 
                                     <span>
-                                        {screenshot.caption}
+                                        {galleryCaption(screenshot.caption)}
                                     </span>
 
                                 </button>
@@ -543,7 +490,7 @@ export default function ProjectCaseStudyContent({
                 <div className="case-study-dialog-header">
 
                     <h3>
-                        {selectedImage?.caption}
+                        {selectedImage && galleryCaption(selectedImage.caption)}
                     </h3>
 
                     <button
@@ -564,7 +511,7 @@ export default function ProjectCaseStudyContent({
 
                     <img
                         src={selectedImage.image}
-                        alt={selectedImage.caption}
+                        alt={galleryCaption(selectedImage.caption)}
                     />
 
                 )}

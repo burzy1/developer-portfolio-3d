@@ -1,0 +1,81 @@
+.portfolio-motion-settings {
+    flex: none;
+    position: relative;
+}
+.portfolio-motion-settings > summary {
+    list-style: none;
+    cursor: pointer;
+}
+.portfolio-motion-settings > summary::-webkit-details-marker { display: none; }
+.portfolio-motion-settings-panel {
+    position: absolute;
+    z-index: 15;
+    inset-inline-end: -45px;
+    top: calc(100% + 10px);
+    width: min(270px, calc(100vw - 58px));
+    padding: 14px;
+    border: 1px solid var(--portfolio-border, #b2b8c8);
+    border-radius: 14px;
+    background: var(--portfolio-surface, Canvas);
+    color: var(--portfolio-text, CanvasText);
+    box-shadow: 0 14px 35px rgb(15 23 42 / 20%);
+}
+.portfolio-motion-settings-panel fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+.portfolio-motion-settings-panel legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
+.portfolio-motion-settings-panel label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 7px 0;
+    font-size: 13px;
+}
+.portfolio-motion-settings-panel input { accent-color: var(--portfolio-primary, #6366f1); }
+.portfolio-motion-settings-panel small, .portfolio-motion-settings-note {
+    display: block;
+    color: var(--portfolio-text-secondary, inherit);
+    font-size: 11px;
+}
+.portfolio-motion-settings-demo {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--portfolio-surface-hover, #bfc7d4);
+}
+.portfolio-motion-settings-demo span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: var(--portfolio-primary, #6366f1);
+    animation: portfolio-motion-preview 360ms ease-out both;
+    transform-origin: left;
+}
+.portfolio-motion-settings-note { margin: 5px 0 0; }
+
+@keyframes portfolio-motion-preview { from { transform: scaleX(.2); } to { transform: scaleX(1); } }
+@keyframes portfolio-source-arrival { from { transform: translateY(6px); } to { transform: translateY(0); } }
+.portfolio-source-arrival { animation: portfolio-source-arrival 220ms ease-out both; }
+@media (max-width: 430px) {
+    .portfolio-motion-settings-panel { position: fixed; top: 66px; inset-inline-end: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-motion-settings-demo span, .portfolio-source-arrival { animation: none; }
+}
+html[data-portfolio-motion='reduced'] :is(.portfolio-motion-settings-demo span, .portfolio-source-arrival) {
+    animation: none;
+}
+html[data-portfolio-motion='reduced'] .portfolio-blog-chapter-rail { transition: none; }
+
+/* Style the existing published-source cards without touching assistant TSX. 
+   If the custom markup is different, the sources remain static and usable. */
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-portfolio-motion='reduced'])
+        [aria-label='Portfolio AI assistant'] [role='log']
+        div.space-y-2.border-t.pt-3:has(> p + a[href^='/']) {
+        animation: portfolio-source-arrival 220ms ease-out both;
+    }
+}

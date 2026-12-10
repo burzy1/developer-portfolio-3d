@@ -1,4 +1,9 @@
 import { Head, Link } from '@inertiajs/react';
+import { ProjectChapterDeck, ProjectQuickBrief } from '@/components/portfolio/final-nine/project-brief';
+import { DepthPanel } from '@/components/portfolio/next-3d/panel';
+import { BeforeAfter, screenshotPairs } from '@/components/portfolio/next-3d/project-tools';
+import { CaseLesson, SystemStates, caseLessonDetails } from '@/components/portfolio/next-3d/case-lessons';
+import { isQuizoraCover } from '@/components/portfolio/cover-transition/quizora';
 
 import {
     ArrowLeft,
@@ -18,6 +23,8 @@ import PageHeader from
 
 import ProjectCard from
     '@/components/portfolio/project-card';
+
+import { ProjectDeviceSwitch } from '@/components/portfolio/final-project-motion/project-motion';
 
 import ProjectCaseStudyContent from
     '@/components/portfolio/project-case-study';
@@ -130,6 +137,8 @@ export default function ProjectDetails({
                 category.value === project.category,
         )?.label;
 
+    const lesson = caseLessonDetails(project.slug);
+    const screenshots = caseStudy?.screenshots ?? [];
     const relatedProjects = portfolioProjects
         .filter(
             (item) =>
@@ -201,7 +210,7 @@ export default function ProjectDetails({
 
                     {/* PROJECT COVER */}
 
-                    <div className="case-study-cover">
+                    <div className="case-study-cover" data-quizora-cover={isQuizoraCover(project.slug, project.image, project.title) || undefined}>
 
                         {project.image ? (
 
@@ -365,6 +374,11 @@ export default function ProjectDetails({
 
                     </div>
 
+                    <ProjectQuickBrief project={project} caseStudy={caseStudy} />
+                    <ProjectChapterDeck key={project.slug} caseStudy={caseStudy} />
+
+                    <ProjectDeviceSwitch key={project.slug} screenshots={caseStudy?.screenshots ?? []} />
+
                     {/* REUSABLE CASE STUDY CONTENT */}
 
                     <ProjectCaseStudyContent
@@ -375,6 +389,20 @@ export default function ProjectDetails({
                 </div>
 
             </section>
+
+            {screenshotPairs(screenshots).length > 0 && (
+                <DepthPanel id="before-after-depth" number="02" title="Before/After Depth Slider">
+                    <BeforeAfter key={project.slug} screenshots={screenshots} />
+                </DepthPanel>
+            )}
+            {lesson && (
+                <DepthPanel id="project-interactive-lesson" number={lesson.number} title={lesson.title}>
+                    <CaseLesson key={project.slug} slug={project.slug} />
+                </DepthPanel>
+            )}
+            <DepthPanel id="system-state-explorer" number="10" title="3D System State Explorer">
+                <SystemStates />
+            </DepthPanel>
 
             {/* RELATED PROJECTS */}
 

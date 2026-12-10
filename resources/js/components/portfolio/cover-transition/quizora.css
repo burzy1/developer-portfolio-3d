@@ -1,0 +1,21 @@
+@media (min-width: 701px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html[data-quizora-cover-transition='active']:not([data-portfolio-motion='reduced'])
+        :is(.project-image-wrapper,.case-study-cover)[data-quizora-cover] {
+        view-transition-name: portfolio-quizora-cover;
+    }
+    html[data-quizora-cover-transition='active']::view-transition-group(portfolio-quizora-cover) {
+        animation-duration: 430ms;
+        animation-timing-function: cubic-bezier(.22,.73,.21,1);
+        z-index: 1;
+    }
+    html[data-quizora-cover-transition='active']::view-transition-image-pair(portfolio-quizora-cover) { isolation:auto; overflow:clip; }
+    html[data-quizora-cover-transition='active']::view-transition-old(portfolio-quizora-cover),
+    html[data-quizora-cover-transition='active']::view-transition-new(portfolio-quizora-cover) {
+        mix-blend-mode: normal;
+        object-fit: cover;
+        height:100%;
+        animation-duration:130ms;
+    }
+    html[data-quizora-cover-transition='active']::view-transition-old(root),
+    html[data-quizora-cover-transition='active']::view-transition-new(root) { animation-duration:120ms; }
+}

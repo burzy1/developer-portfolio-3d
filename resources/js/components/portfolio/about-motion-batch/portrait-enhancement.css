@@ -1,0 +1,13 @@
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html:not([data-portfolio-motion="reduced"]) [data-batch-motion-portrait] {
+        /* Independent transform properties preserve the existing photo scaling. */
+        translate: calc(var(--batch-portrait-x, 0) * -6px) calc(var(--batch-portrait-y, 0) * -6px) 0;
+        rotate: y calc(var(--batch-portrait-x, 0) * 2deg);
+        transition: translate 160ms ease-out, rotate 160ms ease-out, transform 500ms ease;
+    }
+
+    html:not([data-portfolio-motion="reduced"]) [data-batch-motion-portrait-border] {
+        translate: calc(var(--batch-portrait-x, 0) * 5px) calc(var(--batch-portrait-y, 0) * 5px) 0;
+        transition: translate 160ms ease-out;
+    }
+}

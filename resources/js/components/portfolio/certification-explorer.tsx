@@ -534,6 +534,7 @@ export default function CertificationExplorer() {
                                 <CertificateCard
                                     key={certification.id}
                                     certification={certification}
+                                    inspectIn3D
                                 />
 
                             ),

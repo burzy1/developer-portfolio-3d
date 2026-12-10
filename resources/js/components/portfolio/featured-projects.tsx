@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FeaturedRibbon } from '@/components/portfolio/final-project-motion/project-motion';
 import { Link } from '@inertiajs/react';
 import { Layers, ArrowRight, FolderOpen } from 'lucide-react';
 import ProjectCard from '@/components/portfolio/project-card';
@@ -44,8 +45,9 @@ export default function FeaturedProjects() {
                     ))}
                 </div>
                 <p className="projects-results" aria-live="polite">Showing {filteredProjects.length} of{' '}{matchingProjects.length} matching featured projects</p>
+                <FeaturedRibbon count={filteredProjects.length} />
                 {filteredProjects.length > 0 ? (
-                    <div className="projects-grid">
+                    <div className="projects-grid home-featured-grid">
                         {filteredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
                     </div>
                 ) : (

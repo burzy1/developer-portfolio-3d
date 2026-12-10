@@ -1,5 +1,5 @@
 import usePortfolioContent from '@/hooks/use-portfolio-content';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import {
     Mail,
@@ -9,6 +9,9 @@ import {
     RotateCcw,
     Copy,
     CheckCircle2,
+    Circle,
+    CircleAlert,
+    LoaderCircle,
 } from 'lucide-react';
 
 import usePortfolioProfile from
@@ -31,6 +34,30 @@ import type {
     ContactFormErrors,
     ContactInquiryType,
 } from '@/types/portfolio';
+
+import './contact-status-batch/state.css';
+
+type Feedback = {
+    kind: 'sending' | 'success' | 'error' | 'info';
+    message: string;
+};
+
+const fieldLabels = {
+    name: 'Full name',
+    email: 'Email address',
+    company: 'Company',
+    phone: 'Phone',
+    service: 'Required service',
+    budget: 'Estimated budget',
+    timeline: 'Project timeline',
+    subject: 'Subject',
+    message: 'Message',
+    consent: 'Consent',
+} as const satisfies Partial<Record<keyof ContactFormData, string>>;
+
+function focusField(field: string) {
+    document.getElementById(`contact-${field}`)?.focus();
+}
 
 /* =========================================
    CONTACT FORM PROPS
@@ -90,7 +117,12 @@ export default function ContactForm({
     const [errors, setErrors] =
         useState<ContactFormErrors>({});
 
-    const [feedback, setFeedback] = useState('');
+    const [feedback, setFeedback] = useState<Feedback | null>(null);
+    const submissionLock = useRef(false);
+    const feedbackSummary = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (feedback?.kind === 'error') feedbackSummary.current?.focus();
+    }, [feedback]);
     const [submitting, setSubmitting] = useState(false);
 
     const services = portfolioServices.filter(
@@ -122,7 +154,7 @@ export default function ContactForm({
             return next;
         });
 
-        setFeedback('');
+        setFeedback(null);
     }
 
     /* =====================================
@@ -143,33 +175,22 @@ export default function ContactForm({
     ===================================== */
 
     const validate = (): boolean => {
-
-        const validationErrors =
-            validateContactForm(data, portfolioServices);
-
+        const validationErrors = validateContactForm(data, portfolioServices);
         setErrors(validationErrors);
 
-        setFeedback('');
-
-        const firstError = Object.keys(
-            validationErrors,
-        )[0];
-
-        if (firstError) {
-
-            document
-                .getElementById(`contact-${firstError}`)
-                ?.focus();
-
+        if (Object.keys(validationErrors).length > 0) {
+            setFeedback({ kind: 'error', message: 'Review the fields below before continuing.' });
             return false;
         }
-
+        setFeedback(null);
         return true;
     };
 
     const submitInquiry = async () => {
-        if (!settings.contactEnabled || submitting || !validate()) return;
+        if (!settings.contactEnabled || submissionLock.current || !validate()) return;
+        submissionLock.current = true;
         setSubmitting(true);
+        setFeedback({ kind: 'sending', message: 'Sending your inquiry…' });
         try {
             const token = document.cookie.split('; ').find(value => value.startsWith('XSRF-TOKEN='))?.slice('XSRF-TOKEN='.length);
             const response = await fetch('/contact/inquiries', {
@@ -179,20 +200,42 @@ export default function ContactForm({
             });
             if (response.status === 422) {
                 const result = await response.json() as { errors?: Record<string, string[]> };
-                setErrors(Object.fromEntries(Object.entries(result.errors ?? {}).map(([key, messages]) => [key, messages[0]])) as ContactFormErrors);
-                setFeedback('Please correct the highlighted fields.');
+                const serverErrors = Object.fromEntries(Object.entries(result?.errors ?? {}).flatMap(([field, messages]) =>
+                    Object.hasOwn(fieldLabels, field) && Array.isArray(messages) && typeof messages[0] === 'string'
+                        ? [[field, messages[0]]] : [],
+                )) as ContactFormErrors;
+                setErrors(serverErrors);
+                setFeedback({
+                    kind: 'error',
+                    message: Object.keys(serverErrors).length
+                        ? 'Please correct the highlighted fields and try again.'
+                        : 'The server could not validate your inquiry. Review the entries and try again.',
+                });
                 return;
             }
-            if (!response.ok) {
-                setFeedback(response.status === 429 ? 'Too many inquiries. Please try again in a minute.' : response.status === 419 ? 'Your session expired. Refresh the page before retrying.' : 'Your inquiry could not be submitted. Please try again or use a direct contact method.');
+            if (response.status !== 201) {
+                const message = response.status === 429
+                    ? 'Too many inquiries. Please try again in a minute.'
+                    : response.status === 419
+                        ? 'Your session expired. Copy your inquiry before refreshing the page.'
+                        : response.status === 503
+                            ? 'Online inquiries are temporarily unavailable. Try a direct contact method.'
+                            : 'Your inquiry could not be submitted. Please try again or use a direct contact method.';
+                setFeedback({ kind: 'error', message });
+                return;
+            }
+            const receipt = await response.json() as { message?: unknown } | null;
+            if (typeof receipt?.message !== 'string' || !receipt.message.trim()) {
+                setFeedback({ kind: 'error', message: 'The server did not confirm receipt. Your entries are still here.' });
                 return;
             }
             setData(createInitialForm(initialService));
             setErrors({});
-            setFeedback('Your inquiry has been received. Thank you for getting in touch.');
+            setFeedback({ kind: 'success', message: 'Your inquiry has been received. Thank you for getting in touch.' });
         } catch {
-            setFeedback('Could not confirm delivery. Please check your connection before retrying.');
+            setFeedback({ kind: 'error', message: 'Could not confirm delivery. Your entries are still here.' });
         } finally {
+            submissionLock.current = false;
             setSubmitting(false);
         }
     };
@@ -204,7 +247,7 @@ export default function ContactForm({
     const continueViaEmail = () => {
 
         if (!contact.email) {
-            setFeedback('Email contact is currently unavailable.');
+            setFeedback({ kind: 'error', message: 'Email contact is currently unavailable.' });
             return;
         }
 
@@ -215,9 +258,7 @@ export default function ContactForm({
         window.location.href =
             buildContactEmailUrl(data, contact.email, portfolioServices);
 
-        setFeedback(
-            'Your inquiry is prepared. Review and send it in your email application.',
-        );
+        setFeedback({ kind: 'info', message: 'Your inquiry is prepared. Review and send it in your email application.' });
     };
 
     /* =====================================
@@ -227,7 +268,7 @@ export default function ContactForm({
     const continueViaWhatsApp = () => {
 
         if (!contact.whatsapp) {
-            setFeedback('WhatsApp contact is currently unavailable.');
+            setFeedback({ kind: 'error', message: 'WhatsApp contact is currently unavailable.' });
             return;
         }
 
@@ -241,9 +282,7 @@ export default function ContactForm({
             'noopener,noreferrer',
         );
 
-        setFeedback(
-            'Your WhatsApp inquiry is prepared. Review the message and press Send.',
-        );
+        setFeedback({ kind: 'info', message: 'Your WhatsApp inquiry is prepared. Review the message and press Send.' });
     };
 
     /* =====================================
@@ -262,15 +301,11 @@ export default function ContactForm({
                 buildContactMessage(data, portfolioServices),
             );
 
-            setFeedback(
-                'Inquiry copied. You can paste it into your preferred messaging application.',
-            );
+            setFeedback({ kind: 'info', message: 'Inquiry copied. You can paste it into your preferred messaging application.' });
 
         } catch {
 
-            setFeedback(
-                'Clipboard access is unavailable. Please use email or WhatsApp instead.',
-            );
+            setFeedback({ kind: 'error', message: 'Clipboard access is unavailable. Please use email or WhatsApp instead.' });
         }
     };
 
@@ -286,7 +321,7 @@ export default function ContactForm({
 
         setErrors({});
 
-        setFeedback('');
+        setFeedback(null);
     };
 
     const renderError = (
@@ -307,6 +342,17 @@ export default function ContactForm({
 
         ) : null
     );
+
+    const readiness = validateContactForm(data, portfolioServices);
+    const required = data.inquiryType === 'project'
+        ? ['name', 'email', 'service', 'subject', 'message', 'consent'] as const
+        : ['name', 'email', 'subject', 'message', 'consent'] as const;
+    const fieldsReady = required.filter((field) => !readiness[field] && !errors[field]).length;
+    const corrections = (Object.keys(fieldLabels) as (keyof typeof fieldLabels)[])
+        .filter((field) => errors[field]);
+    const FeedbackIcon = feedback?.kind === 'sending' ? LoaderCircle
+        : feedback?.kind === 'success' ? CheckCircle2
+            : feedback?.kind === 'error' ? CircleAlert : Circle;
 
     return (
         <section
@@ -352,6 +398,7 @@ export default function ContactForm({
 
                 <button
                     type="button"
+                    disabled={submitting}
                     aria-pressed={
                         data.inquiryType === 'general'
                     }
@@ -373,6 +420,7 @@ export default function ContactForm({
 
                 <button
                     type="button"
+                    disabled={submitting}
                     aria-pressed={
                         data.inquiryType === 'project'
                     }
@@ -404,6 +452,36 @@ export default function ContactForm({
                     void submitInquiry();
                 }}
             >
+
+                {feedback && (
+                    <div
+                        key={feedback.kind}
+                        className="contact-status-batch"
+                        data-state={feedback.kind}
+                        ref={feedbackSummary}
+                        role={feedback.kind === 'error' ? 'alert' : 'status'}
+                        tabIndex={feedback.kind === 'error' ? -1 : undefined}
+                    >
+                        <FeedbackIcon size={20} aria-hidden="true" />
+                        <div>
+                            <p>{feedback.message}</p>
+                            {feedback.kind === 'error' && corrections.length > 0 && (
+                                <ul aria-label="Fields to review">
+                                    {corrections.map((field) => (
+                                        <li key={field}>
+                                            <button type="button" onClick={() => focusField(field)}>
+                                                {fieldLabels[field]}
+                                            </button>
+                                            : {errors[field]}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    </div>
+                )}
+
+                <fieldset className="contact-status-fields" disabled={submitting} aria-busy={submitting}>
 
                 {/* NAME AND EMAIL */}
 
@@ -634,6 +712,8 @@ export default function ContactForm({
 
                                 <select
                                     id="contact-budget"
+                                    aria-invalid={!!errors.budget}
+                                    aria-describedby={errors.budget ? 'contact-budget-error' : undefined}
                                     value={data.budget}
                                     onChange={(event) =>
                                         updateField(
@@ -660,6 +740,8 @@ export default function ContactForm({
 
                                 </select>
 
+                                {renderError('budget')}
+
                             </div>
 
                             <div className="contact-field">
@@ -672,6 +754,8 @@ export default function ContactForm({
 
                                 <select
                                     id="contact-timeline"
+                                    aria-invalid={!!errors.timeline}
+                                    aria-describedby={errors.timeline ? 'contact-timeline-error' : undefined}
                                     value={data.timeline}
                                     onChange={(event) =>
                                         updateField(
@@ -697,6 +781,8 @@ export default function ContactForm({
                                     )}
 
                                 </select>
+
+                                {renderError('timeline')}
 
                             </div>
 
@@ -828,6 +914,20 @@ export default function ContactForm({
 
                 </div>
 
+                <section className="contact-readiness" aria-labelledby="contact-readiness-heading">
+                    <h3 id="contact-readiness-heading">Before sending</h3>
+                    <p>{fieldsReady} of {required.length} required fields ready</p>
+                    <progress value={fieldsReady} max={required.length} aria-label="Inquiry readiness" />
+                    <ul>
+                        {required.map((field) => (
+                            <li key={field} data-ready={!readiness[field] && !errors[field]}>
+                                <span>{fieldLabels[field]}</span>
+                                <small>{!readiness[field] && !errors[field] ? 'Ready' : 'Needed'}</small>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
                 {/* ACTION BUTTONS */}
 
                 <div className="contact-form-actions">
@@ -878,22 +978,7 @@ export default function ContactForm({
 
                 </div>
 
-                {/* FEEDBACK */}
-
-                {feedback && (
-
-                    <div
-                        className="contact-form-feedback"
-                        role="status"
-                    >
-
-                        <CheckCircle2 size={20} />
-
-                        <p>{feedback}</p>
-
-                    </div>
-
-                )}
+                </fieldset>
 
                 <p className="contact-form-note">
 
